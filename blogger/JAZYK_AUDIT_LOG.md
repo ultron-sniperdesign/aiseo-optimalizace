@@ -2007,3 +2007,20 @@ distribučních služeb… Konkrétní službu rozlišuje hodnota parametru utm_
 → „u Seznamu rozhoduje první shoda“ · H2 „shrnutí ve třech bodech“ → „ppd ani sum samy nedokládají návštěvu z AI“ · odpověď FAQ
 „Vlastní skupinou kanálů, kterou…“ (větný fragment závislý na otázce) → „Návštěvy ze Seznamu lze v GA4 oddělit vlastní skupinou
 kanálů.“ · „Kanál pod organickým vyhledáváním by nezachytil nic, co už vzalo“ (bez podmětu) → přepsáno.
+
+## 2026-11-30 · `seznam-asistent-sellma` (refresh) + navazující `seznam-cz-ai-vyhledavani`, `jak-se-dostat-do-ai-odpovedi`
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v74, beze změny |
+| Mechanický checker | všechny tři články v draftu i po všech opravách **0 nálezů**, 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 1 blocker (samotné `Disallow` bez `/` v závěru), 6 varování a 2 tipy, vše přijato (titulek bez dojmu chyby, H2 „v robots.txt stačí jedna ze tří položek“, sebestačné FAQ 1–4 a 6, úvod bez odkazu dopředu, odstavec o zdrojích ve třech částech, karty chyb s praktickou pointou, odkazy v tabulce zdrojů) |
+| Závěrečný audit | C5b: všech 10 oprav kola 1 obstálo, nové části bez nového blockeru |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — nálezy se týkaly přesnosti rozsahu (celý web × stránka) a sebestačnosti, ne hlídaných výrazů |
+
+**Opraveno:** „Jestli hledáte to první — jakou roli má Seznam na trhu“ („to první“ ukazovalo na blokaci) → „Roli Seznamu na trhu…
+rozebírá…“ · otázka FAQ „Čím Seznam AI běží?“ (nepřirozená vazba) → „Na jakých modelech Seznam AI běží?“ · odpověď FAQ „Je to
+označení robota…“ (bez podmětu) → „Seznam-Extended je robot, kterým…“ · „celková návštěvnost ze Seznamu jejich velikost nedokládá“
+(úřední vazba) → „nezaměňujte je s celkovou návštěvností ze Seznamu“ · H2 „tři položky v robots.txt nebo nosnippet“ (četlo se
+jako pokyn přidat všechny tři) → „v robots.txt stačí jedna ze tří položek“.

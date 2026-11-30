@@ -1,0 +1,44 @@
+# Research — refresh seznam-asistent-sellma (run 5 série 2, 30. 11. 2026)
+
+Refresh 3 z revize plánu 30. 10. 2026 (druhá část; první část `seznam-cz-ai-vyhledavani` odbavena 23. 11.). Pokyny fronty:
+model (SeLLMa + Gemma místo SeLLMa + OpenAI), výčet zdrojů jen květnový (doplnit nápovědu a tiskovou zprávu 15. 10.),
+„vyšší statisíce“ uživatelů, H2 bez `hl` a `strong`, navazující `jak-se-dostat-do-ai-odpovedi` ř. 133 a text odkazu „o modelu
+SeLLMa“ vedoucí na článek o Seznam-Extended. Přibrán i otevřený kandidát z fronty: `seznam-cz-ai-vyhledavani` ř. 111 „Podle čeho
+asistent z indexu vybírá konkrétní stránky, Seznam nepopisuje“ (Technické podmínky to dnes popisují). GSC 1. 9.–28. 11. 2026:
+článek bez zobrazení → doplněn `seoTitle` s klíčovým slovem Seznam-Extended.
+
+## Co je ověřeno a čím (Z16)
+
+| Vrstva | Čím | Datum |
+|---|---|---|
+| **Dokumentace** | Nápověda Seznam AI (o-seznam.cz/napoveda/seznam-ai/), přestavěná od 23. 11.: **Nejčastější dotazy** — modely „kombinace našeho vlastního velkého jazykového modelu SeLLMa a open-source modelu Gemma s volně dostupnými váhami“; data „z webového a zpravodajského indexu Seznam Vyhledávání, Pocasi.cz, Firmy.cz, Sreality.cz, seznam.cz/jizdnirady, Sport.cz“; pro autory: při `Seznam-Extended: Disallow`, `AI: Disallow` nebo `nosnippet` obsah v odpovědích generovaných AI nepoužívají; přístup po přihlášení (login.seznam.cz), na seznam.cz, ve výsledcích Vyhledávání a na seznam.ai; text o betě „pro omezený počet uživatelů“ v odpovědi pro autory zůstal. **Co je Seznam AI** — dříve Seznam Asistent, adresa seznam.ai, „stojí na open source modelech, které sami upravujeme“; dnes odpovědi z vyhledávače, zpravodajství a počasí; postupně připojí Zboží.cz, Mapy.com a Firmy.cz, Sreality.cz a Sauto.cz, TV program, Podcasty a Stream.cz (Firmy.cz a Sreality.cz tu stojí mezi budoucími, zatímco Nejčastější dotazy je řadí mezi napojené — rozpor v nápovědě). **Jak Seznam AI funguje** — ve zdrojích uvádí všechny podklady, které měl model k dispozici, neoznačuje, které skutečně využil. **Používání Seznam AI** — „generativních jazykových modelech (SeLLMa)“. Nápověda Vyhledávání **Zákaz tvorby AI odpovědí z vašeho webu**: v robots.txt stačí jedna z položek `User-agent: Seznam-Extended`, `AI` nebo `MachineLearning` s `Disallow: /`, nebo `<meta name="seznambot" content="nosnippet">`, která vypne i úryvky ve výsledcích; kontakt pro názor. Nápověda Vyhledávání **Technické podmínky**, oddíl Seznam AI: výstup z více zdrojů, zejména výsledků Seznam Vyhledávání, obsahu služeb Seznam.cz a zdrojů jazykového modelu; zdroje vybírá zejména podle relevance k dotazu, aktuálnosti, jazykové a věcné souvislosti, dostupnosti a kvality zdroje, dostupnosti strukturovaných nebo ověřených dat a technické možnosti jejich využití; může zahrnout sponzorované informace, úplata za reklamu zahrnutí nezaručuje a výstup nejde koupit; může využívat vlastní a propojené služby Seznamu. Nápověda **Seznam Partner — Seznam AI**: zákaz pro `Seznam-Extended`; „Na váš web již nadále nebudeme uživatele přivádět ani s jeho obsahem v rámci Seznam AI pracovat“; parametry spolupráce stejné jako u Newsfeedu. Blog Seznamu **15. 10. 2026** (tisková zpráva, adresa s „více než půl milionu“, text „vyšší statisíce“): Seznam AI (dříve Seznam Asistent) — k Vyhledávání, zpravodajským webům, Zboží.cz, Firmy.cz a TV programu nově Sreality.cz; do konce roku Mapy.com, Kupi.cz, Sauto.cz a Horoskopy; „každý týden vyšší statisíce uživatelů“ a „nižší miliony konverzací“; data zůstávají v Česku. Blog **25. 5. 2026**: beta pro všechny přihlášené; data z Vyhledávání, zpravodajských webů, Zboží.cz, Počasí.cz, Firmy.cz, Sport.cz, jízdních řádů a TV programu; „vlastní technologie jazykových modelů SeLLMa“. Blog **listopad 2025** (spuštění Asistenta): vlastní model SeLLMa a „dočasně i komerční modely od OpenAI“ přes Microsoft Azure, cíl běžet výhradně na interních modelech. Blog **11. 11. 2026** (zpráva ze Seznam Meetupu 2026): Seznam AI začínala v roce 2025 na komerčním modelu GPT-4o mini; plán převést ji na SeLLMu 2 (70 mld. parametrů, na Llamě 3.3); zátěžový test → doplnění open-weight modelem Gemma; výsledkem SeLLMa 3 „vydaná týden před meetupem“ (rychlost MoE Gemmy, lepší čeština, kontext přes 64 tisíc tokenů, paralelní volání nástrojů, méně halucinací); první milion konverzací za půl roku, dnes za necelý týden; SeLLMa a Search API pro firmy začátkem roku 2027. | 30. 11. 2026 |
+| **Rozhraní** | — (Seznam AI jsem netestoval) | — |
+| **Měření** | GSC aiseo-optimalizace.cz 1. 9.–28. 11. 2026: stránka `/blog/seznam-asistent-sellma/` bez zobrazení. robots.txt aiseo-optimalizace.cz (curl 30. 11. 2026): samostatný řádek pro Seznam-Extended není; `User-agent: *` s `Allow: /` (zakázané jen `/_review/` a `/download/`) → Seznam-Extended přístup má. | 30. 11. 2026 |
+| **Nelze ověřit** | (1) zda Seznam AI dnes běží na SeLLMě 3, SeLLMě 2 s Gemmou, nebo kombinaci — zpráva z meetupu nasazení SeLLMy 3 v Seznam AI výslovně neuvádí, nápověda jmenuje SeLLMu a Gemmu; (2) přesný počet uživatelů (text „vyšší statisíce“, adresa článku „více než půl milionu“); (3) dopad zákazu přes robots.txt na klasické výsledky — dokumentace neřeší (u nosnippet uvádí vypnutí úryvků); (4) které zdroje jsou skutečně napojené — nápověda si odporuje (Nejčastější dotazy × Co je Seznam AI) a tisková zpráva má třetí výčet. | — |
+
+## Teze z fronty proti zdrojům
+
+| Teze | Zjištění | Co píšu |
+|---|---|---|
+| SeLLMa + Gemma místo OpenAI | potvrzeno (Nejčastější dotazy); navíc zpráva z 11. 11.: start na GPT-4o mini, SeLLMa 2 + Gemma, SeLLMa 3 vydaná | historie z primárních zdrojů, stav podle nápovědy, SeLLMa 3 s výhradou |
+| Zdroje jen květnové | nápověda (6 zdrojů), tisková zpráva 15. 10. (Sreality nově, do konce roku Mapy.com, Kupi.cz, Sauto.cz, Horoskopy), Co je Seznam AI (budoucí vertikály) | tři výčty s datem a rozporem |
+| „Vyšší statisíce“ uživatelů | potvrzeno (text tiskové zprávy) | „vyšší statisíce týdně“ |
+| H2 bez formátu | potvrzeno | všechny H2 se `hl` a `strong` |
+| `seznam-cz-ai-vyhledavani` „Seznam nepopisuje, podle čeho vybírá“ | Technické podmínky to popisují | věta nahrazena kritérii + odkaz na `seo-pro-seznam-cz` |
+
+## Podmínky
+
+| Tvrzení | Podmínky | Konzistence | Výjimky | Primární zdroj |
+|---|---|---|---|---|
+| Odhlášení z AI odpovědí Seznamu | jedna z položek `Seznam-Extended`, `AI`, `MachineLearning` s `Disallow: /` (zákaz pro celý web), nebo meta `nosnippet` pro SeznamBota v hlavičce konkrétní stránky | nosnippet vypne i textový úryvek stránky ve výsledcích Vyhledávání; z jediné značky nedovozovat odhlášení domény | partnerská nápověda jmenuje jen Seznam-Extended | Zákaz tvorby AI odpovědí; Nejčastější dotazy; Partner Seznam AI |
+| Důsledek odhlášení | Seznam na odhlášený web nebude přivádět uživatele ani s obsahem pracovat v rámci Seznam AI | — | dopad na klasické výsledky dokumentace u robots.txt neřeší | Partner Seznam AI |
+| Zdroje Seznam AI | Nejčastější dotazy: web a zprávy z indexu Vyhledávání, Pocasi.cz, Firmy.cz, Sreality.cz, jízdní řády, Sport.cz | Co je Seznam AI řadí Firmy.cz a Sreality mezi budoucí; tisková zpráva 15. 10. uvádí i Zboží.cz a TV program | výběr zdrojů podle kritérií Technických podmínek; pokud čerpá z výsledků Vyhledávání, platí pravidla řazení příslušného typu výsledků, pořadí převzatých zdrojů a odkazů se ale může lišit; sponzorované informace jen **pokud jsou relevantní k dotazu**, úplata zahrnutí nezaručuje, výstup nejde přímo ovlivnit ani koupit | Seznam AI nápověda; TZ 15. 10. 2026; Technické podmínky |
+| Model | nápověda: SeLLMa + open-source Gemma | Co je Seznam AI: open source modely, které upravují | zpráva 11. 11. (meetup 3. 11.): Gemma 4 ve variantě MoE, **od začátku léta 2026 výhradně interně provozované modely** (Gemma je externí model provozovaný interně); SeLLMa 3 vydaná týden před meetupem, nasazení v Seznam AI výslovně neuvedeno | Nejčastější dotazy; blog 11. 11. 2026 |
+| Přístup k Seznam AI | přihlášení; kompatibilní prohlížeč; seznam.cz, výsledky Vyhledávání, seznam.ai | týdenní limit dotazů na účet, navýšený se Seznam bez reklam | odpověď pro autory zmiňuje betu pro omezený počet uživatelů | Nejčastější dotazy; Používání Seznam AI |
+| Náš robots.txt | `User-agent: *` s `Allow: /`, výjimky `/_review/` a `/download/`; samostatné pravidlo pro Seznam-Extended není | povolení v souboru ≠ ověřené načtení robotem | — | robots.txt aiseo-optimalizace.cz (30. 11. 2026) |
+
+## Audit 1 (Codex, 30. 11. 2026)
+
+OPRAVIT PŘED PUBLIKACÍ: 4 blockery, 6 varování — vše přijato, jedno varování (č. 10) vyřešeno doložením zdroje místo
+vypuštění věty (vypořádání `vyporadani-refresh-2026-11-30.md`, plné znění `audit1-refresh-2026-11-30.md`). Tabulka podmínek
+doplněna podle auditora (rozsah odhlášení, sponzorované informace a řazení, Gemma 4 a interní provoz, přístup a limity, robots.txt).
