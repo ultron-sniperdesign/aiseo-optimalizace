@@ -1,0 +1,173 @@
+---
+title: "Jak Google vybírá zdroje pro Přehled od AI a režim AI: co říká nová dokumentace"
+seoTitle: "Jak Google vybírá zdroje pro Přehled od AI a režim AI"
+description: "Google 24. 11. 2026 popsal, jak Přehled od AI a režim AI vybírají a odkazují zdroje, jak hlídají přesnost a co dělat, když vás AI cituje špatně."
+answer: "Přehled od AI a režim AI čerpají zdroje z indexu Vyhledávání Google. U Přehledu od AI při vyhledávání na webu dostane model podle dokumentace z 24. 11. 2026 úryvky z výsledků, může spustit související vyhledávání a odkáže na stránky, které tvrzení podporují. Odkazem může být jen indexovaná stránka způsobilá k úryvku z webu zahrnutého do funkcí s generativní AI."
+slug: "jak-google-vybira-zdroje-ai-odpovedi"
+category: "analysis"
+tags:
+  - "ai-platformy"
+  - "duveryhodnost"
+published: "2026-11-30"
+updated: "2026-11-30"
+variant: "rich"
+keywords:
+  - "jak google vybírá zdroje pro přehled od ai"
+  - "přehled od ai zdroje"
+  - "režim ai zdroje"
+  - "přehled od ai"
+  - "režim ai google"
+  - "ai overview zdroje"
+  - "chybná citace v přehledu od ai"
+  - "nahlásit chybu v přehledu od ai"
+faq:
+  - q: "Podle čeho Google vybírá zdroje pro Přehled od AI?"
+    a: "Podle dokumentace Googlu z 24. 11. 2026 Přehled od AI při vyhledávání na webu nejdřív zkontroluje, jestli seřazené výsledky odpovídají dotazu, a úryvky z nich předá modelu. Model může spustit související vyhledávání a odkáže na stránky, které tvrzení odpovědi podporují. Které odkazy ukáže, rozhoduje rovnováha relevance, kvality, přehledného rozvržení a různorodosti zdrojů."
+  - q: "Potřebuje web pro Přehled od AI zvláštní strukturovaná data?"
+    a: "Zvláštní strukturovaná data ani zvláštní optimalizaci Google pro Přehled od AI a režim AI nevyžaduje. Pro podpůrný odkaz musí být stránka indexovaná, způsobilá k zobrazení s úryvkem a splňovat technické požadavky. Web navíc musí být v Search Console zahrnutý do funkcí s generativní AI; služba s nadřazenou službou ve výchozím stavu přebírá její nastavení, i vyloučení. Zobrazení to nezaručuje."
+  - q: "Jak nahlásit chybnou citaci v Přehledu od AI?"
+    a: "Chybné přiřazení zdroje v Přehledu od AI nebo v režimu AI Google doporučuje nahlásit zpětnou vazbou k dané odpovědi; podle jeho dokumentace je odkaz přímo pod odpovědí, v českém rozhraní jsem to neověřoval. Hlášení Google posoudí a rozhodne, jestli je zásah potřebný a proveditelný, opravu neslibuje. Pokud chyba vychází z vaší stránky, opravte ji a požádejte o opětovné procházení."
+  - q: "Co dělat, když Přehled od AI připisuje můj text jinému webu?"
+    a: "Pokud Přehled od AI připisuje váš obsah jinému webu, Google doporučuje postup podle příčiny. Při syndikaci, tedy dohodnutém přebírání obsahu partnerskými weby, požádejte partnery o zablokování indexace jejich kopie. Při kopírování bez svolení můžete případně podat žádost podle zákona DMCA. Chybné přiřazení zdroje v samotné odpovědi nahlaste zpětnou vazbou k dané odpovědi."
+  - q: "Pomůže posunout datum aktualizace článku?"
+    a: "Datum stránky Google v dokumentaci z 24. 11. 2026 radí neměnit, pokud se obsah podstatně nezměnil. Doporučuje naopak kontrolovat faktické chyby a stránku aktualizovat, když se informace změní. Přesnost a aktuálnost řadí mezi postupy, které mohou zvýšit šanci, že bude obsah v AI odpovědích odkázaný a podaný správně."
+  - q: "Jak zabránit, aby se část stránky zobrazovala v AI odpovědích?"
+    a: "K omezení toho, co se ze stránky zobrazí, Google doporučuje pravidla nosnippet, data-nosnippet nebo max-snippet. Konkrétní pasáž vyřadí atribut data-nosnippet, délku úryvku omezí max-snippet a nosnippet zakáže úryvek celé stránky. Pravidla nosnippet a max-snippet podle Googlu umožní vyloučit obsah i jako přímý vstup pro Přehled od AI a režim AI. Omezení platí i pro úryvky v klasických výsledcích."
+---
+
+import Insight from "~/components/blocks/Insight.astro";
+import Stepper from "~/components/blocks/Stepper.astro";
+import Mistake from "~/components/blocks/Mistake.astro";
+import MistakeGrid from "~/components/blocks/MistakeGrid.astro";
+
+Při výběru odkazů pro Přehled od AI a režim AI Google podle nové dokumentace vyvažuje relevanci, kvalitu, přehledné zobrazení a různorodost zdrojů; váhy těchto hledisek dokumentace neuvádí. Popisuje ale i kontroly přesnosti a postup pro případ, že vás AI cituje špatně nebo připíše váš text jinému webu.
+
+Shrnutí vychází z anglické dokumentace z 24. 11. 2026 a související nápovědy Search Console ve stavu k 30. 11. 2026. Nic k nim nepřidávám; kde dokumentace mlčí, píšu to.
+
+## <span class="hl">Výběr zdrojů</span> — <strong>z indexu Vyhledávání, případně i ze souvisejících vyhledávání</strong>
+
+Odpovědi podle dokumentace nestojí jen na tom, co se model naučil při tréninku. Funkce s generativní AI ve Vyhledávání používají upravený model Gemini napojený přímo na systémy Googlu pro řazení výsledků, vyhledávání informací a hodnocení kvality. Odkazy vznikají ve čtyřech krocích:
+
+<Stepper
+  steps={[
+    {
+      title: "Výsledky z indexu Vyhledávání",
+      desc: "U Přehledu od AI při vyhledávání na webu systém nejdřív zkontroluje, jestli seřazené výsledky odpovídají dotazu. Úryvky z nich pak dostane model jako základ odpovědi. Index podle Googlu nese signály o tématu, čerstvosti a dalších vlastnostech stránek.",
+    },
+    {
+      title: "Související vyhledávání",
+      desc: "Model může k dotazu spustit jedno nebo víc souvisejících vyhledávání a dohledat stránky k dílčím částem otázky. Google tomu říká query fan-out. Odkaz tak může vést i na stránku, která odpovídá jen na část dotazu.",
+    },
+    {
+      title: "Ukotvení a doložení",
+      desc: "Model složí odpověď z nalezených výsledků a pak cituje a odkazuje stránky, které informace v odpovědi podporují. Dokumentace tomu říká ukotvení (grounding) a doložení (corroboration).",
+    },
+    {
+      title: "Zobrazení odkazů",
+      desc: "Při výběru podpůrných odkazů a způsobu jejich zobrazení systém vyvažuje relevanci a kvalitu z řazení, přehledné rozvržení na počítači i mobilu a různorodost zdrojů. Jako formy zobrazení dokumentace jmenuje ikony odkazů v textu, seskupené karty zdrojů a rozbalovací karusel; jak vypadají v českých výsledcích, jsem neověřoval.",
+    },
+  ]}
+/>
+
+Jak vypadají dílčí vyhledávání v praxi a co z nich plyne pro obsah, rozebírá článek o [query fan-out v režimu AI](/blog/query-fan-out-ai-mode/).
+
+<Insight tone="aio" label="Úryvek a podmínky odkazu">
+  U Přehledu od AI při vyhledávání na webu dokumentace popisuje, že model dostává úryvky z výsledků. Samostatně uvádí podmínky pro podpůrný odkaz: indexaci, způsobilost k zobrazení s úryvkem, splnění technických požadavků a zahrnutí webu do funkcí s generativní AI. Zvláštní formát pro AI mezi nimi není.
+</Insight>
+
+## <span class="hl">Přesnost odpovědí</span> — <strong>kdy Google odpověď vůbec neukáže</strong>
+
+Před zobrazením projde odpověď podle dokumentace dvěma automatickými kontrolami:
+
+- **Kontrola bezpečnosti a dodržování pravidel.** U citlivých témat má Google ještě vyšší laťku kvality. Odpověď nemá ukázat, když by mohla být riziková, porušovala pravidla Vyhledávání nebo když chybí spolehlivá shoda zdrojů. Jako příklad uvádí citlivá témata označovaná jako YMYL (Your Money or Your Life) a čerstvé zprávy s malým pokrytím.
+- **Ověření podle zdrojů.** Odpověď vychází z řady spolehlivých zdrojů — webových výsledků, datových zdrojů a Knowledge Graphu. Google podle dokumentace ověřuje, jestli tyto zdroje její tvrzení dokládají.
+
+Kromě jednotlivých odpovědí Google podle dokumentace měří přesnost průběžně, při každé nové verzi modelu:
+
+| Postup | Co se při něm ověřuje |
+|---|---|
+| Automatické kontroly před nasazením i po něm | jestli jednotlivá tvrzení podporují zdroje, ze kterých model vycházel, i stránky, na které odkazuje |
+| Srovnávací testy | přesnost odpovědí a jejich soulad se zdroji |
+| Offline hodnocení a živý A/B test | hodnotitelé na vzorcích ověřují, že citované stránky text skutečně dokládají |
+| Zpětná vazba uživatelů | hodnocení odpovědí a hlášení nepřesností; Google je podle dokumentace posoudí a souhrnně předá týmům |
+
+Když se najde chyba nebo chybné přiřazení zdroje, Google podle dokumentace může omezit, kdy se odpovědi zobrazují (třeba u dotazů, ke kterým chybí kvalitní informace), upravit systémy řazení a ukotvení tak, aby víc upřednostňovaly autoritativní stránky, nebo odebrat odpověď, která porušuje pravidla obsahu.
+
+<Insight tone="warn" label="Co v dokumentaci není">
+  Dokumentace popisuje postupy, ne výsledky. Neuvádí, jak často jsou odpovědi chybné ani jak často odkaz nesedí.
+</Insight>
+
+## <span class="hl">Doporučení pro weby</span> — <strong>stejné postupy jako pro Vyhledávání</strong>
+
+AI funkce stojí na stejných systémech řazení a kvality jako Vyhledávání, a Google proto webům doporučuje totéž, co pomáhá ve Vyhledávání. Zvláštní optimalizaci pro Přehled od AI ani režim AI nevyžaduje a podle starší stránky o AI funkcích nejsou potřeba ani zvláštní strukturovaná data.
+
+| Doporučení | Co Google konkrétně píše | Na co si dát pozor |
+|---|---|---|
+| Způsobilost stránky | podpůrným odkazem může být jen indexovaná stránka, kterou lze ve Vyhledávání zobrazit s úryvkem a která splňuje technické požadavky | web musí být v Search Console zahrnutý do funkcí s generativní AI; služba s nadřazenou službou ve výchozím stavu přebírá její nastavení, i vyloučení |
+| Užitečný a spolehlivý obsah | důležité informace v textu, jasně uvedené zdroje, informace o autorovi nebo webu (autorská stránka, stránka O nás) | — |
+| Přesnost a aktuálnost | kontrolovat faktické chyby a aktualizovat, když se informace změní | **datum stránky neměnit, pokud se obsah podstatně nezměnil** |
+| Sledování | Přehled výkonu v generativní AI v Search Console | podle nápovědy ukazuje zobrazení v Přehledu od AI a v režimu AI; obvykle chybí, když web nemá dost zobrazení nebo je z funkcí vyloučený, a data z experimentů Search Labs nezahrnuje |
+
+Zahrnutí webu řídí v Search Console ovládání generativní AI ve Vyhledávání. Podle nápovědy se nastavení dědí: služba přebírá nastavení nejbližší nadřazené služby, u které ho někdo ručně změnil, jinak nastavení doménové služby. Podřízená služba ho může kdykoli přepsat. Podrobnosti o dědění a ručním nastavení pro podřízené služby uvádí [nápověda k ovládání generativní AI ve Vyhledávání](https://support.google.com/webmasters/answer/16908024?hl=cs).
+
+## <span class="hl">Chybná citace</span> — <strong>co dělat podle situace</strong>
+
+Jak je váš obsah v AI odpovědích podaný, zjistíte podle dokumentace tak, že vyhledáte dotazy, ke kterým se vaše stránky vztahují, a projdete odpovědi Přehledu od AI a režimu AI, které na ně odkazují. Když narazíte na problém, Google pro každou situaci jmenuje jiný postup:
+
+| Situace | Co doporučuje Google | Poznámka |
+|---|---|---|
+| Chybné přiřazení zdroje v odpovědi | nahlásit ji zpětnou vazbou k dané odpovědi | podle dokumentace je odkaz přímo pod odpovědí AI, české rozhraní jsem neověřoval; Google hlášení posoudí, opravu neslibuje |
+| Problém je ve vaší stránce, třeba nepřesná nebo dvojznačná formulace | stránku opravit; Google změnu převezme při dalším procházení, o opětovné procházení můžete požádat | — |
+| Je to naléhavé | nástroj Odstranění stránku z výsledků dočasně skryje, než ji opravíte | platí asi 6 měsíců a pro celé Vyhledávání, ne jen pro AI funkce |
+| Váš obsah je připsaný partnerovi, který ho se svolením přebírá (syndikace) | požádat partnera, aby u své kopie zablokoval indexaci | Google odkazuje na řešení problémů s kanonickými URL |
+| Váš obsah kopíruje jiný web bez svolení | případně žádost podle zákona DMCA | dokumentace to uvádí jako možnost |
+| Část stránky se zobrazovat nemá | konkrétní pasáž označit atributem data-nosnippet, délku úryvku omezit pravidlem max-snippet, úryvek celé stránky zakázat pravidlem nosnippet | omezí text i v klasických výsledcích; projeví se až po novém procházení a zpracování stránky |
+
+<Insight tone="warn" label="Odstranění je krajní řešení">
+  Nástroj Odstranění skryje stránku asi na šest měsíců z celého Vyhledávání Google, nejen z AI odpovědí. Doporučuji ho jen tehdy, když chybná informace škodí víc než výpadek stránky ve výsledcích.
+</Insight>
+
+Jak se pravidla pro úryvky liší od robots.txt, Google-Extended a ovládání v Search Console, porovnává článek [co vypne který opt-out](/blog/co-vypne-ktery-opt-out/). Google ve stejný den zveřejnil i samostatnou stránku o tom, jak ovládat použití obsahu pro generativní AI.
+
+## <span class="hl">Hranice dokumentace</span> — <strong>váhy signálů ani četnost chyb neuvádí</strong>
+
+- **Nejde o seznam faktorů s váhami.** Dokumentace jmenuje druhy signálů — relevanci, kvalitu, rozvržení a různorodost —, ne jejich poměr ani pořadí.
+- **Krok s úryvky z výsledků popisuje u Přehledu od AI při vyhledávání na webu.** U režimu AI tak podrobná není. U feedu Objevit píše jen to, že obsah pomáhá najít čerstvé a relevantní informace podle zájmů uživatele.
+- **Splnění podmínek zobrazení nezaručuje.** Starší stránka Googlu o AI funkcích výslovně uvádí, že procházení, indexování ani zobrazení zaručené není.
+- **Platí pro Google, ne pro jiné AI.** ChatGPT nebo Perplexity vybírají zdroje vlastními systémy; jak se to podle veřejných analýz liší, srovnává článek [jak AI cituje zdroje](/blog/jak-ai-cituje-zdroje/).
+
+## <span class="hl">Časté chyby</span> po přečtení dokumentace — <strong>čemu se vyhnout</strong>
+
+<MistakeGrid>
+  <Mistake num="01" title="Posouvat datum kvůli dojmu čerstvosti" fix="Datum měňte jen při podstatné změně obsahu.">
+  Google v nové dokumentaci výslovně radí neměnit datum stránky, pokud se obsah podstatně nezměnil.
+  </Mistake>
+
+  <Mistake num="02" title="Hledat zvláštní strukturovaná data pro AI" fix="Držte se toho, co pomáhá ve Vyhledávání: indexace, úryvek, užitečný obsah.">
+  Google pro Přehled od AI a režim AI žádnou zvláštní optimalizaci ani zvláštní strukturovaná data nevyžaduje.
+  </Mistake>
+
+  <Mistake num="03" title="Řešit chybnou citaci nástrojem Odstranění" fix="Chybné přiřazení zdroje nahlaste zpětnou vazbou; pokud chyba vychází z vaší stránky, opravte ji.">
+  Odstranění skryje stránku asi na šest měsíců z celého Vyhledávání, ne jen z AI odpovědí.
+  </Mistake>
+
+  <Mistake num="04" title="Vyloučit celý web kvůli jedné pasáži" fix="Konkrétní pasáž označte atributem data-nosnippet; max-snippet omezuje délku úryvku.">
+  Vyloučení v Search Console se podle nápovědy týká odkazů i obsahu v celém rozsahu služby, ne jedné pasáže. Podřízená služba může zděděné nastavení přepsat, změna se obvykle projeví za několik dní a účast v Merchant Center ani Google Ads nepřepisuje.
+  </Mistake>
+
+  <Mistake num="05" title="Čekat na opravu bez nového procházení" fix="Po úpravě stránky požádejte o opětovné procházení.">
+  Google opravu převezme při dalším procházení stránky; dokumentace uvádí, že o něj můžete požádat.
+  </Mistake>
+</MistakeGrid>
+
+## <span class="hl">Výběr zdrojů v AI Googlu</span> — <strong>shrnutí ve třech bodech</strong>
+
+- **Odkazy v Přehledu od AI a režimu AI stojí na indexu a řazení Vyhledávání.** U Přehledu od AI na webu model pracuje s úryvky z výsledků, může dohledat související dotazy a odkazuje na stránky, které tvrzení podporují.
+- **Technické podmínky vycházejí z Vyhledávání:** stránka musí být indexovaná, způsobilá k úryvku a splňovat technické požadavky. Web navíc musí být zahrnutý do funkcí s generativní AI v Search Console, u podřízené služby podle zděděného nebo ručního nastavení. Zobrazení to nezaručuje a zvláštní optimalizaci Google nevyžaduje.
+- **Na chybnou citaci je postup podle situace:** zpětná vazba k odpovědi, oprava vlastní stránky, pokud je problém v ní, u dohodnutého přebírání obsahu požádat partnera o zablokování indexace jeho kopie, u konkrétní pasáže data-nosnippet. Nástroj Odstranění je krajní řešení pro celé Vyhledávání.
+
+## <span class="hl">Audit AI viditelnosti</span> — <strong>jak vás AI odpovědi vidí dnes</strong>
+
+**Chcete vědět, co o vaší značce říká Přehled od AI a jestli vám v cestě nestojí technika?** Objednejte si [Audit AI viditelnosti](/audit/) za 3 600 Kč bez DPH. Audit mimo jiné zjišťuje, co o značce říkají ChatGPT, Perplexity a Přehled od AI, kontroluje přístup AI robotů, indexaci a robots.txt i to, jestli obsah nabízí citovatelné odpovědi.
+
+*Zdroje: Google Search Central — [Attribution and factuality in Search generative AI features](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality) (24. 11. 2026), [Control how your content is used for generative AI at Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) (24. 11. 2026), [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) (10. 12. 2025); nápověda Search Console — [Ovládání generativní AI ve Vyhledávání](https://support.google.com/webmasters/answer/16908024?hl=cs), [Přehled výkonu v generativní AI](https://support.google.com/webmasters/answer/16984139?hl=cs). Stav k 30. 11. 2026.*

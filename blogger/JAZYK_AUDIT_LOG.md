@@ -2043,3 +2043,20 @@ výsledky Google ukončil“ · „Pokud markup používáte“ → „Pokud str
 „Nejčastější issue v praxi … z DB“ → „Častá chyba v praxi … z databáze“ · „růst výskyt … obsahová základna“ → „růst výskytu …
 obsahové základně“.
 
+## 2026-11-30 · `jak-google-vybira-zdroje-ai-odpovedi` (nový článek)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v75, beze změny |
+| Mechanický checker | draft 1 nález („Přehledech od AI“ → jednotné číslo), po opravě i po všech kolech **0 nálezů**, 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 0 blocker, 6 varování a 1 tip, vše přijato: úvod bez opakování krátké odpovědi, dva H2 s pointou, kalky „pravidlové zábrany“ a „kontroluje proti …, jestli“, sebestačná FAQ o syndikaci, „chybné přiřazení zdroje“ místo „atribuce“, „zvláštní strukturovaná data“ místo „značkování“ |
+| Závěrečný audit | C5b: všech 8 oprav kola 1 obstálo; 1 nový blocker v přepsaném H2 („může“ u souvisejících vyhledávání) opraven |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — „atribuce“ je v marketingu dvojznačná (připisování konverzí × přiřazení zdroje), ale jako slovo vadou není; řešeno v textu, ne ve slovníku |
+
+**Opraveno:** „Bezpečnostní a pravidlové zábrany“ (kalk *policy guardrails*) → „Kontrola bezpečnosti a dodržování pravidel“ ·
+„Odpověď se ukotvuje a kontroluje proti … zdrojům, jestli…“ → „Odpověď vychází z řady spolehlivých zdrojů… Google ověřuje, jestli
+je tyto zdroje dokládají.“ · „Chybná atribuce“ → „Chybné přiřazení zdroje“ (5×) · „Postup podle dokumentace závisí na situaci“
+(FAQ bez podmětu) → „Pokud Přehled od AI připisuje váš obsah jinému webu…“ · „zvláštní značkování schema.org“ → „zvláštní
+strukturovaná data“.
+
