@@ -1,14 +1,14 @@
 ---
 title: "Person: strukturovaná data pro autora 2026"
-description: "Person strukturovaná data (JSON-LD) pomáhají AI a Googlu pochopit, kdo je autor. Návod se sameAs, @id a příkladem kódu pro E-E-A-T a AI citace."
-answer: "Person je typ strukturovaných dat, kterým strojově popíšete autora — jméno, roli, profily a oblasti expertízy. Pomáhá AI i Googlu lépe pochopit, kdo obsah vytvořil, a propojit ho s dalšími veřejnými profily. Klíčová je vlastnost sameAs s odkazy na profily jako LinkedIn nebo Wikidata a stabilní @id, který u všech článků autora zvyšuje šanci na konzistentní propojení do jedné entity."
+description: "Person strukturovaná data (JSON-LD) podle dokumentace Googlu pomáhají pochopit, kdo je autor článku. Návod se sameAs, @id a příkladem kódu pro E-E-A-T."
+answer: "Person je typ strukturovaných dat, kterým strojově popíšete autora — jméno, roli, profily a oblasti expertízy. U autora článku Google v dokumentaci doporučuje uvést typ a url nebo sameAs, aby autora lépe pochopil a odlišil od jmenovců. Stabilní @id drží zápis autora napříč články konzistentní. Že stejná data čtou AI asistenti, doložené nemáme."
 slug: "person-data-pro-autora"
 category: "tutorial"
 tags:
   - "strukturovana-data"
   - "duveryhodnost"
 published: "2026-07-11"
-updated: "2026-09-15"
+updated: "2026-11-30"
 keywords:
   - "person schema autor"
   - "autor strukturovaná data"
@@ -18,17 +18,17 @@ keywords:
 variant: "rich"
 faq:
   - q: "Co je Person a k čemu autorovi je?"
-    a: "Person je typ ze slovníku Schema.org, kterým strojově čitelně popíšete autora: jméno, roli, profily a oblasti expertízy. Pomáhá Googlu i AI rozpoznat autora jako entitu a propojit signály o něm napříč webem. V éře AI, kde roste váha toho, kdo obsah píše (E-E-A-T), tato data technicky popisují autora a mohou pomoci systémům propojit obsah s dalšími signály o něm."
+    a: "Person je typ ze slovníku Schema.org, kterým strojově čitelně popíšete autora: jméno, roli, profily a oblasti expertízy. U autora článku Google v dokumentaci doporučuje uvést typ a url nebo sameAs, aby lépe pochopil, kdo autor je. Že stejná data využívají AI asistenti, doložené nemáme."
   - q: "Co je sameAs a proč je pro autora klíčové?"
-    a: "sameAs je vlastnost, do které dáte URL profilů, které autora pomáhají spolehlivě identifikovat — například LinkedIn, Wikidata, X nebo osobní web. Právě to Googlu a AI pomáhá odlišit vašeho autora od kohokoli jiného se stejným jménem. Důvěryhodné a dobře udržované profily mohou toto odlišení usnadnit. Doporučuje se aspoň jeden hlavní profil, ideálně víc."
+    a: "sameAs je vlastnost, do které dáte URL profilů, které autora pomáhají spolehlivě identifikovat — například LinkedIn, Wikidata, X nebo osobní web. Google podle své dokumentace umí sameAs i url použít k odlišení autora od jmenovců; u AI asistentů to doložené nemáme. Důvěryhodné a dobře udržované profily mohou toto odlišení usnadnit. Doporučuje se aspoň jeden hlavní profil, ideálně víc."
   - q: "Co je @id a proč ho opakovat?"
-    a: "@id je stabilní identifikátor autora, například adresa jeho profilu s kotvou. Když ten samý @id použijete v Person datech na profilu i ve všech článcích, které napsal, zvýší se šance, že si Google a AI jednotlivé zmínky spojí s jedním autorem místo toho, aby ho na každé stránce chápaly jako jinou osobu. Konzistentní @id je proto silnější než definovat autora znovu na každé stránce."
+    a: "@id je stabilní identifikátor autora, například adresa jeho profilu s kotvou. Když ten samý @id použijete v Person datech na profilu i ve všech článcích, které napsal, odkazujete v datech na tutéž osobu místo několika různých. Je to konzistence zápisu; že díky ní Google nebo AI asistenti zmínky spolehlivěji spojí, doložené nemáme."
   - q: "Kam JSON-LD s Person vložit?"
     a: "JSON-LD vložte do značky script s typem application/ld+json na stránce. Osvědčený postup je definovat autora typem Person jednou na jeho autorském profilu a v jednotlivých článcích u autora uvést typ, jméno a url se stejným @id. V praxi to bývá součást šablony článku nebo autorské stránky ve vašem systému nebo CMS."
   - q: "Musí data sedět s viditelným obsahem stránky?"
     a: "Ano, a je to zásadní. Strukturovaná data by měla odpovídat tomu, co je na stránce reálně vidět — jméno autora, jeho role a profily. Nevymýšlejte tituly, kredence ani profily, které autor nemá. Nesoulad mezi daty a obsahem je riziko a u citlivých témat, jako je zdraví, finance nebo právo, obzvlášť."
   - q: "Platí to i pro české autory?"
-    a: "Ano. Do sameAs přidejte relevantní veřejné profily autora, typicky například LinkedIn, a u známějších osob může dávat smysl i položka na Wikidatech, pokud existuje. Autorský profil pište česky a jméno uvádějte konzistentně, se stejnou diakritikou napříč webem i profily. Princip je stejný jako jinde: jasně a konzistentně popsaná entita autora pomáhá AI i Googlu pochopit, kdo obsah píše."
+    a: "Pro české autory platí stejné doporučení Googlu: v datech článku uvést u autora typ a platné url nebo sameAs. Do sameAs patří skutečné veřejné profily autora, například LinkedIn či existující položka na Wikidatech. Autorský profil pište česky a jméno uvádějte konzistentně napříč webem i profily. Účinek těchto dat na AI asistenty doložený nemáme."
 ---
 
 import Insight from "~/components/blocks/Insight.astro";
@@ -40,7 +40,7 @@ import DoDont from "~/components/blocks/DoDont.astro";
 import Do from "~/components/blocks/Do.astro";
 import Dont from "~/components/blocks/Dont.astro";
 
-**Person je typ strukturovaných dat, kterým strojově popíšete autora — jméno, roli, profily a oblasti expertízy — a pomůžete tak Googlu i AI lépe pochopit, kdo obsah vytvořil.** Klíčem jsou dvě věci: vlastnost `sameAs` s odkazy na profily jako LinkedIn nebo Wikidata a stabilní `@id`, který u všech článků zvyšuje šanci na konzistentní propojení autora do jedné entity. Tento návod ukazuje, jak Person data nasadit, i s příkladem kódu.
+**Person je typ strukturovaných dat, kterým strojově popíšete autora — jméno, roli, profily a oblasti expertízy. U autora článku Google v dokumentaci doporučuje uvést typ a url nebo sameAs, aby lépe pochopil, kdo obsah vytvořil.** Klíčem jsou dvě věci: vlastnost `sameAs` s odkazy na profily jako LinkedIn nebo Wikidata a stabilní `@id`, který drží zápis autora napříč články konzistentní. Tento návod ukazuje, jak Person data nasadit, i s příkladem kódu.
 
 ## Co Person řeší
 
@@ -49,7 +49,7 @@ Vyhledávače i některé AI systémy při interpretaci obsahu pracují i s **en
 Tento článek je technický protějšek k tomu, jak vůbec [autorský profil pro AI](/blog/autorsky-profil-pro-ai/) postavit — tam řešíme obsah a strategii, tady konkrétní strukturovaná data.
 
 <Insight tone="accent">
-Samo o sobě Person data nejsou kouzlo. Fungují ale jako jasná vizitka: říkají strojům, že za obsahem stojí konkrétní, ověřitelná osoba s doloženými profily. To může systémům pomoci autora správně identifikovat, když interpretují obsah.
+Samo o sobě Person data nejsou kouzlo. Fungují jako vizitka zapsaná strojově čitelně: kdo za obsahem stojí a jaké má veřejné profily. Google u autora článku podle dokumentace doporučuje typ a url nebo sameAs; jiným systémům tu konkrétní účinek nepřipisujeme.
 </Insight>
 
 ## Klíčové vlastnosti Person
@@ -59,14 +59,14 @@ Nemusíte vyplnit všechno, ale některé vlastnosti mají větší váhu než j
 <CompareTable
   leftLabel="Vlastnost"
   leftTone="accent"
-  rightLabel="Co říká AI a Googlu"
+  rightLabel="Co vlastnost zapisuje"
   rightTone="accent"
   rows={[
     { icon: "🪪", label: "name", left: "Jméno", right: "Celé jméno autora; musí sedět s tím, jak je uvedený u článků" },
-    { icon: "🔗", label: "sameAs", left: "Profily", right: "Odkazy na LinkedIn, Wikidata, osobní web — odliší autora od jmenovců" },
+    { icon: "🔗", label: "sameAs", left: "Profily", right: "Odkazy na LinkedIn, Wikidata, osobní web; Google je podle dokumentace umí použít k odlišení autora" },
     { icon: "💼", label: "jobTitle a worksFor", left: "Role a firma", right: "Pozice autora a organizace, pro kterou pracuje (uvádějte, jen když vztah reálně platí)" },
     { icon: "🧠", label: "knowsAbout", left: "Expertíza", right: "Témata, kterým autor rozumí; Google ji v dokumentaci neuvádí" },
-    { icon: "🆔", label: "@id", left: "Identita", right: "Stabilní identifikátor, který pomáhá propojit články autora do jedné entity" },
+    { icon: "🆔", label: "@id", left: "Identita", right: "Stabilní identifikátor, kterým v datech odkazujete na tutéž osobu" },
   ]}
 />
 
@@ -74,7 +74,7 @@ Co od knowsAbout čekat a jak ji zapsat s odkazem na Wikidata, rozebírá [samos
 
 ## sameAs a @id — srdce autorské entity
 
-Dvě vlastnosti mívají v praxi největší význam. **`sameAs`** dá AI a Googlu odkazy, které autora pomáhají spolehlivě identifikovat — obecně platí, že důvěryhodné a dobře udržované profily (třeba [LinkedIn](/blog/linkedin-pro-ai-citace/) a [Wikidata](/blog/znacka-na-wikipedii-pro-ai/)) mohou odlišení autora od jmenovců usnadnit. **`@id`** je stabilní identifikátor, který zopakujete u všech článků autora, což zvýší šanci, že si systémy jednotlivé zmínky spojí s jedním autorem.
+Dvě vlastnosti mívají v praxi největší význam. **`sameAs`** dá Googlu odkazy, které autora pomáhají spolehlivě identifikovat — obecně platí, že důvěryhodné a dobře udržované profily (třeba [LinkedIn](/blog/linkedin-pro-ai-citace/) a [Wikidata](/blog/znacka-na-wikipedii-pro-ai/)) mohou odlišení autora od jmenovců usnadnit. **`@id`** je stabilní identifikátor, který zopakujete u všech článků autora; zápis autora je tak konzistentní, doložená záruka sloučení zmínek to ale není.
 
 ## Příklad JSON-LD
 
@@ -130,7 +130,7 @@ Jde o zjednodušený příklad. V praxi bývá vhodné mít vydavatele (`Organiz
     },
     {
       title: "Přiřaďte stabilní identifikátor a opakujte ho",
-      text: "Autorovi dejte jeden stabilní @id a ten samý použijte u všech jeho článků, což zvýší šanci, že si systémy jednotlivé zmínky spojí s jedním autorem místo mnoha různých osob.",
+      text: "Autorovi dejte jeden stabilní @id a ten samý použijte u všech jeho článků, aby data odkazovala na tutéž osobu, ne na mnoho různých.",
     },
     {
       title: "Propojte článek s autorem",
@@ -146,11 +146,11 @@ Jde o zjednodušený příklad. V praxi bývá vhodné mít vydavatele (`Organiz
 ## Nejčastější chyby
 
 <MistakeGrid>
-  <Mistake num="01" title="Chybějící sameAs">
-    Bez odkazů na profily může být pro AI i Google těžší odlišit autora od jmenovců. sameAs patří k nejdůležitějším vlastnostem pro odlišení autora od jmenovců.
+  <Mistake num="01" title="Autor bez url i sameAs">
+    Google u autora článku doporučuje typ a platné url nebo sameAs, aby autora lépe pochopil a odlišil od jmenovců. Chybějící sameAs samo chybou není, pokud autora identifikuje url.
   </Mistake>
   <Mistake num="02" title="Různý @id na každém článku">
-    Když má autor na každé stránce jiný identifikátor, je pro stroje těžší poznat, že jde o stejného autora. Stabilní @id opakujte všude stejný.
+    Když má autor na každé stránce jiný identifikátor, data popisují několik různých osob místo jedné. Stabilní @id opakujte všude stejný.
   </Mistake>
   <Mistake num="03" title="Data neodpovídají stránce">
     Jméno nebo role v datech, které se liší od toho, co je na stránce vidět, jsou nesoulad. Strukturovaná data mají popisovat realitu, ne ji vylepšovat.
@@ -172,7 +172,7 @@ Jde o zjednodušený příklad. V praxi bývá vhodné mít vydavatele (`Organiz
   </Do>
   <Dont>
 
-  - Nechávat Person data bez sameAs.
+  - Vynechat u autora článku současně url i sameAs.
   - Dávat autorovi jiný @id na každé stránce.
   - Odkazovat na cizí nebo neexistující profily.
   - Vymýšlet tituly a kredence, které autor nemá.
@@ -183,12 +183,12 @@ Jde o zjednodušený příklad. V praxi bývá vhodné mít vydavatele (`Organiz
 
 ## Co si z článku odnést
 
-- **Person data popisují autora jako entitu** — jméno, role, profily a expertíza pro AI i Google.
-- **sameAs patří k nejdůležitějším** — odkazy na LinkedIn a Wikidata pomáhají odlišit autora od jmenovců.
-- **Stabilní @id opakujte** u všech článků, aby se autor sloučil do jedné entity.
+- **Person data popisují autora strojově čitelně** — jméno, role, profily a expertíza.
+- **U autora článku Google doporučuje typ a url nebo sameAs** — odkazy na skutečné profily mu podle dokumentace pomáhají odlišit autora od jmenovců.
+- **Stabilní @id opakujte** u všech článků, aby data odkazovala na tutéž osobu.
 - **Článek uvádí u autora typ, jméno a url se stejným @id** — plný popis je jednou na profilu.
 - **Data musí sedět s viditelným obsahem** — žádné vymyšlené tituly.
-- **Person data pomáhají pochopit, kdo je autorem** — ověřte výsledek [testem AI viditelnosti](/blog/test-viditelnosti-v-ai/).
+- **Platnost dat a výskyt v AI odpovědích ověřujte zvlášť** — odpověď asistenta sama neprokazuje, že Person data četl; pomůže [test AI viditelnosti](/blog/test-viditelnosti-v-ai/).
 
 ---
 

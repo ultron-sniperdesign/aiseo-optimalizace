@@ -2,7 +2,7 @@
 title: "Perplexity SEO: citace v Perplexity AI krok za krokem"
 seoTitle: "Optimalizace pro Perplexity: 4 kroky k citaci v odpovědích"
 description: "Perplexity SEO krok za krokem: aktuálnost obsahu, citovatelná struktura, strukturovaná data a shoda napříč zdroji v Perplexity AI."
-answer: "Perplexity SEO je optimalizace webu tak, aby vás Perplexity AI uvádělo jako citovaný zdroj ve svých odpovědích. Oproti jiným nástrojům klade velký důraz na aktuálnost obsahu, přehlednou citovatelnou strukturu a shodu informací napříč nezávislými zdroji. Stojí na čtyřech pilířích: faktický obsah, aktuálnost, strukturovaná data a konzistentní zmínky jinde. Citaci nelze zaručit, ale dá se ovlivnit."
+answer: "Perplexity SEO je optimalizace webu tak, aby vás Perplexity AI uvádělo jako citovaný zdroj ve svých odpovědích. Oproti jiným nástrojům klade velký důraz na aktuálnost obsahu, přehlednou citovatelnou strukturu a shodu informací napříč nezávislými zdroji. Stojí hlavně na faktickém obsahu, aktuálnosti a konzistentních zmínkách jinde; přínos strukturovaných dat doložený nemáme. Citaci nelze zaručit, ale dá se ovlivnit."
 slug: "perplexity-seo"
 category: "tutorial"
 tags:
@@ -21,7 +21,7 @@ keywords:
   - "strukturovaná data"
 faq:
   - q: "Co je Perplexity SEO?"
-    a: "Perplexity SEO je optimalizace webu tak, aby vás Perplexity AI uvádělo jako citovaný zdroj ve svých odpovědích. Týká se obsahu (faktické, dobře strukturované odpovědi), jeho aktuálnosti, strukturovaných dat a toho, jak konzistentně se o vaší značce píše napříč weby."
+    a: "Perplexity SEO je optimalizace webu tak, aby vás Perplexity AI uvádělo jako citovaný zdroj ve svých odpovědích. Týká se obsahu (faktické, dobře strukturované odpovědi), jeho aktuálnosti a toho, jak konzistentně se o vaší značce píše napříč weby. Strukturovaná data patří k běžnému SEO; jejich přínos pro citace v Perplexity doložený nemáme."
   - q: "Čím se Perplexity liší od ChatGPT a Googlu?"
     a: "Perplexity u vyhledávacích odpovědí typicky zobrazuje citované zdroje a podle dostupných pozorování klade velký důraz na čerstvost obsahu a na shodu informací napříč nezávislými weby. U části dotazů se mezi zdroji objevuje i komunitní obsah, například Reddit."
   - q: "Jak rychle se obsah objeví v citacích Perplexity?"
@@ -39,9 +39,9 @@ import Insight from "../../components/blocks/Insight.astro";
 import MistakeGrid from "../../components/blocks/MistakeGrid.astro";
 import Mistake from "../../components/blocks/Mistake.astro";
 
-## Perplexity SEO: čtyři pilíře a praktická taktika navíc
+## <span class="hl">Perplexity SEO</span> — <strong>obsah, aktuálnost a shoda zdrojů</strong>
 
-**Perplexity SEO je optimalizace webu tak, aby vás Perplexity AI uvádělo jako citovaný zdroj ve svých odpovědích.** Stojí na čtyřech pilířích: faktický a dobře strukturovaný obsah, jeho aktuálnost, strukturovaná data a konzistentní zmínky o značce jinde na webu.
+**Perplexity SEO je optimalizace webu tak, aby vás Perplexity AI uvádělo jako citovaný zdroj ve svých odpovědích.** Stojí hlavně na faktickém a dobře strukturovaném obsahu, jeho aktuálnosti a konzistentních zmínkách o značce jinde na webu; strukturovaná data patří k běžnému SEO a jejich přínos pro citace v Perplexity doložený nemáme.
 
 Perplexity u vyhledávacích odpovědí typicky zobrazuje citované zdroje, takže je často vidět, z jakých webů odpověď vychází. Proti obecné [generativní optimalizaci (GEO)](/geo/) i proti [optimalizaci pro ChatGPT](/blog/chatgpt-seo/) tu hraje výraznější roli **aktuálnost obsahu** a **shoda informací napříč nezávislými zdroji**.
 
@@ -89,9 +89,9 @@ Jsou to **zahraniční analýzy s velkým rozptylem**, ne změřený mechanismus
 
 Praktický překlad: u témat, kde se stav rychle mění, si nastavte revizi **jednou za měsíc až kvartál** a při ní opravdu projděte data. U stabilních témat stačí ročně.
 
-## Krok 3: Nasaďte strukturovaná data
+## Krok 3: <span class="hl">Strukturovaná data</span> — <strong>součást běžného SEO</strong>
 
-<span class="hl">Strukturovaná data</span> pomáhají vyhledávačům a AI ekosystému lépe pochopit typ obsahu, autora a organizaci. Sama o sobě citaci nezajistí, ale zlepšují strojovou čitelnost webu. Nasaďte alespoň základ a ověřte jeho validitu:
+<span class="hl">Strukturovaná data</span> strojově čitelně popisují typ obsahu, autora a organizaci. Google je podle své dokumentace používá k pochopení obsahu stránky a Bing uvádí, že mohou podpořit jasnější ukotvení odpovědí ve zdrojích, viditelnost ani návštěvnost z toho ale nezaručují; značkování musí přesně odpovídat viditelnému obsahu stránky. Jak s nimi pracuje Perplexity, doložené nemáme; citaci sama o sobě nezajistí. Nasaďte alespoň základ a ověřte jeho validitu:
 
 <Checklist tone="accent" title="Co nasadit: strukturovaná data a viditelný obsah" items={[
   { title: "Article + drobečková navigace (BreadcrumbList)", desc: "na obsahových a článkových stránkách." },
@@ -99,7 +99,7 @@ Praktický překlad: u témat, kde se stav rychle mění, si nastavte revizi **j
   { title: "Organization", desc: "s kontaktními údaji značky." }
 ]} />
 
-Syntaxi ověřte ve validátoru strukturovaných dat Schema.org; **Test rozšířených výsledků** (Rich Results Test) používejte pro typy, které Google podporuje v rozšířených výsledcích. Validní data nezaručí citaci, ale snižují riziko, že stroje obsah špatně pochopí. Patří to i do širšího [auditu AI viditelnosti](/blog/ai-seo-audit/).
+Syntaxi ověřte ve validátoru strukturovaných dat Schema.org; **Test rozšířených výsledků** (Rich Results Test) používejte pro typy, které Google podporuje v rozšířených výsledcích. Platnost zápisu sama neprokazuje, že ho Perplexity využívá, ani nezaručuje citaci. Patří to i do širšího [auditu AI viditelnosti](/blog/ai-seo-audit/).
 
 ## Krok 4: Vytvořte shodu napříč zdroji
 

@@ -7,7 +7,7 @@ category: "tutorial"
 tags:
   - "strukturovana-data"
 published: "2026-06-07"
-updated: "2026-09-04"
+updated: "2026-11-30"
 variant: "rich"
 keywords:
   - "strukturovaná data pro ai"
@@ -31,7 +31,7 @@ faq:
   - q: "Musí strukturovaná data odpovídat textu na stránce?"
     a: "Ano. Obecné pokyny Googlu to říkají přímo: neoznačujte obsah, který čtenář na stránce nevidí. U produktu jde o cenu, dostupnost a hodnocení, u článku o autora a data, u FAQ o otázky a odpovědi. Nesoulad je porušení pokynů, ne detail."
   - q: "Pomáhají strukturovaná data k citaci v ChatGPT a Perplexity?"
-    a: "Z veřejných zdrojů to doložit nejde. Google k vlastním AI funkcím uvádí, že strukturovaná data pro generativní vyhledávání povinná nejsou a žádné zvláštní značení přidávat nemusíte. Ostatní systémy o svých vstupech nic srovnatelného nezveřejňují. Data pomáhají strojové čitelnosti, citaci ale nezakládají."
+    a: "V dokumentaci OpenAI, Perplexity a Anthropicu jsme při rešerši 11. 10. 2026 doklad, že strukturovaná data ze stránky využívají, nenašli; neznamená to, že je nepoužívají. Google k vlastním AI funkcím uvádí, že strukturovaná data pro generativní vyhledávání povinná nejsou a žádné zvláštní značení přidávat nemusíte. Bing uvádí, že mohou podpořit jasnější ukotvení odpovědí, viditelnost ale nezaručují. Citaci data nezakládají."
 ---
 
 import Checklist from "../../components/blocks/Checklist.astro";
@@ -43,12 +43,12 @@ import Stepper from "../../components/blocks/Stepper.astro";
 
 ## Strukturovaná data pro AI: co to je a proč na nich záleží
 
-**Strukturovaná data jsou strojově čitelné popisy obsahu, nejčastěji v JSON-LD, které strojům říkají, co stránka obsahuje: kdo je autor, kolik produkt stojí, kam stránka patří ve struktuře webu.** Vyhledávačům i dalším systémům, které stránku strojově zpracovávají, můžou usnadnit rozpoznání faktů a typu obsahu. Neplyne z nich ale povinnost pro generativní AI ani nárok na citaci.
+**Strukturovaná data jsou strojově čitelné popisy obsahu, nejčastěji v JSON-LD, které strojům říkají, co stránka obsahuje: kdo je autor, kolik produkt stojí, kam stránka patří ve struktuře webu.** Google je podle své dokumentace používá k pochopení obsahu stránky; využití jinými systémy je potřeba doložit zvlášť. Neplyne z nich ale povinnost pro generativní AI ani nárok na citaci.
 
 Co se ale liší typ od typu, je **to, co za ně dostanete od Googlu**. U některých typů Google popisuje konkrétní zobrazení ve výsledcích, u jiných ne — a dva typy, které se ještě donedávna doporučovaly plošně, mezitím zobrazení ztratily. Tenhle návod je proto postavený na jednom rozlišení: **typ s dokumentovanou funkcí versus typ, který je jen strojově čitelný popis.**
 
 <Insight tone="accent" icon="!" label="Co si odnést">
-  Strukturovaná data pomáhají strojům obsah pochopit, ale nejsou spínač citace. Google sám uvádí, že pro generativní AI žádná speciální data potřeba nejsou. Vždy musí odpovídat viditelnému textu — jinak jdou proti jeho obecným pokynům.
+  Google podle své dokumentace používá strukturovaná data k pochopení obsahu stránky, spínač citace to ale není. Sám uvádí, že pro generativní AI žádná speciální data potřeba nejsou. Vždy musí odpovídat viditelnému textu — jinak jdou proti jeho obecným pokynům.
 </Insight>
 
 ## Co Google říká o strukturovaných datech a AI
@@ -70,7 +70,7 @@ Rozdělení, které vydrží déle než jakýkoli seznam „nejlepších typů�
     { icon: "🎯", label: "Příklady", left: "Article, Product, Organization, BreadcrumbList (v galerii vedený jako Breadcrumb), Event, Recipe, VideoObject", right: "FAQPage, HowTo, CollectionPage a další typy ze slovníku schema.org" },
     { icon: "📐", label: "Jak se pozná", left: "má vlastní stránku v galerii strukturovaných dat, včetně povinných polí", right: "je na schema.org, ale v galerii Googlu ho nenajdete" },
     { icon: "🔍", label: "Čím ověřit", left: "test rozšířených výsledků od Googlu", right: "validátor schema.org" },
-    { icon: "🤖", label: "Vztah k AI", left: "žádný zvláštní — Google zvláštní typ pro AI nevyžaduje", right: "totéž; strojová čitelnost pomáhá, nárok nezakládá" },
+    { icon: "🤖", label: "Vztah k AI", left: "žádný zvláštní — Google zvláštní typ pro AI nevyžaduje", right: "totéž; přínos Google nedokumentuje" },
   ]}
 />
 
@@ -132,7 +132,7 @@ Tohle je pravidlo, ne doporučení. Obecné pokyny Googlu ke strukturovaným dat
 - U **FAQPage** o otázky a odpovědi, které na stránce reálně jsou.
 - U **Organization** o kontakty a profily.
 
-Nesoulad není kosmetická vada: je to porušení pokynů, které může skončit ručním opatřením. A u AI systémů platí totéž z jiného důvodu — data, která si protiřečí s textem, snižují důvěryhodnost obojího.
+Nesoulad není kosmetická vada: je to porušení pokynů, které může skončit ručním opatřením. Soulad s viditelným obsahem požaduje i Bing.
 
 ## Jak strukturovaná data validovat
 
@@ -151,7 +151,7 @@ Dva nástroje, každý na něco jiného — [test rozšířených výsledků](ht
   ]}
 />
 
-Po nasazení se vyplatí zeptat se ChatGPT nebo Perplexity na obsah stránky a sledovat, jaké údaje z ní berou. Berte to jako orientační kontrolu, ne jako měření — a jen u režimů, které mají přístup k webu. Systematičtější postup má [test viditelnosti v AI](/blog/test-viditelnosti-v-ai/) a co z vlastního testování vyšlo nám, shrnuje [test vlivu strukturovaných dat na citace](/blog/schema-markup-ai-citace-test/).
+Po nasazení se vyplatí zeptat se ChatGPT nebo Perplexity na obsah stránky a sledovat, jaké údaje z ní berou. Berte to jako orientační kontrolu, ne jako měření — a jen u režimů, které mají přístup k webu. Systematičtější postup má [test viditelnosti v AI](/blog/test-viditelnosti-v-ai/) a zahraniční test dodatečného přidání JSON-LD i jeho omezení rozebíráme v [článku o vlivu strukturovaných dat na citace](/blog/schema-markup-ai-citace-test/).
 
 ## Postup krok za krokem
 
@@ -195,7 +195,7 @@ Konkrétně: [Organization schema pro značku](/blog/organization-schema-pro-zna
 
 ## Co dál: zasaďte strukturovaná data do celku
 
-Strukturovaná data jsou technická vrstva, která pomáhá stroji obsah pochopit. Bez kvalitního obsahu a důvěryhodnosti samy o sobě nestačí. Celý obraz shrnuje [praktický checklist SEO pro AI](/blog/seo-pro-ai/), důvěryhodnost rozebírá [E-E-A-T pro AI](/blog/e-e-a-t-pro-ai/) a obsahovou stránku [obsah pro AI éru](/blog/ai-seo-content/).
+Strukturovaná data jsou technická vrstva, kterou Google podle své dokumentace používá k pochopení obsahu stránky. Bez kvalitního obsahu a důvěryhodnosti samy o sobě nestačí. Celý obraz shrnuje [praktický checklist SEO pro AI](/blog/seo-pro-ai/), důvěryhodnost rozebírá [E-E-A-T pro AI](/blog/e-e-a-t-pro-ai/) a obsahovou stránku [obsah pro AI éru](/blog/ai-seo-content/).
 
 Máte hotový web a potřebujete najít chyby v datech napříč šablonami? [Audit AI viditelnosti](/audit/) za 3 600 Kč bez DPH projde šablony typ po typu a ukáže, kde chybí povinná pole a kde jsou data v rozporu s obsahem. Připravujete nové šablony nebo zadání pro vývojáře? Pak dává větší smysl [AI SEO Wireframe Pack](/pack/) za 1 490 Kč včetně DPH.
 

@@ -41,7 +41,7 @@ import Mistake from "../../components/blocks/Mistake.astro";
 
 ## <span class="hl">Audit AI viditelnosti</span> krok za krokem — <strong>pět vrstev, které projdete</strong>
 
-**Audit AI viditelnosti je kontrola, jak je váš web připravený na citace a zmínky v AI odpovědích.** Projde **pět vrstev** v logickém pořadí: jestli vás AI vyhledávače vůbec zmiňují, jestli k vašemu webu pustí své roboty, jestli vašemu obsahu rozumí stroje, jestli je text napsaný tak, aby šel citovat, a jak si to celé měřit v čase. Tenhle návod je **na svépomoc** — základní průchod na menším nebo středním webu většinou zvládnete během jednoho odpoledne, převážně se zdarma dostupnými nástroji.
+**Audit AI viditelnosti je kontrola, jak je váš web připravený na citace a zmínky v AI odpovědích.** Projde **pět vrstev** v logickém pořadí: jestli vás AI vyhledávače vůbec zmiňují, jestli k vašemu webu pustí své roboty, jestli jsou strukturovaná data platná a odpovídají viditelnému obsahu, jestli je text napsaný tak, aby šel citovat, a jak si to celé měřit v čase. Tenhle návod je **na svépomoc** — základní průchod na menším nebo středním webu většinou zvládnete během jednoho odpoledne, převážně se zdarma dostupnými nástroji.
 
 Proč to vůbec řešit odděleně od klasického SEO? Protože pozice v Googlu a citace v AI odpovědích spolu nemusí souviset. Podle analýz z roku 2025 mívá značná část stránek často citovaných v ChatGPT slabou až nulovou organickou viditelnost v Googlu. Dobrý klasický [SEO audit](/blog/seo-audit-co-kontrolovat/) je základ, ale AI vrstvu nepokryje.
 
@@ -82,9 +82,9 @@ Rozlišujte přitom mezi roboty pro klasickou indexaci, pro trénink modelů a p
 
 Často se zmiňuje i soubor `llms.txt`. Berte ho s rezervou: popisuje, co na webu je, ale podle dostupných analýz z roku 2025 nebylo jeho plošné využívání velkými AI platformami prokázané. V roce 2026 ho proto berte jako doplněk — prioritou jsou strukturovaná data a obsah.
 
-## Krok 3: Rozumí vám stroje? (strukturovaná data)
+## Krok 3: <span class="hl">Strukturovaná data</span> — <strong>platná a v souladu s obsahem</strong>
 
-<span class="hl">Strukturovaná data</span> jsou strojově čitelný popis obsahu stránky — pomáhají vyhledávačům a AI systémům lépe rozpoznat typ stránky, autora, organizaci, produkt, cenu, dostupnost nebo časté dotazy (základní HTML strukturu ale nenahrazují). Dopad není kosmetický: snižují riziko, že stroje stránku interpretují špatně.
+<span class="hl">Strukturovaná data</span> jsou strojově čitelný popis obsahu stránky — typu stránky, autora, organizace, produktu, ceny, dostupnosti nebo častých dotazů (základní HTML strukturu ale nenahrazují). Google je podle své dokumentace používá k pochopení obsahu stránky a doporučuje je kvůli způsobilosti k rozšířeným výsledkům; pro funkce s AI žádná zvláštní data nepožaduje. Bing v pokynech pro webmastery uvádí, že mohou podpořit jasnější ukotvení odpovědí ve zdrojích, viditelnost ale nezaručují.
 
 V auditu projděte, jestli máte plošně nasazené alespoň základní typy a jestli jsou validní:
 
@@ -95,7 +95,7 @@ V auditu projděte, jestli máte plošně nasazené alespoň základní typy a j
   { title: "Product (u e-shopů)", desc: "cena a dostupnost produktu." }
 ]} />
 
-Ověřte to v **Testu rozšířených výsledků** (Rich Results Test) a ve validátoru strukturovaných dat Schema.org. Proč na tom u AI tolik záleží a jak strukturu obsahu postavit, rozvádí [návod na strukturu pilířového obsahu](/blog/jak-strukturovat-pillar-content/) a sekce o [generativní optimalizaci (GEO)](/geo/).
+Shodu zápisu se slovníkem ověřte ve validátoru strukturovaných dat Schema.org; **Test rozšířených výsledků** (Rich Results Test) od Googlu používejte pro typy, které Google podporuje v rozšířených výsledcích — FAQPage mezi ně už nepatří. Výsledek porovnejte s viditelným obsahem stránky. Jak strukturu obsahu postavit, rozvádí [návod na strukturu pilířového obsahu](/blog/jak-strukturovat-pillar-content/) a sekce o [generativní optimalizaci (GEO)](/geo/).
 
 ## Krok 4: Je obsah napsaný tak, aby šel citovat?
 

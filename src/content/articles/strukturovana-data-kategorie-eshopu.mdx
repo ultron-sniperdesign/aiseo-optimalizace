@@ -9,7 +9,7 @@ tags:
   - "strukturovana-data"
   - "eshopy"
 published: "2026-09-03"
-updated: "2026-09-03"
+updated: "2026-11-30"
 variant: "rich"
 keywords:
   - "collectionpage schema"
@@ -25,7 +25,7 @@ faq:
   - q: "Co tedy na kategorii zapsat?"
     a: "BreadcrumbList, který má u Googlu dokumentovanou funkci a říká, kam kategorie patří ve struktuře webu. ItemList a CollectionPage můžete doplnit jako strojově čitelný popis, ale bez očekávání, že spustí funkci ve výsledcích."
   - q: "Pomůžou strukturovaná data kategorie k citaci v AI?"
-    a: "Google ve svém průvodci k optimalizaci pro generativní AI uvádí, že strukturovaná data pro generativní vyhledávání nejsou povinná a žádné zvláštní značení podle schema.org přidávat nemusíte — zároveň doporučuje je dál používat kvůli rozšířeným výsledkům. Data tedy pomáhají strojům porozumět stránce, ale nejsou vstupenkou do AI odpovědí."
+    a: "Google ve svém průvodci k optimalizaci pro generativní AI uvádí, že strukturovaná data pro generativní vyhledávání nejsou povinná a žádné zvláštní značení podle schema.org přidávat nemusíte — zároveň doporučuje je dál používat kvůli rozšířeným výsledkům. Google je podle své dokumentace používá k pochopení obsahu stránky, vstupenkou do AI odpovědí ale nejsou."
   - q: "Jaké vlastnosti má BreadcrumbList povinné?"
     a: "Povinné je itemListElement a v každém ListItem položky position a name; item, tedy adresa, je povinná kromě poslední položky řetězce — tam si Google podle dokumentace vezme adresu samotné stránky."
   - q: "Musí ItemList odpovídat tomu, co je na stránce?"
@@ -107,7 +107,7 @@ Do HTML se JSON-LD vkládá do `<script type="application/ld+json">`; níže je 
 Kdo chce doplnit i seznam produktů, může přidat ItemList — ale s realistickým očekáváním:
 
 <Checklist title="Kdy ItemList na kategorii dává smysl" items={[
-  { title: "Když chcete strojově čitelný sortiment", desc: "Seznam produktů s pozicemi a adresami může strojům usnadnit pochopení toho, co stránka vypisuje. Karusel z toho ale podle dokumentace Googlu čekat nelze." },
+  { title: "Když chcete strojově čitelný sortiment", desc: "ItemList zapisuje položky a jejich pořadí strojově čitelně. Karusel produktů z toho podle dokumentace Googlu čekat nelze a přínos pro AI doložený nemáme." },
   { title: "Když seznam odpovídá tomu, co je vidět", desc: "Obecné pokyny Googlu říkají, že se nemá označovat obsah, který čtenář na stránce nevidí. Data tedy musí popisovat výpis, ne přání." },
   { title: "Když nemáte důležitější mezery", desc: "Na produktové stránce se řeší typy s přímější vazbou na dokumentované funkce Googlu — identifikátory, dostupnost, pravidla vrácení. Kategorie je až další krok." },
 ]} />
@@ -146,7 +146,7 @@ U kategorií e-shopu je tenhle rozdíl zásadní: BreadcrumbList míří na doku
   rows={[
     { icon: "🎯", label: "Co to je", left: "typ, u kterého Google popisuje konkrétní zobrazení ve výsledcích", right: "platný typ schema.org, který je strojově zpracovatelný, i když z něj Google nedokumentuje žádné zobrazení" },
     { icon: "📐", label: "Jak se pozná", left: "má vlastní stránku v galerii strukturovaných dat a podmínky", right: "je na schema.org, ale v galerii Googlu chybí" },
-    { icon: "🤖", label: "Vztah k AI", left: "Google u AI funkcí uvádí, že zvláštní typ potřeba není — data ale doporučuje dál používat kvůli rozšířeným výsledkům", right: "totéž — čitelnost pomáhá, nárok nezakládá" },
+    { icon: "🤖", label: "Vztah k AI", left: "Google u AI funkcí uvádí, že zvláštní typ potřeba není — data ale doporučuje dál používat kvůli rozšířeným výsledkům", right: "totéž — zvláštní typ potřeba není a přínos Google nedokumentuje" },
   ]}
 />
 
@@ -185,7 +185,7 @@ Obecný postup validace má [strukturovaná data pro AI](/blog/strukturovana-dat
 - **Karusel z ItemList Google dokumentuje jen se čtyřmi typy obsahu** — kurzy, filmy, recepty, restaurace; produkty mezi nimi nejsou.
 - **Pro CollectionPage Google žádnou funkci nedokumentuje** — v galerii strukturovaných dat ani v návodu ke karuselu se neobjevuje.
 - **Ani jedna ze 14 měřených kategorií** neměla ItemList, CollectionPage ani Product.
-- **Pro AI funkce Google žádný zvláštní typ nevyžaduje** — strojová čitelnost pomáhá, nárok nezakládá.
+- **Pro AI funkce Google žádný zvláštní typ nevyžaduje** — nárok na zobrazení data nezakládají.
 
 **Nevíte, co vaše kategorie a produkty o sobě strojově říkají?** [Audit AI viditelnosti](/audit/) za 3 600 Kč bez DPH projde strukturovaná data napříč šablonami a ukáže, kde chybí dokumentovaná funkce a kde jsou data v rozporu se stránkou. Kdo chce postupovat sám, má strukturu stránek popsanou v [AI SEO Wireframe Packu](/pack/) za 1 490 Kč včetně DPH.
 

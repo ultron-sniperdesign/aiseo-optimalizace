@@ -9,7 +9,7 @@ tags:
   - "ai-platformy"
   - "obsah"
 published: "2026-08-04"
-updated: "2026-08-29"
+updated: "2026-11-30"
 hub: "AIPREHLED"
 keywords:
   - "ai obrázky v ai overviews"
@@ -26,7 +26,7 @@ faq:
   - q: "Pozná uživatel, že je obrázek vygenerovaný?"
     a: "Z dostupných zdrojů to nevyplývá — ani jeden neřeší viditelný štítek v rozhraní, metadata ani jinou formu označení. Netvrdíme proto, že Google takové obrázky neoznačuje; u obrázků ze svých modelů dlouhodobě mluví o neviditelném vodoznaku, ten ale uživatel z podstaty nevidí. U téhle konkrétní funkce zdroje mlčí."
   - q: "Znamená to konec optimalizace obrázků?"
-    a: "Ne. Obrázkové vyhledávání dál existuje a dál vede na weby. Popisný název souboru, alt text, kontext stránky a strukturovaná data mají pořád stejný smysl — jsou podmínkou toho, aby stroj obrázku rozuměl. Mění se to, že u části dotazů může vzniknout obrázek, u kterého není zdrojová stránka jako u převzaté fotky."
+    a: "Ne. Obrázkové vyhledávání dál existuje a dál vede na weby. Alt text, kontext stránky a popisný název souboru mají pořád stejný smysl — podle dokumentace Googlu mu pomáhají poznat, co obrázek ukazuje. Mění se to, že u části dotazů může vzniknout obrázek, u kterého není zdrojová stránka jako u převzaté fotky."
   - q: "Jak zjistím dopad na svoji návštěvnost z obrázků?"
     a: "Klasická data o obrázkovém vyhledávání v Search Console zůstávají, takže sledujte je. Report Přehled výkonu v generativní AI vám nepomůže, protože kliky neukazuje — jen imprese. Dopad zrovna téhle změny z veřejně dostupných dat nejspíš spolehlivě neizolujete."
   - q: "Použije Google k vygenerování obrázku moje fotky?"
@@ -131,7 +131,7 @@ Neznamená to nepoužívat generované ilustrace. Znamená to nestavět na nich 
     { title: "Obrázkové vyhledávání nezmizelo", desc: "Mění se jedna vrstva výsledků ve Vyhledávání, ne to, že Google Obrázky dál fungují jako kanál odkazů na weby." },
     { title: "Popisný název souboru a alt text", desc: "Bez nich má stroj slabší signály o tom, co je na obrázku a v jakém kontextu ho chápat." },
     { title: "Kontext stránky kolem obrázku", desc: "Popisek, okolní text a nadpis doplňují význam a účel obrázku, který ze samotného vizuálu nemusí být zřejmý." },
-    { title: "Strukturovaná data", desc: "U produktů, receptů nebo videa je obrázek součástí značkování a stroj ho tam očekává." },
+    { title: "Strukturovaná data", desc: "U produktů, receptů nebo videa je obrázek součástí značkování; pro rozšířené výsledky Googlu musí data splnit podmínky daného typu." },
   ]}
 />
 
@@ -149,7 +149,7 @@ Co udělat prakticky: **poznamenat si datum** a sledovat trend impresí a kliků
 
 <MistakeGrid>
   <Mistake num="01" title="Vyhlásit konec obrázkového SEO" fix="Změnila se jedna plocha, ne celý kanál.">
-    Obrázkové vyhledávání dál funguje a dál posílá návštěvy. Práce na popiscích a kontextu je podmínkou strojového porozumění, ne bonusem k rich results.
+    Obrázkové vyhledávání dál funguje a dál posílá návštěvy. Google podle své dokumentace k rozpoznání tématu obrázku používá alt text, obsah stránky a počítačové vidění, takže práce na popiscích a kontextu není jen bonus k rich results.
   </Mistake>
   <Mistake num="02" title="Testovat to na českých dotazech" fix="Při spuštění je funkce podle zprávy jen v angličtině.">
     Zpráva uvádí angličtinu, takže dostupnost funkce se na českých dotazech posuzovat nedá. Že ji tam nevidíte, není důkaz o ničem.

@@ -8,7 +8,7 @@ tags:
   - "strukturovana-data"
   - "strategie"
 published: "2026-07-25"
-updated: "2026-08-04"
+updated: "2026-11-30"
 keywords:
   - "schema markup ai citace"
   - "strukturovaná data ai vliv"
@@ -19,12 +19,12 @@ variant: "rich"
 faq:
   - q: "Zvýší schema markup mé citace v AI?"
     a: "Podle dostupných dat se schema jako páka na citace nejeví. Kauzální test Ahrefs sledoval 1 885 stránek, které přidaly JSON-LD, proti 4 000 kontrolním z jiných domén s podobnou úrovní citací, a nenašel významný nárůst na žádné platformě — u Google AI Overviews dokonce mírný pokles. Schema dělejte pro rich results, rozlišení identity a konzistenci dat, ne jako nástroj, jak se dostat do AI odpovědí."
-  - q: "Když schema nepomáhá, proč mají citované stránky schema častěji?"
-    a: "Protože je to korelace, ne příčina. AI systémy citují dobře udržované a autoritativní weby — a ty shodou okolností schema používají také. Strukturovaná data jsou tedy příznak kvalitního webu, ne důvod, proč ho AI cituje. Přidat schema na slabou stránku z ní autoritativní neudělá."
+  - q: "Když schema v testu nepomohlo, proč mají citované stránky schema častěji?"
+    a: "Častější výskyt strukturovaných dat u citovaných stránek sám neprokazuje, že tato data citace způsobují. Dobře udržované weby mohou zároveň používat strukturovaná data a získávat citace. V popsaném testu Ahrefs se po dodatečném přidání JSON-LD významný nárůst citací neprojevil; výsledek ale nepokrývá všechny situace."
   - q: "Znamená −4,6 %, že schema citacím škodí?"
-    a: "Ne. To číslo je blízko nuly a hlavní zjištění zní, že schema nemá významný přínos, ne že škodí. Statisticky šlo o mírný pokles u jedné platformy, ne o důkaz, že vám schema uškodí. Berte to jako „žádný přínos pro citace“, ne jako varování před strukturovanými daty."
+    a: "Pokles citací o −4,6 % u Google AI Overviews v popsaném testu Ahrefs není důkazem, že strukturovaná data citacím obecně škodí. Ve sledovaném období se po dodatečném přidání JSON-LD neprojevil významný nárůst citací na sledovaných platformách. Z výsledku nelze vyvodit přesně nulový účinek ve všech situacích."
   - q: "Má tedy vůbec smysl schema dělat?"
-    a: "Ano, jen z jiného důvodu než kvůli AI citacím. Strukturovaná data pomáhají ke klasickým rich results v Googlu (hvězdičky u recenzí, cena a dostupnost u produktů) a stroji usnadní pochopit, kdo jste a co stránka obsahuje. To je doložený užitek. Páka na citace v AI to ale není."
+    a: "Strukturovaná data mají doložený účel: Google je podle dokumentace používá k pochopení obsahu stránky. U podporovaných funkcí mohou přispět ke způsobilosti k rozšířeným výsledkům, pokud splní jejich požadavky; zobrazení nezaručují. V testu Ahrefs se po dodatečném přidání JSON-LD významný nárůst AI citací neprojevil. Test nepokrývá všechny situace."
   - q: "Platí ta studie i pro český trh?"
     a: "Studie je mezinárodní, takže z ní nevyvozujte přesná česká čísla. Mechanismus je ale obecný: kauzální test neukázal přínos ani na jedné z velkých platforem. Pro češtinu srovnatelné měření nemáme, takže české specifikum z toho nepotvrdíme ani nevyvrátíme — prakticky ale není dobrý důvod počítat se schematem jako se spolehlivou citační pákou."
   - q: "Kdo studii dělal a dá se jí věřit?"
@@ -105,7 +105,7 @@ Pozor jen na to, že i klasický užitek se místy zmenšuje: **FAQ rozšířen�
 
 <MistakeGrid>
   <Mistake num="01" title="Přidat schema kvůli AI citacím">
-    Kauzální test přínos neukázal. Čas na značkování dává smysl kvůli rich results a strojové čitelnosti, ne jako trik na citace v AI.
+    Kauzální test přínos neukázal. Čas na značkování dává smysl kvůli rich results a tomu, že je Google podle své dokumentace používá k pochopení obsahu stránky, ne jako trik na citace v AI.
   </Mistake>
   <Mistake num="02" title="Číst korelaci jako příčinu">
     „Citovaní mají schema častěji“ neznamená „schema přineslo citace“. Je to nejběžnější past AI SEO studií — ptejte se, jestli za číslem stojí kauzální test.
@@ -114,18 +114,18 @@ Pozor jen na to, že i klasický užitek se místy zmenšuje: **FAQ rozšířen�
     Strukturovaná data jsou příznak kvalitního webu, ne jeho náhrada. Na slabém obsahu bez důvěryhodnosti schema nic nezachrání.
   </Mistake>
   <Mistake num="04" title="Brát −4,6 % jako důvod schema nedělat">
-    To číslo znamená „žádný přínos pro citace“, ne „schema škodí“. Pro rich results a identitu strukturovaná data dál dávají smysl.
+    To číslo znamená, že se přínos pro citace v testu neprojevil, ne že „schema škodí“. Pro rich results a identitu strukturovaná data dál dávají smysl.
   </Mistake>
 </MistakeGrid>
 
 ## Co si z toho odnést
 
-Otázka „pomáhá schema markup AI citacím“ má po kauzálním testu docela jasnou odpověď: **jako páka na citace se neprojevil.** Korelace, na které rada stála, mizí, jakmile se místo pozorování udělá pokus — schema je marker kvalitních webů, ne příčina jejich citací.
+Otázka „pomáhá schema markup AI citacím“ má po kauzálním testu docela jasnou odpověď: **jako páka na citace se v testu neprojevil.** Korelace, na které rada stála, v pokusu nevydržela — schema tak spíš označuje kvalitní weby, než aby jejich citace způsobovalo.
 
 Rozhodnutí je proto jednoduché a nikoli „schema zahodit“:
 
 - **Chcete rich results, produktové prvky nebo vyjasnit identitu značky** — schema nasaďte, má doložený užitek.
-- **Přidáváte ho jen v naději na víc AI citací** — efekt nečekejte; test ho nenašel.
+- **Přidáváte ho jen v naději na víc AI citací** — na růst citací nespoléhejte: v popsaném testu se významný nárůst neprojevil, výsledek ale nepokrývá všechny situace.
 - **Máte omezený čas** — přednost dejte obsahu, zdrojům, autoritě a interní konzistenci, ne dolaďování značkování.
 
 Strukturovaná data dělejte tam, kde mají doložený smysl. Jako zkratku do AI odpovědí ne — tu jim data nepotvrzují.

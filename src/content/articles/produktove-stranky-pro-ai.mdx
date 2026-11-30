@@ -1,7 +1,7 @@
 ---
 title: "Produktové stránky pro AI: návod pro e-shopy 2026"
 description: "Návod pro e-shopy: jak upravit produktové stránky pro AI vyhledávání pomocí strukturovaných dat, GTIN, recenzí a přehledných parametrů."
-answer: "Produktová stránka pro AI je stránka upravená tak, aby AI a vyhledávače spolehlivě pochopily cenu, dostupnost, hodnocení a hlavní parametry produktu. Pomáhají tomu strukturovaná data Product, Offer a případně AggregateRating, přehledná tabulka parametrů, reálné recenze a stručné odpovědi na časté otázky. Díky tomu má AI spolehlivější podklad pro zobrazení nebo citaci produktu."
+answer: "Produktová stránka pro AI je stránka, na které vyhledávače i AI asistenti jednoznačně najdou cenu, dostupnost, hodnocení a hlavní parametry produktu — v textu, tabulce parametrů, recenzích a odpovědích na časté otázky. Strukturovaná data Product a Offer tytéž údaje zapisují strojově čitelně; Google je podle své dokumentace používá k pochopení obsahu stránky a pro funkce s AI zvláštní data nepožaduje."
 slug: "produktove-stranky-pro-ai"
 category: "tutorial"
 tags:
@@ -16,18 +16,18 @@ keywords:
   - "produktova stranka ai"
 variant: "rich"
 faq:
-  - q: "Jaká strukturovaná data potřebuje produktová stránka pro AI?"
-    a: "Základ jsou tři typy: Product (name, description, image, brand, GTIN), Offer (price, priceCurrency, availability) a AggregateRating s jednotlivými Review (pokud máte reálné recenze na stránce). Pro nákupní odpovědi AI pomáhá doplnit GTIN, značku a hasMerchantReturnPolicy. Bez těchto polí mají podle analýz produkty nižší šanci se v těchto odpovědích objevit, protože AI hůře přečte cenu, dostupnost i hodnocení z prostého HTML."
-  - q: "Co je GTIN a proč ho AI potřebuje?"
-    a: "GTIN je globální identifikátor produktu — v praxi nejčastěji EAN nebo čárový kód. AI ho používá k tomu, aby jednoznačně poznala, o který produkt jde, a mohla ho zařadit do srovnávacích nákupních odpovědí. České e-shopy GTIN u produktů často neuvádějí, přitom je to jedno z polí, která mohou pomoci se správnou identifikací produktu. Uvádějte ho ve strukturovaných datech i ve feedu do srovnávačů."
+  - q: "Jaká strukturovaná data dávají na produktové stránce smysl?"
+    a: "Základ jsou tři typy: Product (name, description, image, brand, GTIN), Offer (price, priceCurrency, availability) a AggregateRating s jednotlivými Review (pokud máte reálné recenze na stránce). Google podle své dokumentace používá strukturovaná data k pochopení obsahu stránky; pro jeho funkce s AI nejsou povinná. Že doplnění těchto polí samo zvýší výskyt v odpovědích ChatGPT nebo Perplexity, doložené nemáme."
+  - q: "Co je GTIN a k čemu slouží?"
+    a: "GTIN je globální identifikátor produktu — v praxi nejčastěji EAN nebo čárový kód. Jednoznačně určuje, o který produkt jde. České e-shopy GTIN u produktů často neuvádějí, přitom je to jedno z polí, která mohou pomoci se správnou identifikací produktu. Uvádějte ho ve strukturovaných datech i ve feedu do srovnávačů; že ho AI asistenti přebírají ze strukturovaných dat stránky, doložené nemáme."
   - q: "Co je hasMerchantReturnPolicy a musím ho řešit?"
-    a: "hasMerchantReturnPolicy je pole ve strukturovaných datech, které deklaruje pravidla pro vrácení zboží (lhůta, podmínky). Google ji uvádí jako doporučenou vlastnost pro nabídky obchodníků; dokumentace OpenAI naopak vrácení jako signál výběru neuvádí (ověřeno 2. 9. 2026), a jeho doplnění může pomoci důvěryhodnosti a strojové čitelnosti údajů o vrácení. V Česku má spotřebitel u většiny nákupů na dálku právo odstoupit do 14 dnů (s výjimkami), takže pole vyplňte podle skutečných podmínek e-shopu."
+    a: "hasMerchantReturnPolicy je pole ve strukturovaných datech, které deklaruje pravidla pro vrácení zboží (lhůta, podmínky). Google ji uvádí jako doporučenou vlastnost pro nabídky obchodníků; dokumentace OpenAI naopak vrácení jako signál výběru neuvádí (ověřeno 2. 9. 2026). V Česku má spotřebitel u většiny nákupů na dálku právo odstoupit do 14 dnů (s výjimkami), takže pole vyplňte podle skutečných podmínek e-shopu."
   - q: "Stačí zkopírovat popis produktu od výrobce?"
     a: "Nestačí. Generický popis převzatý od výrobce používají desítky e-shopů, takže nepřidává žádnou hodnotu a AI nemá důvod citovat právě vás. Doplňte vlastní úhel: konkrétní parametry v tabulce, odpovědi na reálné otázky kupujících, praktické použití a reálné recenze. Unikátní a strukturovaný obsah má u AI i klasického vyhledávání výrazně vyšší šanci."
   - q: "Musí cena ve strukturovaných datech sedět s cenou na stránce?"
     a: "Ano, a je to důležité. Pokud se cena, dostupnost nebo hodnocení ve strukturovaných datech liší od toho, co je vidět na stránce, Google to může vyhodnotit jako nesoulad a stránka pak nemusí být způsobilá pro některé rozšířené výsledky. Strukturovaná data musí být pravdivá a aktuální. U e-shopů s často se měnícími cenami to znamená mít strukturovaná data napojená na stejný zdroj jako viditelnou cenu."
   - q: "Jak se to liší od běžného SEO pro e-shop?"
-    a: "Běžné SEO pro e-shop řeší kategorie, navigaci, interní prolinkování a celkovou strukturu. Příprava produktové stránky pro AI je užší a technická: jde o strukturovaná data konkrétního produktu, jasné parametry, obsah odpovídající dotazům a reálné recenze tak, aby AI dokázala údaje o produktu spolehlivě přečíst a použít v odpovědi. Obojí se doplňuje — širší e-shopové SEO řešíme v samostatném článku."
+    a: "Běžné SEO pro e-shop řeší kategorie, navigaci, interní prolinkování a celkovou strukturu. Příprava produktové stránky pro AI je užší a technická: jde o jasné parametry, obsah odpovídající dotazům, reálné recenze a strukturovaná data konkrétního produktu, aby byly údaje o produktu na stránce jednoznačné. Obojí se doplňuje — širší e-shopové SEO řešíme v samostatném článku."
 ---
 
 import Checklist from "~/components/blocks/Checklist.astro";
@@ -40,34 +40,34 @@ import DoDont from "~/components/blocks/DoDont.astro";
 import Do from "~/components/blocks/Do.astro";
 import Dont from "~/components/blocks/Dont.astro";
 
-**Produktová stránka pro AI potřebuje čtyři věci: strukturovaná data (Product, Offer, AggregateRating), přehledné parametry v tabulce, obsah odpovídající reálným dotazům kupujících a reálné recenze.** Nákupní dotazy se přesouvají do AI a u nich záleží, jestli AI dokáže z vaší produktové stránky spolehlivě přečíst cenu, dostupnost a hodnocení. Bez strukturovaných dat AI tyto údaje čte hůře a méně spolehlivě, takže se produkt může v nákupních odpovědích objevovat méně často. Tento návod ukazuje, co na produktovou stránku pro AI patří.
+**Produktová stránka pro AI má jednoznačně uvádět cenu, dostupnost a hodnocení, přehledné parametry v tabulce, obsah odpovídající reálným dotazům kupujících a reálné recenze; strukturovaná data Product, Offer a AggregateRating tytéž údaje zapisují strojově čitelně.** Google je podle své dokumentace používá k pochopení obsahu stránky a pro funkce s AI je nevyžaduje; jestli je ze stránky čtou ChatGPT nebo Perplexity, doložené nemáme. Tento návod ukazuje, co na produktovou stránku pro AI patří.
 
 Širší e-shopové SEO (kategorie, navigace, celková struktura) rozebíráme v článku [SEO pro e-shopy v éře AI](/blog/seo-pro-eshopy-ai-era-2026/); tady se soustředíme na jednu produktovou stránku.
 
-## Proč AI potřebuje strukturovaná data
+## <span class="hl">Strukturovaná data u produktu</span> — <strong>co z nich doloženě plyne</strong>
 
-AI rozhraní a vyhledávací odpovědi (například ChatGPT, Perplexity nebo Google AI Overviews) musí umět **extrahovat, ověřit a znovupoužít** informace o produktu. Z prostého HTML to jde hůře a méně spolehlivě — cena může být obrázek, dostupnost text v marketingové větě, hodnocení schované v načítaném recenzním modulu. **Strukturovaná data dávají AI strojově čitelný a jednoznačný podklad.**
+AI rozhraní a vyhledávací odpovědi (například ChatGPT, Perplexity nebo Google AI Overviews) musí umět **extrahovat, ověřit a znovupoužít** informace o produktu. Když je cena obrázek, dostupnost jen v marketingové větě a hodnocení v později načítaném recenzním modulu, v textu stránky tyto údaje chybějí nebo nejsou jednoznačné. **Strukturovaná data stejné údaje zapisují strojově čitelně. Google je podle své dokumentace používá k pochopení obsahu stránky a pro funkce s AI žádná zvláštní data nepožaduje; jestli je ze stránky čtou ChatGPT nebo Perplexity, doložené nemáme.**
 
-Podle dostupných marketingových analýz z roku 2026 se strukturovaná data u citovaných stránek objevují často; konkrétní podíly se mezi studiemi liší. Logika je konzistentní: **pokud AI hůře přečte cenu, dostupnost a hodnocení, produkt má nižší šanci se ve srovnávací odpovědi objevit.**
+Podle dostupných marketingových analýz z roku 2026 se strukturovaná data u citovaných stránek objevují často; konkrétní podíly se mezi studiemi liší. **Výskyt u citovaných stránek ale příčinu neprokazuje.** Test, který rozebíráme v [článku o testu strukturovaných dat a citací v AI](/blog/schema-markup-ai-citace-test/), po dodatečném přidání JSON-LD ve sledovaném období významný nárůst citací neukázal; každou nákupní situaci ani všechny asistenty ale nepokryl.
 
 <Insight tone="accent">
-U nákupních dotazů se hodnota přesouvá od „být rankující URL“ k „být citovatelná entita“. Produkt, který AI dokáže přečíst a porovnat, má vyšší šanci se objevit v odpovědi. Produkt bez strukturovaných dat je pro AI hůře čitelný, takže se v nákupních odpovědích objevuje méně často.
+U nákupních dotazů se hodnota přesouvá od „být rankující URL“ k „být citovatelná entita“. Produkt, který AI dokáže přečíst a porovnat, má vyšší šanci se objevit v odpovědi.
 </Insight>
 
 ## Základní strukturovaná data produktu
 
-Jádrem jsou tři typy strukturovaných dat podle slovníku schema.org, plus pole hasMerchantReturnPolicy, které se v analýzách 2026 ukazuje jako užitečný doplněk.
+Jádrem jsou tři typy strukturovaných dat podle slovníku schema.org, plus vlastnost hasMerchantReturnPolicy pro pravidla vrácení zboží.
 
 <Checklist title="Strukturovaná data, která produktová stránka potřebuje" items={[
   { title: "Product", desc: "name, description, image, brand a GTIN (kód produktu — nejčastěji EAN nebo čárový kód)." },
   { title: "Offer", desc: "price, priceCurrency a availability (cena, měna, dostupnost skladem)." },
   { title: "AggregateRating + Review", desc: "Průměrné hodnocení, počet recenzí a jednotlivé recenze." },
-  { title: "hasMerchantReturnPolicy", desc: "Deklarace pravidel pro vrácení zboží — užitečný doplněk, který nákupní odpovědi ChatGPT podle analýz preferují." },
+  { title: "hasMerchantReturnPolicy", desc: "Zápis skutečných pravidel pro vrácení zboží; Google ho uvádí jako doporučenou vlastnost pro nabídky obchodníků." },
 ]} />
 
-### Pole, na kterých u AI záleží nejvíc
+### Údaje produktu, které udržujte správné
 
-Podle dostupných analýz potřebují AI platformy pro zařazení produktu do srovnávacích nákupních dotazů zejména:
+Na stránce i v odpovídajících strukturovaných datech udržujte správné zejména tyto údaje:
 
 - **GTIN** — jednoznačný identifikátor produktu (EAN, čárový kód).
 - **brand** — značka.
@@ -78,12 +78,12 @@ Podle dostupných analýz potřebují AI platformy pro zařazení produktu do sr
 České e-shopy často **neuvádějí GTIN** — přitom je to jedno z polí, která pomáhají se správnou identifikací produktu, zejména u srovnávacích nákupních dotazů.
 
 <Insight tone="warn">
-Užitečný doplněk, který se v analýzách 2026 objevuje častěji u citovaných nákupních stránek, je hasMerchantReturnPolicy — deklarace pravidel pro vrácení zboží. Google ji uvádí jako doporučenou vlastnost pro nabídky obchodníků; dokumentace OpenAI naopak vrácení jako signál výběru neuvádí (ověřeno 2. 9. 2026). V Česku má spotřebitel u většiny nákupů na dálku právo odstoupit do 14 dnů, existují ale výjimky — pole vyplňte podle skutečných podmínek e-shopu.
+Užitečným doplňkem je hasMerchantReturnPolicy — zápis pravidel pro vrácení zboží. Google ji uvádí jako doporučenou vlastnost pro nabídky obchodníků; dokumentace OpenAI naopak vrácení jako signál výběru neuvádí (ověřeno 2. 9. 2026). V Česku má spotřebitel u většiny nákupů na dálku právo odstoupit do 14 dnů, existují ale výjimky — pole vyplňte podle skutečných podmínek e-shopu.
 </Insight>
 
 ## Co dál patří na produktovou stránku
 
-Strukturovaná data jsou technický základ. Aby ale AI produkt reálně použila v odpovědi, potřebuje i **čitelný a užitečný obsah**.
+Strukturovaná data jsou technická vrstva. Aby ale AI produkt reálně použila v odpovědi, potřebuje i **čitelný a užitečný obsah**.
 
 <Stepper
   steps={[
@@ -114,10 +114,10 @@ Strukturovaná data jsou technický základ. Aby ale AI produkt reálně použil
 
 <MistakeGrid>
   <Mistake num="01" title="Žádná strukturovaná data">
-    Bez strukturovaných dat AI čte cenu, dostupnost a hodnocení hůře a méně spolehlivě. Produkt pak má u nákupních dotazů nižší šanci se objevit. Je to nejzákladnější a nejčastější chyba.
+    Google podle své dokumentace používá strukturovaná data k pochopení obsahu stránky. U rozšířených výsledků, které značkování vyžadují, potřebujete podporovaný typ a splnění konkrétních podmínek; ani pak Google zobrazení nezaručuje. Že by chybění těchto dat samo snižovalo výskyt produktu v AI nákupních odpovědích, doložené nemáme.
   </Mistake>
   <Mistake num="02" title="Chybí GTIN a značka">
-    GTIN a značka pomáhají jednoznačné identifikaci produktu, zejména u srovnávacích nákupních dotazů. České e-shopy tato pole často vynechávají, přitom pro AI nákupní dotazy hrají roli.
+    GTIN a značka jednoznačně identifikují produkt. České e-shopy tato pole často vynechávají; jakou roli hrají v AI nákupních odpovědích, doložené nemáme.
   </Mistake>
   <Mistake num="03" title="Parametry jen v marketingovém textu">
     Specifikace schované v odstavci se hůř extrahují. AI i kupující potřebují parametry strukturovaně — v tabulce nebo seznamu, ne rozpuštěné v reklamní větě.
@@ -131,7 +131,7 @@ Strukturovaná data jsou technický základ. Aby ale AI produkt reálně použil
   <Do>
 
   - Přidat Product a Offer na produktové stránky; pokud máte reálné recenze na stránce, doplnit AggregateRating a Review.
-  - Doplnit GTIN, značku a hasMerchantReturnPolicy — pole, na kterých u AI záleží.
+  - Doplnit GTIN, značku a hasMerchantReturnPolicy podle skutečných údajů produktu a e-shopu.
   - Uvést parametry strukturovaně v tabulce nebo seznamu.
   - Napsat vlastní obsah odpovídající reálným dotazům plus FAQ na produktu.
   - Zobrazit reálné recenze na stránce a napojit je na AggregateRating.
@@ -139,8 +139,8 @@ Strukturovaná data jsou technický základ. Aby ale AI produkt reálně použil
   </Do>
   <Dont>
 
-  - Spoléhat jen na to, že AI přečte cenu a dostupnost z prostého HTML.
-  - Vynechat GTIN a značku — produkt se pak hůř zařadí do srovnávacích odpovědí.
+  - Nechávat cenu, dostupnost nebo identifikátory jen v obrázku nebo v později načítaném obsahu.
+  - Vynechat GTIN a značku, i když je znáte.
   - Kopírovat generický popis od výrobce beze změny.
   - Nechat strukturovaná data v nesouladu s viditelnou cenou.
   - Schovávat recenze za přihlášení — AI je nepřečte.
@@ -150,21 +150,22 @@ Strukturovaná data jsou technický základ. Aby ale AI produkt reálně použil
 
 ## Co to přináší
 
-Kompletní strukturovaná data na produktu mají podle dostupných analýz dvojí efekt. Za prvé **vyšší míru prokliku (CTR, tedy podíl lidí, kteří na výsledek kliknou)** v klasickém vyhledávání — hvězdičky, cena a dostupnost přímo ve výsledku zvyšují prokliky (uváděná čísla se liší podle studie a pozice, berte je jako orientační). Za druhé **vyšší šanci být citovaný v AI nákupních odpovědích** — protože AI má z čeho čerpat.
+U podporovaných funkcí Googlu mohou správně vyplněná strukturovaná data přispět ke způsobilosti k rozšířeným výsledkům. Musí splnit požadavky dané funkce a odpovídat viditelnému obsahu; ani pak Google zobrazení nezaručuje. Vyšší šanci na citaci v AI nákupních odpovědích samotným přidáním těchto dat doloženou nemáme.
 
 <CompareTable
-  leftLabel="Bez strukturovaných dat"
+  leftLabel="Co má být ve viditelném obsahu"
   leftTone="accent"
-  rightLabel="S kompletními strukturovanými daty"
+  rightLabel="Jak údaje strojově zapsat"
   rightTone="accent"
   rows={[
-    { icon: "💰", label: "Cena a dostupnost", left: "AI je musí hádat z HTML — nespolehlivě", right: "AI čte přesnou cenu, měnu a dostupnost" },
-    { icon: "🔢", label: "Identifikace produktu", left: "Bez GTIN a značky nejednoznačná", right: "GTIN a značka umožní zařazení do srovnání" },
-    { icon: "⭐", label: "Hodnocení", left: "Schované ve widgetu, AI ho nepřečte", right: "AggregateRating strojově čitelné" },
-    { icon: "↩️", label: "Vrácení zboží", left: "AI neví, jestli lze vrátit", right: "hasMerchantReturnPolicy — v analýzách 2026 častěji u citovaných stránek" },
-    { icon: "🤖", label: "Šance na citaci v AI", left: "Nízká — produkt je pro AI těžko čitelný", right: "Vyšší — AI má spolehlivý podklad" },
+    { icon: "💰", label: "Cena a dostupnost", left: "Aktuální cena, měna a stav dostupnosti", right: "Odpovídající údaje nabídky Offer" },
+    { icon: "🔢", label: "Identifikace produktu", left: "Značka a správný identifikátor konkrétního produktu", right: "Odpovídající vlastnosti Product (brand, gtin)" },
+    { icon: "⭐", label: "Hodnocení", left: "Reálné hodnocení a recenze viditelné na stránce", right: "AggregateRating a Review podle skutečného obsahu" },
+    { icon: "↩️", label: "Vrácení zboží", left: "Skutečné podmínky vrácení", right: "hasMerchantReturnPolicy se stejnými podmínkami" },
   ]}
 />
+
+Viditelné údaje samy nezaručují výběr produktu do AI odpovědi. Nárůst citací samotným přidáním strukturovaných dat doložený nemáme.
 
 ## Jak to řešit v českém prostředí
 
@@ -177,9 +178,9 @@ Pro české e-shopy platí několik specifik:
 
 ## Co si z článku odnést
 
-- **U nákupních dotazů strukturovaná data výrazně pomáhají** — bez nich AI produkt čte hůře a stránka může mít nižší šanci se v odpovědích objevit.
-- **Základ:** Product, Offer, AggregateRating, Review — plus **GTIN, značka a hasMerchantReturnPolicy** jako pole, na kterých u AI záleží nejvíc.
-- **hasMerchantReturnPolicy** je užitečný doplněk — v analýzách 2026 se objevuje častěji u citovaných nákupních stránek a může pomoci strojové čitelnosti údajů o vrácení. Není to doložený samostatný faktor hodnocení.
+- **Strukturovaná data oddělte od slibů o AI citacích** — Google je podle své dokumentace používá k pochopení obsahu stránky, pro funkce s AI je ale nevyžaduje; vyšší výskyt v AI odpovědích samotným přidáním dat doložený nemáme.
+- **Základ:** Product, Offer, AggregateRating, Review — plus **GTIN, značka a hasMerchantReturnPolicy** podle skutečných údajů produktu a e-shopu.
+- **hasMerchantReturnPolicy** je užitečný doplněk — Google ho uvádí jako doporučenou vlastnost pro nabídky obchodníků. Samostatný přínos pro citace v AI doložený nemáme.
 - **Obsah:** parametry strukturovaně, obsah odpovídající reálným dotazům, FAQ na produktu a reálné recenze na stránce.
 - **Data musí sedět** — cena a dostupnost ve strukturovaných datech se musí shodovat se stránkou.
 - **V českém prostředí** pomáhá napojení Heureky a Zboží.cz a kompletní feed do srovnávačů.

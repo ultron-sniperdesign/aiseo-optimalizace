@@ -2094,3 +2094,20 @@ vypuštěny · výčet navázaný na „webům“, který jmenoval obsah a obcho
 například formou předplatného nebo licencí k obsahu“ · „ukotvení“ vysvětleno před prvním použitím v tabulce · předpoklady
 kombinací s Google-Extended z jednoho souvětí do tří vět · CTA „Pokud je pro vás hlavní problém právě to, že…“ rozděleno
 do tří odstavců podle účelu.
+
+## 2026-11-30 · blok oprav: strukturovaná data a „strojová čitelnost“ (19 článků)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v75, beze změny |
+| Mechanický checker | všech 19 článků po každém kole oprav **0 nálezů**, 276 pravidel; `kontrola-komponent.py` 0 |
+| Nezávislý jazykový audit | kolo 2 (Codex): 3 blocker (zbytek zobecnění testu, Bing bez podmínek v nové buňce, věta o rozšířených výsledcích bez podmínek), 7 varování, 1 tip; přijato vše kromě zkrácení dvou polí, jejichž délka je z doby před blokem |
+| Závěrečný audit | C5b ve vlákně auditora kola 1 — viz záznam bloku |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — „strojová čitelnost“ jako přínos je věcná vada, ne slovníková; definice „strojově čitelný popis“ je v pořádku |
+
+**Opraveno:** slovosled „Strukturovaná data Google podle své dokumentace používá…“ → „Google podle své dokumentace používá
+strukturovaná data…“ (`seo-nastroje-2026`, `seo-pro-ai`) · souvětí se dvěma podměty a neurčitým „důvěru ale nevytvoří“
+(`e-e-a-t-pro-ai`) → tři věty · FAQ bez předmětu („Ano. Do sameAs…“, „Článek na Wikipedii nejspíš nebude.“, „Protože je to
+korelace…“) → odpovědi, které pojmenují téma i podmínku · nadpis „čtyři pilíře“ po vyjmutí strukturovaných dat z pilířů →
+„obsah, aktuálnost a shoda zdrojů“ · poslední řádek tabulky, který neodpovídal sloupcům → samostatný odstavec.
