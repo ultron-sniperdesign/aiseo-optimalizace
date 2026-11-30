@@ -2060,3 +2060,19 @@ je tyto zdroje dokládají.“ · „Chybná atribuce“ → „Chybné přiřaz
 (FAQ bez podmětu) → „Pokud Přehled od AI připisuje váš obsah jinému webu…“ · „zvláštní značkování schema.org“ → „zvláštní
 strukturovaná data“.
 
+## 2026-11-30 · `pokles-ctr-clanku-search-console` (nový článek)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v75, beze změny |
+| Mechanický checker | draft i po všech kolech **0 nálezů**, 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 3 blocker (nedotažené opravy kola 1: `answer`, „stejné pozice“, FAQ o přehledu generativní AI), 5 varování a 1 tip, vše přijato: vysvětlení souhrnné míry prokliku a stálých vah (nové H3), popis „řádku s dotazem“ a zbytku do součtu, výsledková tabulka rozdělená na tři, H2 s pointou, náročné formulace zjednodušené, `seoTitle` s cílovým spojením vepředu |
+| Závěrečný audit | C5b: všech 10 oprav kola 1 obstálo, nový blocker žádný |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — „granularita“ je správné slovo, jen nevysvětlené; řešeno v textu |
+
+**Opraveno:** „…doporučuje týdenní nebo měsíční granularitu“ → „…doporučuje zobrazovat údaje po týdnech nebo měsících“ ·
+„Stáhněte součty… a řádky…, my přes API.“ (pokyn smíchaný s popisem vlastní práce) → přepsaný krok 2 · „Kolik z toho jsou nově
+publikované články, ani jestli … data neukazují“ (dvojí zápor) → dvě věty · „Míra prokliku zbytku do součtu“ → „Míra prokliku
+vypočtená z rozdílu součtů“.
+

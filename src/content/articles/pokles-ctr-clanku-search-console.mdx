@@ -1,0 +1,189 @@
+---
+title: "Klesá míra prokliku u článků? Jak v Search Console srovnat stejné dotazy meziročně"
+seoTitle: "Pokles CTR článků: srovnání dotazů v Search Console"
+description: "Jak v Search Console srovnat stejné dvojice dotaz–stránka meziročně, proč počítat se stálými vahami zobrazení a co data neukážou. Postup na datech MEGA DETAIL."
+answer: "Meziroční srovnání CTR je porovnání míry prokliku stejných dvojic dotaz–stránka v Search Console za stejný měsíc dvou let. Výsledek ověřte i se stálými vahami zobrazení. U článků MEGA DETAIL klesla míra prokliku dvojic s podobnou průměrnou pozicí v souhrnu i s vahami obou let. Analýza zahrnuje jen vrácené řádky s dotazem a neurčuje příčinu poklesu."
+slug: "pokles-ctr-clanku-search-console"
+category: "tutorial"
+tags:
+  - "mereni"
+  - "eshopy"
+published: "2026-11-30"
+updated: "2026-11-30"
+variant: "rich"
+keywords:
+  - "pokles ctr"
+  - "pokles ctr článků"
+  - "míra prokliku"
+  - "ctr search console"
+  - "meziroční srovnání search console"
+  - "anonymizované dotazy"
+  - "search console porovnání období"
+  - "přehled od ai míra prokliku"
+faq:
+  - q: "Proč se kliky v tabulce dotazů neshodují s grafem v Search Console?"
+    a: "Tabulka dotazů v Search Console podle nápovědy vynechává anonymizované dotazy, které Google skrývá kvůli soukromí, a kvůli interním limitům neukazuje všechny řádky. V součtech grafu anonymizované dotazy jsou, pokud nepoužijete filtr dotazů. U článků e-shopu MEGA DETAIL pokrývaly řádky s dotazem v říjnu 2026 jen 23,9 % zobrazení."
+  - q: "Kolik řádků dat ze Search Console dostanu?"
+    a: "Pro tabulku v přehledu uvádí nápověda Search Console nejvýš 1 000 řádků; rozhraní jsem neověřoval. Search Console API vrátí až 25 000 řádků na požadavek a další lze načíst parametrem startRow, úplný seznam ale ani stránkování nezaručí kvůli interním limitům. Nejúplnější seznam dotazů dá podle nápovědy hromadný export dat."
+  - q: "Jak poznám, že klesá míra prokliku u stejných dotazů?"
+    a: "Pokles míry prokliku u stejných dotazů prověřte srovnáním stejných dvojic dotaz–stránka za stejný měsíc dvou let. Vyberte dvojice s posunem průměrné pozice nejvýš o jedno místo. Souhrnnou míru prokliku vypočítejte ze součtu kliků a zobrazení. Pro kontrolu zachovejte každé dvojici v obou letech stejný podíl na výsledku podle zobrazení z jednoho zvoleného roku. Příčinu poklesu tím neurčíte."
+  - q: "Ukáže Search Console, kolik kliků vzal Přehled od AI?"
+    a: "Údaj o klicích ztracených kvůli Přehledu od AI jsme v dokumentaci Search Console nenašli. Nápověda k přehledu výkonu v generativní AI popisuje zobrazení odkazů na váš web v Přehledu od AI a režimu AI; dimenzi dotaz neuvádí. Data z experimentů Search Labs nezahrnuje. Přehled se nemusí zobrazit při nedostatku zobrazení, například u webu vyloučeného z AI funkcí."
+  - q: "Proč srovnávat stejný měsíc meziročně?"
+    a: "Srovnání stejného měsíce meziročně omezí vliv sezónnosti, která by se jinak smíchala se změnou míry prokliku. Stejné složení dnů ani stejnou poptávku to ale nezaručí. Nápověda Search Console při porovnávání období navíc doporučuje zobrazovat údaje po týdnech nebo měsících, aby se omezil vliv dne v týdnu."
+---
+
+import Insight from "~/components/blocks/Insight.astro";
+import Stepper from "~/components/blocks/Stepper.astro";
+import Mistake from "~/components/blocks/Mistake.astro";
+import MistakeGrid from "~/components/blocks/MistakeGrid.astro";
+
+CTR neboli míra prokliku je podíl kliků na zobrazeních. Když článkům přibývají zobrazení a ubývají kliky, souhrnná míra prokliku sama neřekne proč. Může klesat u stejných dotazů na podobných průměrných pozicích, nebo se články začaly zobrazovat u jiných dotazů, které se proklikávají méně. Víc napoví srovnání stejných dvojic dotaz–stránka ve dvou obdobích, příčinu ale ani to neurčí.
+
+Postup ukazuji na článcích e-shopu MEGA DETAIL, který provozujeme, za říjen 2025 a říjen 2026. Navazuje na [souhrn po typech stránek](/blog/propad-navstevnosti-eshopu-ai/), podle kterého klesla míra prokliku hlavně u článků.
+
+## <span class="hl">Pokles CTR článků</span> — <strong>víc zobrazení, méně kliků</strong>
+
+| Články MEGA DETAIL (URL obsahuje /a/) | Říjen 2025 | Říjen 2026 | Změna |
+|---|---|---|---|
+| Zobrazení | 237 996 | 286 124 | +20 % |
+| Kliky | 8 980 | 6 722 | −25 % |
+| Míra prokliku | 3,77 % | 2,35 % | −1,4 procentního bodu |
+
+Jde o součty podle dnů s filtrem URL, typ vyhledávání Web, stažené přes Search Console API 30. 11. 2026. Článek o propadu uvádí pro říjen 2025 součet po stránkách 234 656 zobrazení a 8 922 kliků. Dnešní denní součty jsou vyšší o 1,42 % u zobrazení a o 0,65 % u kliků; důvod rozdílu nemáme doložený. Směr meziroční změny je v obou variantách stejný.
+
+## <span class="hl">Řádky s dotazem</span> — <strong>jen čtvrtina až třetina zobrazení</strong>
+
+Nápověda Search Console rozlišuje anonymizované dotazy, vynechané kvůli soukromí, a další řádky, které Search Console kvůli interním limitům neuchovává. Anonymizované dotazy jsou podle ní v součtech grafu, pokud nepoužijete filtr dotazů; v řádcích s dotazem nejsou. Naše exporty mají filtr URL obsahující /a/, ne filtr dotazů.
+
+Řádek s dotazem v exportu obsahuje jeden hledaný výraz, adresu článku a jejich výkon za vybraný měsíc. Procenta v závorkách ukazují, jakou část zobrazení nebo kliků ze součtů podle dnů tyto řádky zachycují:
+
+| Články MEGA DETAIL | Říjen 2025 | Říjen 2026 |
+|---|---|---|
+| Zobrazení v řádcích s dotazem | 82 391 (34,6 %) | 68 388 (23,9 %) |
+| Kliky v řádcích s dotazem | 2 493 (27,8 %) | 1 287 (19,1 %) |
+| Míra prokliku řádků s dotazem | 3,03 % | 1,88 % |
+| Míra prokliku vypočtená z rozdílu součtů | 4,17 % | 2,50 % |
+
+Poslední řádek tabulky jsme vypočítali z rozdílu: od součtů podle dnů jsme odečetli kliky a zobrazení z řádků s dotazem. Není to ověřená skupina anonymizovaných dotazů; kontrolní součet podle zařízení vyšel stejně jako řádky s dotazem a proč se oba liší od součtu podle dnů, nevíme. Míra prokliku klesla u řádků s dotazem i u tohoto zbytku. Další srovnání dvojic zahrnuje jen řádky s dotazem, které API vrátilo; v říjnu 2026 zachycovaly zhruba čtvrtinu zobrazení článků.
+
+<Insight tone="warn" label="Limit tabulky a API">
+  Pro tabulku v rozhraní uvádí nápověda limit 1 000 řádků. Data jsme proto stahovali přes Search Console API: vrátí až 25 000 řádků na požadavek a další lze načíst parametrem startRow, úplný seznam ale ani tak nezaručí kvůli interním limitům. Nejúplnější seznam dotazů dá podle nápovědy hromadný export dat.
+</Insight>
+
+## <span class="hl">Srovnání dvojic dotaz–stránka</span> — <strong>stejné období a kontrola vah zobrazení</strong>
+
+<Stepper
+  steps={[
+    {
+      title: "Vyberte stejné období v obou letech",
+      desc: "Srovnávejte stejný kalendářní měsíc meziročně, abyste omezili sezónní rozdíly. Stejné složení dnů ani stejnou poptávku tím ale nezaručíte.",
+    },
+    {
+      title: "Stáhněte součty a řádky dotaz + stránka",
+      desc: "V obou obdobích vyberte stejný web, typ vyhledávání Web a stejný filtr adres stránek; u nás URL obsahuje /a/. Filtr dotazů nepoužívejte. Přes Search Console API stáhněte součty podle dnů a data rozdělená podle dotazu a stránky. Zapište si nastavení i počet řádků, které API poskytlo.",
+    },
+    {
+      title: "Spárujte dvojice",
+      desc: "Řádky z obou let spojte podle dvojice dotaz + stránka do tří skupin: shodné, jen loni a jen letos. Skupiny „jen loni“ a „jen letos“ znamenají pouze přítomnost v exportu. Když se článek přesune na jinou URL, dvojice se rozpadne, proto pro kontrolu srovnejte i shodu jen podle dotazu.",
+    },
+    {
+      title: "Porovnejte míru prokliku ve skupinách",
+      desc: "U shodných dvojic spočítejte souhrnnou míru prokliku v obou letech a pak i se stálými vahami zobrazení, třeba loňskými: každou dvojici započítejte s loňským počtem zobrazení. Zvlášť to udělejte pro dvojice s podobnou průměrnou pozicí, třeba s posunem nejvýš o jedno místo. Nakonec se podívejte na dvojice zachycené jen v jednom roce.",
+    },
+  ]}
+/>
+
+### Jak spočítat souhrnnou míru prokliku a stálé váhy
+
+Souhrnnou míru prokliku získáte tak, že sečtete kliky všech vybraných dvojic, vydělíte je součtem jejich zobrazení a vynásobíte stem. Dvojice s více zobrazeními tak výsledek ovlivní víc. Když se zobrazení mezi dvojicemi přesunou, může se souhrnná míra prokliku změnit, i když míra prokliku každé dvojice zůstane stejná.
+
+Stálé váhy tenhle přesun z výpočtu vyloučí: každá dvojice má v obou letech stejný podíl na výsledku. S vahami z roku 2025 postupujte takto:
+
+1. Pro každou shodnou dvojici spočítejte míru prokliku zvlášť za říjen 2025 a za říjen 2026.
+2. Obě hodnoty vynásobte počtem zobrazení dané dvojice z října 2025.
+3. Součiny sečtěte zvlášť za každý rok a oba součty vydělte stejným číslem: součtem zobrazení vybraných dvojic z října 2025.
+
+S vahami z roku 2026 použijete v obou letech zobrazení z října 2026. Kontrolujete tím vliv přesunů zobrazení mezi dvojicemi; příčinu změny míry prokliku výpočet neurčí.
+
+## <span class="hl">Míra prokliku dvojic</span> — <strong>u podobné průměrné pozice pokles ve třech porovnáních</strong>
+
+Výsledky platí jen pro řádky s dotazem, které API vrátilo. Skupina 410 dvojic s podobnou průměrnou pozicí je součástí všech 1 314 shodných dvojic; počty se nesčítají.
+
+### Všech 1 314 shodných dvojic
+
+| Ukazatel | Říjen 2025 | Říjen 2026 |
+|---|---|---|
+| Zobrazení | 58 282 | 22 457 |
+| Souhrnná míra prokliku | 3,00 % | 2,43 % |
+| Se stálými vahami z roku 2025 | 3,00 % | 3,64 % |
+| Se stálými vahami z roku 2026 | 3,46 % | 2,43 % |
+
+Výsledek tu závisí na vahách: souhrnně a s letošními vahami míra prokliku klesla, s loňskými vzrostla. Z celé skupiny proto jednoznačný závěr nevyvodíte. Nejvíc zobrazení ztratil dotaz „benzín“ u článku o tankování 100oktanového benzínu (8 449 → 55).
+
+### Z toho 410 dvojic s posunem průměrné pozice nejvýš o jedno místo
+
+| Ukazatel | Říjen 2025 | Říjen 2026 |
+|---|---|---|
+| Zobrazení | 13 015 | 6 552 |
+| Souhrnná míra prokliku | 7,91 % | 4,47 % |
+| Se stálými vahami z roku 2025 | 7,91 % | 5,19 % |
+| Se stálými vahami z roku 2026 | 7,34 % | 4,47 % |
+
+**U dvojic s podobnou průměrnou pozicí klesla míra prokliku v souhrnu i s oběma sadami stálých vah**, zhruba o 34 až 43 %. Ani podobná vážená pozice skupiny (4,22 → 4,21) ale nezaručuje stejné rozložení pozic a příčinu poklesu neurčí.
+
+### Dvojice zachycené jen v jednom exportu
+
+Každý sloupec popisuje jinou skupinu: dvojice zachycené pouze v daném měsíci.
+
+| Ukazatel | Jen říjen 2025 | Jen říjen 2026 |
+|---|---|---|
+| Počet dvojic | 7 567 | 5 425 |
+| Zobrazení | 24 109 | 45 931 |
+| Souhrnná míra prokliku | 3,10 % | 1,62 % |
+
+Dvojice zachycené jen v říjnu 2026 tvoří 67 % zobrazení řádků s dotazem toho měsíce. Počet různých URL v exportech vzrostl ze 130 na 214. Z dat nepoznáme, kolik z těchto URL patří nově publikovaným článkům. Pokud dvojice v jednom exportu chybí, neznamená to, že v daném měsíci neměla žádná zobrazení. Párování jen podle dotazu dává podobný souhrn: 1 536 shodných dotazů, souhrnná míra prokliku 2,96 % → 2,27 %.
+
+## <span class="hl">Přehled od AI</span> — <strong>co z dat vyčíst jde a co ne</strong>
+
+- **Exporty dotaz–stránka údaj o Přehledu od AI nemají.** Výskyt v AI funkcích, jako jsou Přehled od AI a režim AI, Google podle dokumentace započítává do celkového provozu v přehledu výkonu, v typu vyhledávání Web.
+- **Přehled výkonu v generativní AI dimenzi dotaz v nápovědě nemá.** Nápověda ho popisuje jako zobrazení odkazů na váš web v Přehledu od AI a režimu AI po stránkách, zemích, datech a zařízeních, bez experimentů Search Labs; při nedostatku zobrazení, třeba když je web z AI funkcí vyloučený, se přehled nemusí zobrazit. Dostupnost pro MEGA DETAIL jsem v rozhraní neověřoval.
+- **Pokles u dvojic s podobnou průměrnou pozicí příčinu neurčí.** Je slučitelný s tím, že nad výsledky přibývá prvků včetně Přehledu od AI, naše exporty to ale nedokládají. U nejsilnějších dotazů zbývá ruční kontrola výsledků; nápověda upozorňuje, že výsledky se liší podle času, místa, zařízení a historie hledání.
+
+Jak Google pro Přehled od AI vybírá odkazy, popisuje článek [jak Google vybírá zdroje pro Přehled od AI a režim AI](/blog/jak-google-vybira-zdroje-ai-odpovedi/).
+
+## <span class="hl">Chyby při srovnání míry prokliku</span> — <strong>samotný souhrn ani neúplné exporty nestačí</strong>
+
+<MistakeGrid>
+  <Mistake num="01" title="Hodnotit jen souhrnnou míru prokliku" fix="Porovnejte shodné dvojice i se stálými vahami zobrazení.">
+  Souhrn mísí změnu míry prokliku jednotlivých dvojic s přesunem zobrazení mezi nimi. U nás vyšel pro všechny shodné dvojice souhrnně pokles, se stálými loňskými vahami nárůst.
+  </Mistake>
+
+  <Mistake num="02" title="Brát tabulku dotazů jako úplnou" fix="U každého výsledku uveďte, jakou část zobrazení řádky s dotazem pokrývají.">
+  Anonymizované dotazy a zkrácená data v řádcích s dotazem chybějí. U článků MEGA DETAIL pokrývaly řádky s dotazem v říjnu 2026 jen 23,9 % zobrazení.
+  </Mistake>
+
+  <Mistake num="03" title="Srovnávat sousední měsíce bez ohledu na sezónnost" fix="Srovnávejte stejný měsíc meziročně.">
+  Rozdíl mezi měsíci může obsahovat i sezónní změnu, kterou samotné srovnání neoddělí.
+  </Mistake>
+
+  <Mistake num="04" title="Připsat pokles Přehledu od AI bez dokladu" fix="Popište, co data ukazují, a příčinu nechte otevřenou.">
+  Exporty dotaz–stránka údaj o Přehledu od AI nemají a nápověda k přehledu generativní AI dimenzi dotaz neuvádí.
+  </Mistake>
+
+  <Mistake num="05" title="Párovat jen podle jedné dimenze" fix="Párujte dvojici dotaz + stránka a shodu podle dotazu použijte jako kontrolu.">
+  Když dotaz přejde na jiný článek nebo se článek přesune na jinou URL, párování jen podle dotazu nebo jen podle stránky výsledek zkreslí.
+  </Mistake>
+</MistakeGrid>
+
+## <span class="hl">Srovnání stejných dotazů</span> — <strong>ukáže pokles, příčinu neurčí</strong>
+
+- **Souhrnná míra prokliku příčinu neukáže.** U článků MEGA DETAIL přibylo 20 % zobrazení, ubylo 25 % kliků a míra prokliku klesla z 3,77 % na 2,35 %.
+- **Párování dvojic dotaz–stránka ukáže, kde míra prokliku klesá.** U dvojic s podobnou průměrnou pozicí klesla při každém vážení (souhrnně 7,91 → 4,47 %, se stálými vahami asi o 34 až 39 %); dvojice zachycené jen v říjnu 2026 mají 1,62 %. Příčinu párování neurčí.
+- **Srovnání vidí jen vrácené řádky s dotazem.** V říjnu 2026 to byla zhruba čtvrtina zobrazení a údaj o Přehledu od AI v nich není.
+
+## <span class="hl">Články pro AI vyhledávání</span> — <strong>šablona článku v Packu</strong>
+
+**Chcete přestavět články tak, aby obstály i v době odpovědí od AI?** [AI SEO Wireframe Pack](/pack/) za 1 490 Kč včetně DPH obsahuje pro sedm typů stránek, mezi nimi blogový článek, anotovaný wireframe, šablony textů a ukázky strukturovaných dat. Kliky ani citace nezaručí; řeší tu část, kterou máte pod kontrolou: strukturu stránky a krátké odpovědi.
+
+*Zdroje: nápověda Search Console — [Dimensions and data groupings](https://support.google.com/webmasters/answer/17011259), [Troubleshooting data discrepancies](https://support.google.com/webmasters/answer/17010575), [Advanced filtering and comparison](https://support.google.com/webmasters/answer/17011165), [Přehled výkonu v generativní AI](https://support.google.com/webmasters/answer/16984139?hl=cs); [Search Console API: searchanalytics.query](https://developers.google.com/webmaster-tools/v1/searchanalytics/query); Google — [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features). Data: Search Console e-shopu MEGA DETAIL, staženo 30. 11. 2026.*
