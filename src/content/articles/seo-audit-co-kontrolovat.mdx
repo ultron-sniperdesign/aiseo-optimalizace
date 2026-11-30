@@ -8,7 +8,7 @@ category: "tutorial"
 tags:
   - "audit-nastroje"
 published: "2026-05-02"
-updated: "2026-08-29"
+updated: "2026-11-30"
 variant: "rich"
 keywords:
   - "seo audit"
@@ -64,7 +64,7 @@ Stejně tak backlinky nejsou ve vakuu: u málo konkurenčních dotazů a úzce z
   { title: "Core Web Vitals", desc: "LCP < 2,5 s, INP < 200 ms, CLS < 0,1 — měřit primárně data z reálného provozu v GSC, ne jen laboratorní měření v PSI; CWV rozhodnou spíš až mezi jinak vyrovnanými výsledky, primární faktor hodnocení to není." },
   { title: "Mobile-first", desc: "obsah dostupný na mobilu, žádné display: none na klíčových prvcích, parita s desktop verzí." },
   { title: "HTTPS", desc: "TLS certifikát platný, žádné mixed content warnings." },
-  { title: "Strukturovaná data (kde dává smysl)", desc: "Article, Breadcrumb, Organization plošně; Product/FAQ/HowTo jen tam, kde mají reálnou SERP eligibility — testovat přes Rich Results Test." }
+  { title: "Strukturovaná data (kde dává smysl)", desc: "Article, Breadcrumb, Organization plošně; Product tam, kde má reálnou způsobilost pro rozšířený výsledek — testovat přes Rich Results Test. Rozšířené výsledky pro FAQ a HowTo Google ukončil." }
 ]} />
 
 <Checklist tone="seo" title="2. On-page vrstva" items={[
@@ -89,7 +89,7 @@ Stejně tak backlinky nejsou ve vakuu: u málo konkurenčních dotazů a úzce z
 U menších a středních webů audit typicky končí **desítkami nálezů** — přesný počet závisí na velikosti webu, historii migrací a technickém dluhu. Ne všechny mají stejný dopad. Pracujte s prioritizační stupnicí:
 
 - **P0 — kritické**: blokuje crawling, indexaci, dostupnost nebo zásadní konverzní tok. Příklady: 5xx chyby na klíčových URL, robots.txt blok, noindex na důležitých stránkách, rozbitý canonical, chybné redirecty po migraci. Dělat hned, do týdne.
-- **P1 — vysoký dopad**: měřitelný posun v pořadí výsledků, CTR nebo konverzí. Příklady: úpravy vzorců pro titulky u stránek s vysokým počtem zobrazení a nízkým CTR, doplnění chybějících obsahových sekcí podle záměru hledajícího, posílení interního prolinkování na hlavní prodejní stránky, strukturovaná data tam, kde mají reálnou SERP eligibility (Product, Breadcrumb, Organization, případně Article — FAQ rozšířené výsledky Google 7. 5. 2026 ukončil úplně, FAQPage tedy nasazujte kvůli strojovému porozumění, ne kvůli vzhledu ve výsledcích). Plánovat do měsíce.
+- **P1 — vysoký dopad**: měřitelný posun v pořadí výsledků, CTR nebo konverzí. Příklady: úpravy vzorců pro titulky u stránek s vysokým počtem zobrazení a nízkým CTR, doplnění chybějících obsahových sekcí podle záměru hledajícího, posílení interního prolinkování na hlavní prodejní stránky, strukturovaná data tam, kde mají reálnou SERP eligibility (Product, Breadcrumb, Organization, případně Article — FAQ rozšířené výsledky Google 7. 5. 2026 ukončil úplně, FAQPage tedy nasazujte jen u viditelného FAQ, ne kvůli vzhledu ve výsledcích). Plánovat do měsíce.
 - **P2 — postupné optimalizace**: drobné věci, které samy o sobě dopad nemají, ale dohromady tvoří kvalitu. Image lazy loading, OG card optimization, doplňková strukturovaná data. Podle kapacity.
 
 **Doporučený rytmus implementace:** top 10 nálezů každý měsíc, kompletní průchod za 3–6 měsíců, po roce nový audit.

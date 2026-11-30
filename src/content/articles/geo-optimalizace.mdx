@@ -8,7 +8,7 @@ category: "tutorial"
 tags:
   - "strategie"
 published: "2026-05-08"
-updated: "2026-11-22"
+updated: "2026-11-30"
 variant: "rich"
 keywords:
   - "geo optimalizace"
@@ -66,7 +66,7 @@ Logická otázka: **proč není GEO jen rebranding SEO**? Tři disciplíny řeš
 | **[AEO](/aeo/)** | Dostat krátkou odpověď přímo do panelu nad výsledky | Citace v Google AI Overviews, Featured Snippets, Bing Copilot |
 | **GEO** | Být citovaným zdrojem v generativním AI obecně | Zmínka v odpovědi ChatGPT, Perplexity, Claude, Gemini |
 
-**Praktický důsledek:** SEO + AEO + GEO se neperou — naopak se posilují. Stejný obsah, který je strukturovaný pro AI Overviews (krátká odpověď, FAQ schema), je obvykle dobře citovatelný i v ChatGPT a Perplexity. Co GEO odlišuje od AEO: AEO cílí specificky na **odpovídací systémy napojené na vyhledávač** (Google, Bing), GEO pokrývá **jakékoli generativní AI** včetně ChatGPT, který Google nepoužívá. Většina playbooku se ale překrývá.
+**Praktický důsledek:** SEO + AEO + GEO se neperou — naopak se posilují. Stejný obsah, který je strukturovaný pro AI Overviews (krátká odpověď, sekce častých otázek), je obvykle dobře citovatelný i v ChatGPT a Perplexity. Co GEO odlišuje od AEO: AEO cílí specificky na **odpovídací systémy napojené na vyhledávač** (Google, Bing), GEO pokrývá **jakékoli generativní AI** včetně ChatGPT, který Google nepoužívá. Většina playbooku se ale překrývá.
 
 ## Co řekl <strong>Princeton paper</strong> — primary source
 
@@ -192,22 +192,22 @@ Princeton paper explicitně ukázal, že **statistiky a citace patří mezi nej�
 
 **Cíl:** poskytnout AI nástrojům i vyhledávačům **strojově čitelný popis** vaší stránky.
 
-**Tři typy schema, které stojí za to mít:**
+**Tři typy strukturovaných dat a jejich stav ve Vyhledávání Google:**
 
-| Typ | Kde použít | Přínos |
+| Typ | Použití | Popis dat a stav podpory |
 |---|---|---|
 | **Article** | Každý článek | Headline, autor, datum publikace a aktualizace, image |
-| **FAQPage** | FAQ sekce | Q&A do AI Overviews, Featured Snippets |
-| **HowTo** | Návody krok za krokem | Strukturované postupy do AIO i AI nástrojů |
+| **FAQPage** | jen viditelná FAQ sekce | rozšířený výsledek Google ukončil 7. 5. 2026; doklad přínosu pro AI jsme v dokumentaci nenašli |
+| **HowTo** | kvůli Vyhledávání nenasazovat | rozšířené výsledky Google ukončil 13. 9. 2023; postup pište jako viditelný číslovaný seznam |
 
-**Klíčové pravidlo:** FAQ otázky a odpovědi v HTML musejí **přesně odpovídat** otázkám v JSON-LD. Google to porovnává, neshoda = schema ignorováno.
+**Klíčové pravidlo:** pokud FAQPage používáte, otázky a odpovědi v JSON-LD musejí **odpovídat viditelnému FAQ** a věrně zachycovat obsah stránky. Tak to stojí v obecných pokynech Googlu ke strukturovaným datům; jak Google FAQPage po konci rozšířených výsledků využívá, se z nich nedozvíte.
 
 **Validace** před deployem:
 
 - Google Rich Results Test
 - Schema.org Validator
 
-Strukturovaná data neovlivňují pořadí přímo, ale pomáhá strojové čitelnosti — otázky a odpovědi ve FAQPage dostane stroj v jednoznačné podobě, bez nutnosti parsovat HTML. Rozšířený výsledek pro FAQ ve Vyhledávání [skončil 7. května 2026](/blog/konec-faq-rich-results/), samotný markup ale platí dál.
+Strukturovaná data neovlivňují pořadí přímo. Google pro funkce s AI podle své dokumentace žádná zvláštní strukturovaná data nevyžaduje a rozšířený výsledek pro FAQ ve Vyhledávání [skončil 7. května 2026](/blog/konec-faq-rich-results/). FAQPage proto přidávejte jen tam, kde je FAQ na stránce vidět.
 
 ### Krok 5 — Zkontrolujte přístup AI robotů k webu
 
@@ -304,7 +304,7 @@ Drtivá většina GEO playbooku funguje napříč všemi AI nástroji, ale každ
 | **Perplexity** | Real-time web search + vlastní index | **Recentní obsah** (typicky < 6–18 měsíců), citation-friendly struktura, transparentní citace | Funguje plně v češtině, real-time |
 | **Claude (search)** | Vlastní Brave search backend + indexovaný obsah | Strukturovaný obsah s jasnými fakty, méně marketingu | Brave search nemá CZ-first index, výsledky obecnější |
 | **Gemini** | Google index + Google AI Overviews. Token Google-Extended řídí použití obsahu k tréninku modelů Gemini a k podkládání odpovědí v aplikacích Gemini, AI Overviews ale neřídí | Stejné signály jako Google SERP — dobrý SEO obsah typicky funguje pro AIO | Plný CZ Google index |
-| **Bing Copilot** | Bing index + GPT-4 | Strukturovaný obsah, FAQ schema, IndexNow protokol | Pro CZ trh marginální |
+| **Bing Copilot** | Bing index + GPT-4 | Strukturovaný obsah, IndexNow protokol | Pro CZ trh marginální |
 
 **Praktický důsledek:** pokud cílíte na **Perplexity**, dbejte na **čerstvost obsahu** (datace, freshness signály). Pokud cílíte na **ChatGPT**, soustřeďte se na **autoritu a zmínky o značce**. Pokud cílíte na **Gemini a Google AI Overviews**, **klasické SEO** je foundationální — viz [AEO playbook](/aeo/).
 
@@ -386,7 +386,7 @@ GEO optimalizace má největší dopad jako součást **kombinovaného playbooku
 </Insight>
 
 <Insight tone="seo" icon="✦" label="Tento web jako živý příklad GEO playbooku">
-  Stránka, kterou právě čtete, je sama implementací 7 kroků: **krátká odpověď 40–60 slov nahoře**, **definice „X je…“ v každé sekci**, **FAQ s reálnými dotazy a FAQPage schema**, **HowTo schema na 7 kroků**, **hustota faktů** (Princeton paper, konkrétní čísla, datace), **`robots.txt` s povolením AI crawlerů**. Můžete si **vyzkoušet sami** — zeptejte se ChatGPT nebo Perplexity „jak optimalizovat web pro GEO“ nebo „GEO optimalizace v praxi“ a sledujte, jestli vás na něj odkážou.
+  Stránka, kterou právě čtete, je sama implementací 7 kroků: **krátká odpověď 40–60 slov nahoře**, **definice „X je…“ v každé sekci**, **FAQ s reálnými dotazy a FAQPage schema**, **hustota faktů** (Princeton paper, konkrétní čísla, datace), **`robots.txt` s povolením AI crawlerů**. Můžete si **vyzkoušet sami** — zeptejte se ChatGPT nebo Perplexity „jak optimalizovat web pro GEO“ nebo „GEO optimalizace v praxi“ a sledujte, jestli vás na něj odkážou.
 </Insight>
 
 ## Co dělat <strong>tento týden, měsíc, kvartál</strong>
@@ -402,7 +402,7 @@ Pokud jste dočetli až sem, máte přehled. Konkrétní plán:
 **Tento měsíc:**
 
 1. **Restrukturujte úvod** top 10–20 stránek — krátká odpověď 40–60 slov + definice „X je…“.
-2. **Implementujte FAQPage a HowTo schema** na všech relevantních stránkách.
+2. **Doplňte viditelné FAQ sekce** na relevantní stránky (FAQPage jen tam, kde FAQ na stránce je).
 3. **Zvyšte hustotu faktů** — projít top 20 stránek a doplnit konkrétní čísla, datace, citace zdrojů.
 
 **Tento kvartál:**

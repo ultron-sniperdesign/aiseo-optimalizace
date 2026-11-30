@@ -2,14 +2,14 @@
 title: "AEO optimalizace v praxi: jak se dostat do featured snippets a Přehledu od AI"
 seoTitle: "AEO v praxi: featured snippets a Přehled od AI"
 description: "Praktický průvodce SEO AEO — anatomie krátké odpovědi, 5 typů otázek se šablonami, schema cookbook, AEO Coverage Score a měření přes GSC."
-answer: "AEO (Answer Engine Optimization) upravuje obsah tak, aby byl pro Google a další odpovídací systémy snadno extrahovatelnou odpovědí na konkrétní dotaz. Jádro postupu: krátká odpověď 40–60 slov hned po nadpisu, FAQ s reálnými dotazy, validní FAQPage a HowTo schema, hustota faktů a měření přes Search Console. Pro většinu českých webů má AEO praktičtější krátkodobý dopad než GEO, protože Google zůstává dominantní vstupní branou k informačním dotazům."
+answer: "AEO (Answer Engine Optimization) upravuje obsah tak, aby byl pro Google a další odpovídací systémy snadno extrahovatelnou odpovědí na konkrétní dotaz. Jádro postupu: krátká odpověď 40–60 slov hned po nadpisu, FAQ s reálnými dotazy, hustota faktů a měření přes Search Console."
 slug: "aeo-optimalizace-v-praxi"
 category: "tutorial"
 tags:
   - "obsah"
   - "strukturovana-data"
 published: "2026-05-08"
-updated: "2026-09-17"
+updated: "2026-11-30"
 variant: "rich"
 keywords:
   - "aeo optimalizace"
@@ -18,7 +18,6 @@ keywords:
   - "featured snippets 2026"
   - "google ai overviews optimalizace"
   - "faqpage schema"
-  - "howto schema"
   - "aeo praktický postup"
   - "aeo coverage score"
   - "aeo vs seo"
@@ -26,17 +25,17 @@ faq:
   - q: 'Jaký je rozdíl mezi AEO a SEO?'
     a: 'SEO chce dostat web na první pozice v klasickém SERPu. AEO chce dostat krátkou odpověď přímo do Featured Snippet nebo Google AI Overview panelu. Sdílí společný technický základ (indexovatelnost, struktura, schema), ale způsob psaní je jiný — AEO vyžaduje krátké, definitivní odpovědi 40–60 slov hned po nadpisu, FAQ s reálnými dotazy a hustota faktů místo marketingové omáčky. SEO dostane uživatele na web, AEO ho promění v citovaný zdroj.'
   - q: 'Jaký je rozdíl mezi AEO a GEO?'
-    a: 'AEO cílí specificky na odpovídací systémy napojené na vyhledávač — Google AI Overviews, Featured Snippets, Bing Copilot. GEO pokrývá širší pole generativní AI včetně ChatGPT, Perplexity a Claude, které vyhledávač nepoužívají v klasickém slova smyslu. Většina playbooku se ale překrývá: krátké odpovědi, hustota faktů, FAQ schema, zmínky o značce. Pro CZ trh má AEO obvykle přímější dopad na návštěvnost, GEO buduje známost značky a podíl citací v dlouhodobém horizontu.'
+    a: 'AEO cílí specificky na odpovídací systémy napojené na vyhledávač — Google AI Overviews, Featured Snippets, Bing Copilot. GEO pokrývá širší pole generativní AI včetně ChatGPT, Perplexity a Claude, které vyhledávač nepoužívají v klasickém slova smyslu. Většina playbooku se ale překrývá: krátké odpovědi, hustota faktů, sekce častých otázek, zmínky o značce. Pro CZ trh má AEO obvykle přímější dopad na návštěvnost, GEO buduje známost značky a podíl citací v dlouhodobém horizontu.'
   - q: 'Za jak dlouho budou výsledky AEO viditelné?'
-    a: 'Featured Snippets typicky 2–8 týdnů po implementaci FAQPage schema a krátkých odpovědí, pokud už ranknete v top 10. AI Overviews je méně předvídatelný — záleží, jestli Google pro daný dotaz AIO panel vůbec generuje a jak často. Realistický horizont: první AIO citace 1–3 měsíce po implementaci u stránek s dobrými pozicemi, systematický výskyt v AIO napříč ranou 4–6 měsíců. Bez SEO základů (top 10 pozic) AEO playbook efekt nevyvolá — Featured Snippets čerpá Google primárně z top 10 výsledků.'
+    a: 'Featured Snippets typicky 2–8 týdnů po doplnění krátkých odpovědí, pokud už ranknete v top 10. AI Overviews je méně předvídatelný — záleží, jestli Google pro daný dotaz AIO panel vůbec generuje a jak často. Realistický horizont: první AIO citace 1–3 měsíce po implementaci u stránek s dobrými pozicemi, systematický výskyt v AIO napříč ranou 4–6 měsíců. Bez SEO základů (top 10 pozic) AEO playbook efekt nevyvolá — Featured Snippets čerpá Google primárně z top 10 výsledků.'
   - q: 'Funguje AEO pro malé firmy a B2B?'
     a: 'Ano, často s lepším poměrem cena/výkon než u velkých webů. Malá firma nebo B2B specialista se může v úzce zaměřeném oboru s nízkou až střední konkurencí dostat do Featured Snippet rychleji než velký hráč — Google preferuje stránky, které odpovídají přímo a strukturovaně. Konkrétně dává smysl: oborové průvodce, jak vybrat X, srovnání X vs Y, definice odborných pojmů, časté dotazy klientů. Pro čistě transakční nebo lokální služby bez informační vrstvy je dopad menší.'
   - q: 'Co je AEO Coverage Score?'
-    a: 'Vlastní framework, který hodnotí AEO připravenost stránky napříč 5 dimenzemi: pokrytí krátkou odpovědí, hustota strukturovaných dat, Snippet eligibility, Citation-readiness a Voice-friendly. Každá dimenze 0–20 bodů, celkem 0–100. Skóre nad 80 znamená launch-ready — stránka má vysokou šanci na Featured Snippet i AIO citaci. Skóre 50–80 vyžaduje cílené úpravy, pod 50 je třeba kompletní přepis úvodu a FAQ. Detail metodiky v sekci AEO Coverage Score níže.'
+    a: 'AEO Coverage Score je náš kontrolní seznam pro posouzení připravenosti stránky na AEO. Hodnotí pět oblastí: krátkou odpověď, správnost strukturovaných dat, vhodnost pro doporučený úryvek, připravenost k citování a srozumitelnost při čtení nahlas. Každá oblast má 0–20 bodů, celkem 0–100. Skóre nad 80 znamená, že stránka splňuje většinu položek našeho kontrolního seznamu; pravděpodobnost doporučeného úryvku ani citace v Přehledu od AI se z něj ale určit nedá. Skóre 50–80 vyžaduje cílené úpravy, pod 50 je třeba kompletní přepis úvodu a FAQ. Detail metodiky v sekci AEO Coverage Score níže.'
   - q: 'Stačí mi přidat FAQ sekci a FAQPage schema?'
-    a: 'Pomáhá to, ale samo o sobě nestačí. Bez krátké odpovědi 40–60 slov hned po H1, bez hustoty faktů v textu a bez správné struktury H2/H3 nadpisů Google FAQPage schema často ignoruje. Rich snippety u FAQ se zobrazují jen tam, kde Google vyhodnotí celou stránku jako kvalitní odpověď na konkrétní dotaz. FAQPage schema je nezbytná, ne ale dostatečná podmínka. Plný playbook v 7 krocích níže.'
+    a: 'FAQ sekce ani FAQPage citaci nezaručují a rozšířený výsledek pro FAQ Google 7. 5. 2026 ukončil. Aby se stránka mohla objevit jako odkaz v Přehledu od AI nebo v režimu AI, musí být podle Googlu indexovaná a způsobilá k zobrazení ve Vyhledávání s úryvkem, a ani to zobrazení nezaručuje. Zvláštní strukturovaná data Google nevyžaduje. Krátké odpovědi a přehledné nadpisy doporučujeme my kvůli srozumitelnosti, podmínky Googlu to nejsou. FAQPage přidávejte jen k FAQ, které je na stránce vidět.'
   - q: 'Můžu měřit AEO bez placených nástrojů?'
-    a: 'Ano, free výchozí stav stačí pro většinu malých webů. Google Search Console: pozice a imprese hlavních dotazů, report Přehled výkonu v generativní AI (pokud ho už máte) a pokrytí. Typ zobrazení pro doporučené úryvky v Search Console není a u FAQ skončil 7. května 2026 — tyhle dvě věci se zjišťují ruční kontrolou SERP. Plus jednou měsíčně manuální audit — top 10 vašich klíčových slov v Googlu, do tabulky zapsat, jestli se objevil AI Overview a jestli z něj vede odkaz na váš web. Profesionální tracking (Otterly, Profound, Marketing Miner) má smysl s 20+ článků v top 10.'
+    a: 'AEO lze v základním rozsahu měřit bez placených nástrojů. Google Search Console: pozice a imprese hlavních dotazů, report Přehled výkonu v generativní AI (pokud ho už máte) a pokrytí. Doporučené úryvky sledujte ruční kontrolou výsledků vyhledávání. FAQ rozšířené výsledky Google 7. 5. 2026 ukončil, takže u nich už není co sledovat. Plus jednou měsíčně manuální audit — top 10 vašich klíčových slov v Googlu, do tabulky zapsat, jestli se objevil AI Overview a jestli z něj vede odkaz na váš web. Profesionální tracking (Otterly, Profound, Marketing Miner) má smysl s 20+ článků v top 10.'
 ---
 
 import Insight from "../../components/blocks/Insight.astro";
@@ -66,9 +65,9 @@ Tři disciplíny řeší různé vrstvy a sdílí společný technický základ:
 | **AEO** | Dostat krátkou odpověď přímo do panelu nad výsledky | Citace v Google AI Overviews, Featured Snippets, Bing Copilot |
 | **[GEO](/geo/)** | Být citovaným zdrojem v generativní AI | Zmínka v odpovědi ChatGPT, Perplexity, Claude, Gemini |
 
-**Praktický důsledek:** SEO + AEO + GEO se navzájem posilují. Stejný obsah, který je strukturovaný pro AIO (krátká odpověď, FAQ schema), je obvykle dobře citovatelný i v ChatGPT nebo Perplexity. Co AEO odlišuje od GEO: AEO cílí na **odpovídací systémy napojené na vyhledávač** (Google, Bing) — má **přímější dopad na návštěvnost z ČR**, protože Google AI Overviews čte v Česku víc lidí než ChatGPT a Perplexity dohromady. GEO je doplňková disciplína, která buduje známost značky v generativní AI — viz [GEO playbook](/blog/geo-optimalizace/).
+**Praktický důsledek:** SEO + AEO + GEO se navzájem posilují. Stejný obsah, který je strukturovaný pro AIO (krátká odpověď, sekce častých otázek), je obvykle dobře citovatelný i v ChatGPT nebo Perplexity. Co AEO odlišuje od GEO: AEO cílí na **odpovídací systémy napojené na vyhledávač** (Google, Bing) — má **přímější dopad na návštěvnost z ČR**, protože Google AI Overviews čte v Česku víc lidí než ChatGPT a Perplexity dohromady. GEO je doplňková disciplína, která buduje známost značky v generativní AI — viz [GEO playbook](/blog/geo-optimalizace/).
 
-## Jak se dostat do AI Overviews
+## <strong>Jak se dostat</strong> do <span class="hl">AI Overviews</span>
 
 **Nejvyšší šanci na citaci v AI Overviews mají stránky, které už jsou pro daný dotaz viditelné a mají na něm stručnou, samostatně použitelnou odpověď.** Citace se ve většině pozorování berou z předních výsledků, takže bez viditelnosti se šance zřetelně snižuje. Druhá vrstva je formát: otázka v nadpisu a přímá odpověď 40–60 slov pod ním. Zaručit citaci nelze, ovlivnit její pravděpodobnost ano.
 
@@ -76,7 +75,7 @@ Tři disciplíny řeší různé vrstvy a sdílí společný technický základ:
   { title: "1. Ověřte, že stránka vůbec rankuje", desc: "Na dotaz, o který jde. Pokud není v předních výsledcích, začněte klasickým SEO — samotný formát to nevyřeší." },
   { title: "2. Dejte otázku do nadpisu", desc: "Přesně tak, jak ji píší lidé. Ne „Naše řešení“, ale „Jak vybrat CRM pro malou firmu“." },
   { title: "3. Odpovězte hned pod nadpisem", desc: "40 až 60 slov, které dávají smysl samostatně, bez zbytku stránky. Rozebírá to sekce Anatomie ideální krátké odpovědi." },
-  { title: "4. Doplňte strukturovaná data", desc: "FAQPage nebo HowTo podle typu obsahu. Pomáhá to Googlu pochopit typ obsahu, samo o sobě ale citaci nezajišťuje a váha se u jednotlivých formátů liší. Postup má sekce Schema cookbook pro AEO." },
+  { title: "4. Doplňte strukturovaná data", desc: "Jen typy, které odpovídají viditelnému obsahu, třeba Article. Google pro funkce s AI žádná zvláštní strukturovaná data nevyžaduje; rozšířený výsledek pro FAQ ukončil 7. 5. 2026 a pro HowTo 13. 9. 2023. Detail má sekce Strukturovaná data pro AEO." },
   { title: "5. Ověřte výsledek a opakujte", desc: "Ručním testem dotazů a v Search Console. Postup má sekce Měření AEO výkonu." },
 ]} />
 
@@ -86,7 +85,7 @@ Tři disciplíny řeší různé vrstvy a sdílí společný technický základ:
 
 ## Co dnes <strong>víme</strong> o <span class="hl">Featured Snippets a AIO</span>
 
-Featured Snippets existují jako Google funkce už od roku 2014 (původně „answer box“). AI Overviews je nová generace — místo jednoho zdroje agreguje fakta z více stránek a generuje vlastní text odpovědi. **Obě formáty preferují obsah, který je jasně strukturovaný, rychle odpovídá na dotaz a má silný kontext důvěryhodnosti.** Nejde ale o totožný mechanismus výběru — stejné prvky (FAQ schema, strukturovaná krátká odpověď, autorita) nemají v obou formátech stejnou váhu, a u AIO je rozhodovací model méně transparentní.
+Featured Snippets existují jako Google funkce už od roku 2014 (původně „answer box“). AI Overviews je nová generace — místo jednoho zdroje agreguje fakta z více stránek a generuje vlastní text odpovědi. **Oba formáty preferují obsah, který je jasně strukturovaný, rychle odpovídá na dotaz a má silný kontext důvěryhodnosti.** Nejde ale o totožný mechanismus výběru — stejné prvky (strukturovaná krátká odpověď, autorita) nemají v obou formátech stejnou váhu, a u AIO je rozhodovací model méně transparentní.
 
 **Klíčová čísla** (aktualizováno 7/2026):
 
@@ -149,12 +148,12 @@ Krátká odpověď je **stručné shrnutí tématu** hned po H1 nebo H2, které 
 
 <DoDont>
   <Dont>
-    „V dnešní digitální éře je důležité umět optimalizovat web pro moderní vyhledávače. Naše agentura má bohaté zkušenosti s pomocí firmám zlepšit jejich online viditelnost. V tomto článku se podíváme na nejlepší postupy pro AEO."
+    „V dnešní digitální éře je důležité umět optimalizovat web pro moderní vyhledávače. Naše agentura má bohaté zkušenosti s pomocí firmám zlepšit jejich online viditelnost. V tomto článku se podíváme na nejlepší postupy pro AEO.“
 
     Žádný fakt, žádná definice, žádné citation hooks → **AI to přeskočí.**
   </Dont>
   <Do>
-    „AEO (Answer Engine Optimization) upravuje obsah tak, aby ho Google AI Overviews, Featured Snippets a Bing Copilot použili jako přímou odpověď a citovali váš web jako zdroj. Klíčem je krátká odpověď 40–60 slov hned po nadpisu, FAQ s reálnými dotazy a validní FAQPage schema. Featured Snippet CTR drží 35,6 % v top pozici (Backlinko 2025)."
+    „AEO (Answer Engine Optimization) upravuje obsah tak, aby ho Google AI Overviews, Featured Snippets a Bing Copilot použili jako přímou odpověď a citovali váš web jako zdroj. Klíčem je krátká odpověď 40–60 slov hned po nadpisu a FAQ s reálnými dotazy. Featured Snippet CTR drží 35,6 % v top pozici (Backlinko 2025).“
 
     Definice + fakt + zdroj + délka 48 slov → **AI extrahuje.**
   </Do>
@@ -180,7 +179,7 @@ Univerzální krátká odpověď neexistuje — každý typ otázky má jinou id
 s atribucí]. [Praktický důsledek pro čtenáře].
 ```
 
-**Příklad pro AEO:** „AEO (Answer Engine Optimization) **upravuje obsah** tak, aby Google AI Overviews a Featured Snippets použili odpověď z vašeho webu. Mechanismus: krátká odpověď 40–60 slov hned po nadpisu, FAQPage schema, hustota faktů. Podle zahraničních měření mělo v roce 2026 panel AI Overviews zhruba 48 % sledovaných dotazů. Bez AEO ztrácíte návštěvnost i přes pozici v top 10."
+**Příklad pro AEO:** „AEO (Answer Engine Optimization) **upravuje obsah** tak, aby Google AI Overviews a Featured Snippets použili odpověď z vašeho webu. Mechanismus: krátká odpověď 40–60 slov hned po nadpisu, sekce častých otázek a hustota faktů. Podle zahraničních měření mělo v roce 2026 panel AI Overviews zhruba 48 % sledovaných dotazů. Bez AEO ztrácíte návštěvnost i přes pozici v top 10.“
 
 ### Typ 2 — How-to otázky (postupy)
 
@@ -194,7 +193,7 @@ Klíčové kroky: [krok 1], [krok 2], [krok 3]. [Časový odhad].
 [Co je předpoklad — co musí být splněno před začátkem].
 ```
 
-Tahle šablona je ideální pro doplnění **HowTo schema** se krok za krokem strukturou — Google preferuje strukturované postupy nad volnou prózou.
+Postup zapište jako číslovaný seznam kroků viditelný na stránce. Rozšířené výsledky pro postupy (HowTo) Google 13. 9. 2023 přestal zobrazovat.
 
 ### Typ 3 — Comparison otázky (X vs Y)
 
@@ -208,7 +207,7 @@ je [klíčový distinguisher]. [X] použijte když [scenár A], [Y]
 použijte když [scenár B]. Společný základ: [co sdílí].
 ```
 
-**Příklad:** „SEO chce dostat web na první pozice v SERPu. AEO chce dostat krátkou odpověď do Featured Snippet. Hlavní rozdíl: SEO se měří pozicemi, AEO citacemi v panelu. SEO řešte první, AEO jako nadstavbu. Společný základ: indexovatelnost, FAQ schema, hustota faktů."
+**Příklad:** „SEO chce dostat web na první pozice v SERPu. AEO chce dostat krátkou odpověď do Featured Snippet. Hlavní rozdíl: SEO se měří pozicemi, AEO citacemi v panelu. SEO řešte první, AEO jako nadstavbu. Společný základ: indexovatelnost, krátké odpovědi, hustota faktů.“
 
 ### Typ 4 — Listicle otázky (seznamy)
 
@@ -238,13 +237,13 @@ zápisy]. Obvyklý kontext: [kdy se s tím setkáte]. Časté chyby:
 
 **Klíč pro tento typ:** vyřešit **disambiguace** — pokud má termín více významů (jako AIO = AI Overviews i AI Optimization), vysvětlit oba a uvést, který se v daném kontextu používá.
 
-## Schema cookbook pro <span class="hl">AEO</span>
+## <span class="hl">Strukturovaná data pro AEO</span>: <strong>co použít a které výsledky Google ukončil</strong>
 
-Strukturovaná data nejsou záruka citace, ale pomáhají vyjasnit typ obsahu, vztahy mezi prvky stránky a podporují konzistenci interpretace. Pro AEO jsou **silným podpůrným signálem**, ne tvrdým rozhodovacím faktorem — Google i AI nástroje umí pracovat i bez strukturovaná data, ale strukturovaná data zvyšují pravděpodobnost, že obsah bude správně extrahován. Tady je 4 typů schema, které stojí za to mít, plus konkrétní JSON-LD bloky ke kopírování.
+Strukturovaná data citaci nezaručují a Google pro funkce s AI podle své dokumentace žádná zvláštní strukturovaná data nevyžaduje. Rozšířené výsledky pro FAQ Google ukončil 7. 5. 2026 a pro HowTo 13. 9. 2023. Používejte proto jen typy, které odpovídají viditelnému obsahu stránky. Níže je stav čtyř typů, se kterými se v AEO nejčastěji setkáte.
 
-### FAQPage schema
+### FAQPage: jen k viditelnému FAQ
 
-Pro každou stránku s FAQ sekcí. Klíčové pravidlo: **otázky a odpovědi v JSON-LD musí přesně odpovídat HTML** — Google to porovnává, neshoda = schema ignorováno.
+Jen pro stránky s FAQ sekcí, která je na stránce vidět. Rozšířený výsledek už nepřinese, Google ho 7. 5. 2026 přestal zobrazovat. Pokud strukturovaná data FAQPage používáte, **otázky a odpovědi v JSON-LD musí odpovídat viditelnému obsahu** — podle obecných pokynů Googlu mají strukturovaná data věrně odrážet obsah stránky.
 
 ```json
 {
@@ -263,25 +262,9 @@ Pro každou stránku s FAQ sekcí. Klíčové pravidlo: **otázky a odpovědi v 
 }
 ```
 
-### HowTo schema
+### HowTo: rozšířené výsledky skončily
 
-Pro návodové články se krok za krokem strukturou. Google preferuje strukturované postupy nad volnou prózou.
-
-```json
-{
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "Jak optimalizovat web pro AEO v 7 krocích",
-  "step": [
-    {
-      "@type": "HowToStep",
-      "position": 1,
-      "name": "AEO audit existujícího obsahu",
-      "text": "Pro top 20 stránek zkontrolujte 5 bodů..."
-    }
-  ]
-}
-```
+Rozšířené výsledky pro postupy Google 13. 9. 2023 přestal zobrazovat a typ HowTo v galerii podporovaných strukturovaných dat není. Postup proto pište jako viditelný číslovaný seznam kroků; strukturovaná data HowTo kvůli Vyhledávání přidávat nemusíte.
 
 ### QAPage schema
 
@@ -289,7 +272,7 @@ Pro stránky s **jednou hlavní otázkou** (typicky podpora, fórum, knowledge b
 
 ### Article schema
 
-Pro každý blog článek. Headline, description, datePublished, dateModified, author, image. Bez Article schema je obsah Googlu i AI nástrojům cizí jako informační typ.
+Pro každý blogový článek. Headline, description, datePublished, dateModified, author, image.
 
 **Validace** před deployem (povinný krok):
 
@@ -308,11 +291,13 @@ Tohle je vlastní framework, který používáme jako kontrolní průchod u klie
 - **10–15 bodů:** Krátká odpověď existuje, ale chybí jeden z prvků (typicky atribuce nebo důsledek)
 - **0–5 bodů:** Žádná krátká odpověď, nebo marketingový úvod místo definitivní odpovědi
 
-### Dimenze 2 — Schema density (0–20)
+### Dimenze 2 — Správnost strukturovaných dat (0–20)
 
-- **20 bodů:** Article + FAQPage + HowTo (kde relevant) v `<head>`, validní JSON-LD, přesné mapování na HTML
-- **10–15 bodů:** FAQPage schema chybí nebo neodpovídá HTML přesně
-- **0–5 bodů:** Žádné strukturovaná data, nebo invalid JSON-LD
+- **20 bodů:** strukturovaná data odpovídající typu stránky (u článku Article), validní JSON-LD, obsah dat odpovídá viditelnému textu; chybějící FAQPage body nesnižuje
+- **10–15 bodů:** data jsou, ale obsahují zastaralé údaje nebo viditelnému textu přesně neodpovídají
+- **0–5 bodů:** data chybí, JSON-LD je nevalidní, nebo data zkreslují obsah stránky
+
+Jde o interní kontrolu správnosti použitých dat, ne o měření pravděpodobnosti citace.
 
 ### Dimenze 3 — Snippet eligibility (0–20)
 
@@ -351,10 +336,10 @@ Free výchozí stav pro většinu malých webů stačí — placené nástroje m
 - **imprese ve funkcích s generativní AI** — ve dvou zobrazeních, Vyhledávání a Discover
 - pozor: report nedává kliky ani dotazy a [AI Overviews neoddělí od AI Mode](/blog/gsc-ai-segmenty-mereni/)
 
-**Co v Search Console nehledejte:**
+**Doporučené úryvky sledujte ručně; FAQ výsledky skončily:**
 
-- **doporučené úryvky** — typ zobrazení pro ně neexistuje, zjistíte je jen ruční kontrolou
-- **FAQ rozšířené výsledky** — [skončily 7. května 2026](/blog/konec-faq-rich-results/), odpovídající typ zobrazení je vyřazený
+- **doporučené úryvky** — sledujte je ruční kontrolou výsledků vyhledávání
+- **FAQ rozšířené výsledky** — [skončily 7. května 2026](/blog/konec-faq-rich-results/), u nich už není co sledovat
 
 **Performance → Queries:**
 
@@ -403,8 +388,8 @@ Pravidlo: **AEO playbook = 30 % výsledku, SEO základ + autorita + unikátnost 
   <Mistake num="01" title="Over-optimalizace krátké odpovědi" fix="Jedna krátká odpověď = jeden hlavní dotaz. Pro 5 různých dotazů mějte 5 stránek nebo 5 H2 sekcí, každou s vlastní krátkou odpovědí.">
     Některé weby nacpou do prvních 60 slov **pět variant klíčového slova** a snaží se pokrýt všechny dotazy najednou. Výsledek: text vypadá strojově, Google to vyhodnotí jako přehnané opakování klíčových slov a úryvek ignoruje.
   </Mistake>
-  <Mistake num="02" title="FAQ schema bez korespondence s HTML" fix="Otázky a odpovědi v HTML a JSON-LD se musí přesně shodovat slovo od slova. Validace v každém deploy cyklu.">
-    Nejčastější issue v praxi: **FAQ otázky v JSON-LD se liší od textu na stránce** (typicky plugin tahá data z DB, ale text edituje copywriter ručně). Důsledek: schema ignorováno.
+  <Mistake num="02" title="FAQ schema bez korespondence s HTML" fix="FAQPage skládejte z viditelných otázek a odpovědí a při změně textu upravte i data. Soulad kontrolujte při každém nasazení.">
+    Častá chyba v praxi: **FAQ otázky v JSON-LD se liší od textu na stránce** (typicky plugin tahá data z databáze, ale text edituje copywriter ručně). Nesoulad s viditelným obsahem porušuje obecné pokyny Googlu ke strukturovaným datům. Že by Google data při každém textovém rozdílu automaticky ignoroval, doložené nemáme.
   </Mistake>
   <Mistake num="03" title="Missing entity context" fix="Každé důležité tvrzení v krátké odpovědi doplňte atribucí zdroje — kdo to tvrdí a kdy (např. studie z roku 2023).">
     Krátká odpověď bez **brand a entity kontextu** Google často nevyužije pro AIO. „SEO je proces, který…“ bez reference AI nemá čím verifikovat; „Princeton paper z roku 2023 ukázal…“ má **fakt + zdroj + datum**.
@@ -417,12 +402,12 @@ Pravidlo: **AEO playbook = 30 % výsledku, SEO základ + autorita + unikátnost 
 
 1. **AEO audit top 5 stránek** — projeďte AEO Coverage Score (5 dimenzí, 0–100)
 2. **Identifikujte stránky pod 50** — kandidáti na přepis krátké odpovědi
-3. **Validace FAQPage schema** — Google Rich Results Test pro top 10 stránek
+3. **Validace strukturovaných dat** — validátor schema.org pro top 10 stránek
 
 **Tento měsíc:**
 
 1. **Přepis krátkých odpovědí** top 10 stránek — 40–60 slov, definice + fakt + důsledek
-2. **Implementace FAQPage a HowTo schema** kde chybí
+2. **Doplnění FAQ sekcí s krátkými odpověďmi** kde chybí (FAQPage jen u viditelného FAQ)
 3. **PAA extension** — z GSC vyfiltrovat low-CTR queries, doplnit do FAQ sekcí
 
 **Tento kvartál:**
@@ -438,7 +423,7 @@ Pokud váháte, kterou strategii řešit jako první, [Rozhodovací matice](/roz
 AEO playbook má největší dopad jako součást **kombinovaného workflow** — SEO základ + AEO struktura + GEO citovatelnost současně.
 
 <Insight tone="aeo" icon="✦" label="Tato stránka jako živý příklad AEO playbooku">
-Článek, který právě čtete, je sám implementací 7 kroků: **krátká odpověď 40–60 slov nahoře**, **FAQ s reálnými dotazy a FAQPage schema**, **HowTo schema na 7 kroků**, **hustota faktů** (Princeton paper, Semrush data, Backlinko CTR), **AEO Coverage Score** jako vlastní framework, **strukturované H2/H3 jako otázky**. Zkuste si to ověřit — zeptejte se Googlu „jak optimalizovat web pro AEO“ nebo „AEO Coverage Score“ a sledujte, jestli se objeví v AIO panelu.
+Článek ukazuje popsané úpravy v praxi: **krátkou odpověď nahoře**, **FAQ s reálnými dotazy**, **fakta s uvedenými zdroji** a **AEO Coverage Score jako vlastní kontrolní seznam**. Zkuste si to ověřit — zeptejte se Googlu „jak optimalizovat web pro AEO“ nebo „AEO Coverage Score“ a sledujte, jestli se objeví v AIO panelu.
 </Insight>
 
 <Insight tone="aeo" icon="✦" label="Co reálně vidíme po 90 dnech AEO playbooku">

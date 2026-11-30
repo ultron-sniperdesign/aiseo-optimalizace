@@ -7,7 +7,7 @@ category: "tutorial"
 tags:
   - "technicke-zaklady"
 published: "2026-06-11"
-updated: "2026-09-13"
+updated: "2026-11-30"
 keywords:
   - "ai seo wordpress"
   - "wordpress pro ai vyhledavani"
@@ -48,7 +48,7 @@ AI vyhledávání přidává k tradičnímu SEO několik nových technických pr
 
 - **Mít neblokované hlavní AI vyhledávací roboty** v [robots.txt](/blog/ai-crawler-robots-txt/). Kvůli citacím jde hlavně o OAI-SearchBot, Claude-SearchBot a PerplexityBot. O tréninkových robotech (GPTBot, ClaudeBot, Meta-ExternalAgent) se rozhoduje zvlášť. Doporučujeme zkontrolovat i pravidlo Google-Extended. Seznam ale není definitivní a v čase se může měnit.
 - **Zvážit llms.txt** jako doplňkový orientační soubor pro AI systémy. Není to univerzálně potvrzený standard, ale může zjednodušit orientaci v obsahu webu.
-- **Mít [strukturovaná data](/blog/strukturovana-data-pro-ai/)** (Article, Organization, BreadcrumbList, FAQPage, Product) — většinu už dělá SEO plugin.
+- **Mít [strukturovaná data](/blog/strukturovana-data-pro-ai/)** (Article, Organization, BreadcrumbList, Product; FAQPage jen u viditelného FAQ) — většinu už dělá SEO plugin.
 - **Zaměřit obsah** na krátké úseky a otázky a odpovědi, které se AI systémům snáz používají v odpovědích.
 - **Hlídat Core Web Vitals** a stabilitu rozvržení.
 
@@ -101,7 +101,7 @@ Přechod mezi nimi je možný, ale měl by být **proveden opatrně** — kvůli
     },
     {
       title: "Doplňte typy strukturovaných dat, které SEO plugin nedělá automaticky",
-      text: "Manuálně přidejte FAQPage (FAQ blok na produktové nebo službové stránce), Product s Offer u WooCommerce, Person na autorské stránce. Většina SEO pluginů má pro tyto typy generátor přímo v editoru postu nebo Gutenberg blok.",
+      text: "Ručně přidejte Product s Offer u WooCommerce a Person na autorské stránce. FAQPage patří jen k FAQ bloku, který je na stránce vidět; rozšířený výsledek s FAQ Google od 7. 5. 2026 nezobrazuje a pro funkce s AI zvláštní strukturovaná data nevyžaduje. Většina SEO pluginů má pro tyto typy generátor přímo v editoru postu nebo Gutenberg blok.",
     },
     {
       title: "Hlídejte Core Web Vitals",
@@ -162,7 +162,7 @@ Pro WordPress e-shopy postavené na WooCommerce (zhruba 25 až 30 % e-shopů) p�
   </Do>
   <Dont>
 
-  - Spoléhat jen na výchozí WooCommerce strukturovaná data — chybí FAQ, autor produktu, někdy i AggregateRating.
+  - Spoléhat jen na výchozí strukturovaná data WooCommerce bez kontroly, zda odpovídají konkrétnímu produktu a viditelným recenzím.
   - Nechat prázdné kategorie bez textu — AI systémy mají méně použitelného obsahu pro odpověď.
   - Schovávat recenze za přihlášení — AI je nepřečte.
   - Blokovat AI vyhledávací roboty v robots.txt s tím, že „nechci, aby AI brala moje produkty“ — bez nich nebude o produktech v AI odpovědích vědět.

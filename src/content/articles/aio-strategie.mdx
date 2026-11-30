@@ -8,7 +8,7 @@ category: "analysis"
 tags:
   - "strategie"
 published: "2026-05-08"
-updated: "2026-09-17"
+updated: "2026-11-30"
 variant: "rich"
 keywords:
   - "aio strategie"
@@ -29,7 +29,7 @@ faq:
   - q: 'Kdo má v týmu vlastnit AIO?'
     a: 'AIO je mezioborová zodpovědnost — nemůže ji vykonávat jeden člověk ani jedno oddělení, ale jeden člověk za ni má nést odpovědnost před vedením. RACI matice rozděluje role: obsahový tým (obsah, krátké odpovědi, FAQ, fact-checking), Dev/SEO (strukturovaná data, robots.txt, technical SEO), Brand (mentions v autoritních zdrojích, PR, podcasting), Analytics (tracking, reporting, iterace). Vlastnictví obvykle u marketingového ředitele nebo VP Marketing s týdenní synchronizací mezi rolemi. Pro malé firmy do 10 lidí AIO drží majitel/marketer s externí podporou na technickou stranu.'
   - q: 'Jaké KPI sledovat pro AIO?'
-    a: 'Mix leading a lagging metrik. Leading (předstihové, sledují aktivitu): počet stránek s krátkou odpovědí, pokrytí FAQPage schematem, AIO a výskyt v AI Mode z opakovaného ručního auditu vzorku top dotazů (vzorek, ne reprezentativní měření), citation count v ChatGPT/Perplexity. Lagging (výsledné, sledují dopad): organická návštěvnost, návštěvnost z AI, hledanost značky, podíl zmínek v AI odpovědích, conversion z AI referral. Doporučená kadence: leading týdně, lagging měsíčně, kvartální vyhodnocení trendu.'
+    a: 'Pro AIO sledujte předstihové (leading) i výsledné (lagging) metriky. Předstihové sledují aktivitu: počet stránek s krátkou odpovědí, pokrytí FAQ sekcemi, AIO a výskyt v AI Mode z opakovaného ručního auditu vzorku top dotazů (vzorek, ne reprezentativní měření), citation count v ChatGPT/Perplexity. Výsledné sledují dopad: organická návštěvnost, návštěvnost z AI, hledanost značky, podíl zmínek v AI odpovědích, conversion z AI referral. Doporučená kadence: předstihové týdně, výsledné měsíčně, kvartální vyhodnocení trendu.'
   - q: 'Build vs buy stack — co si pořídit?'
     a: 'Pro malou firmu (do 10 zaměstnanců) stačí bezplatná vrstva: Google Search Console včetně reportu Přehled výkonu v generativní AI, pokud je pro daný web dostupný, Bing Webmaster Tools s reportem AI Performance, manuální AIO audit v tabulce, případně Otterly Lite ($29/měs). Ceny jsou k květnu 2026 a při aktualizaci v srpnu jsme je znovu neověřovali. Pro střední firmu (10–100): Otterly Pro ($99) + Marketing Miner ($99) pro CZ trh + Ahrefs/Semrush pro SEO základ. Pro enterprise: Profound ($500+) s integrací do BI dashboardu, vlastní přenos dat z GSC do Looker Studia, Brandwatch pro podíl zmínek. Pravidlo: investice do trackingu má smysl s 20+ článků v top 10 a aktivním obsahovým týmem, který data využije.'
   - q: 'Kolik trvá, než AIO strategie přinese měřitelné výsledky?'
@@ -84,7 +84,7 @@ Firma **sleduje** data — ví, že AIO existuje, dělá ad-hoc úpravy podle ak
 
 Firma má **definované procesy** — týdenní tracking, měsíční review, přidělená zodpovědnost za AIO napříč 2–3 lidmi. RACI matice existuje.
 
-**Symptomy:** Otterly nebo Marketing Miner (měření AI viditelnosti) pro tracking, přehled KPI, obsahový kalendář s ohledem na AIO, FAQPage schema na 80 %+ stránek, ověřování strukturovaných dat při nasazení.
+**Symptomy:** Otterly nebo Marketing Miner (měření AI viditelnosti) pro tracking, přehled KPI, obsahový kalendář s ohledem na AIO, FAQ sekce s krátkými odpověďmi na 80 %+ stránek, ověřování strukturovaných dat při nasazení.
 
 ### L4 — Strategic
 
@@ -113,7 +113,7 @@ Každá dimenze 0–4 body, suma 0–20:
 Suma: **0–4 = L1 Reactive**, 5–8 = L2 Aware, 9–12 = L3 Operational, 13–16 = L4 Strategic, 17–20 = L5 Predictive.
 
 <Insight tone="aio" icon="✦" label="Kde reálně začít AIO transformaci">
-**Pravidlo:** každá firma na L1 by měla v 90 dnech dosáhnout L2 (Aware). Pro L1 → L2 stačí 4 věci: (1) přidělit jednu osobu jako zodpovědnou, (2) GSC weekly tracking, (3) FAQPage schema na top 10 stránek, (4) povolit AI crawlery v robots.txt. Skok z L2 → L3 vyžaduje formální procesy a obvykle externí konzultaci. Z L3 → L4 vyžaduje podporu vedení a změnu organizační struktury.
+**Pravidlo:** každá firma na L1 by měla v 90 dnech dosáhnout L2 (Aware). Pro L1 → L2 stačí 4 věci: (1) přidělit jednu osobu jako zodpovědnou, (2) GSC weekly tracking, (3) krátké odpovědi a FAQ sekce na top 10 stránkách, (4) povolit AI crawlery v robots.txt. Skok z L2 → L3 vyžaduje formální procesy a obvykle externí konzultaci. Z L3 → L4 vyžaduje podporu vedení a změnu organizační struktury.
 </Insight>
 
 ## <strong>Plán AIO na 90 dní</strong> pro <span class="hl">každou úroveň zralosti</span>
@@ -128,7 +128,7 @@ Suma: **0–4 = L1 Reactive**, 5–8 = L2 Aware, 9–12 = L3 Operational, 13–1
 | **8–14** | GSC audit, manuální výchozí stav 20 KW v Googlu + ChatGPT | Marketing |
 | **15–30** | Robots.txt audit — zvlášť roboti pro citace v AI vyhledávání (OAI-SearchBot, Claude-SearchBot, Claude-User, PerplexityBot), zvlášť trénink (GPTBot, ClaudeBot) a token Google-Extended (trénink Gemini a podkládání odpovědí v aplikacích Gemini). Na AIO nepůsobí žádný z nich — to řeší [omezení AI Overviews](/blog/jak-vypnout-ai-overview/) | Dev + Marketing |
 | **30–45** | Top 10 stránek: přepis krátké odpovědi 40–60 slov | Obsah |
-| **45–60** | FAQPage + HowTo schema na top 10 stránkách | Vývoj + obsah |
+| **45–60** | FAQ sekce s krátkými odpověďmi na top 10 stránkách (FAQPage jen u viditelného FAQ) | Obsah + vývoj |
 | **60–75** | Týdenní GSC review zavedený jako proces | Marketing |
 | **75–90** | Re-assessment AIO Maturity — cíl L2 (Aware) | Marketing |
 
@@ -138,7 +138,7 @@ Suma: **0–4 = L1 Reactive**, 5–8 = L2 Aware, 9–12 = L3 Operational, 13–1
 |---|---|---|
 | **1–14** | RACI matice — obsah, vývoj, značka, analytika | VP Marketing |
 | **15–30** | Tooling: Otterly Lite ($29) nebo Marketing Miner (měření AI viditelnosti) | Marketing + Finance |
-| **30–60** | Plošné pokrytí FAQPage schematem na 80 %+ stránek | Obsah + vývoj |
+| **30–60** | Plošné pokrytí FAQ sekcemi na 80 %+ stránek, kde dávají smysl | Obsah |
 | **60–75** | Plán zmínek o značce: 3 podcasty, 2 guest posty, 1 vlastní studie | Brand |
 | **75–90** | Měsíční review s management týmem, KPI dashboard | VP Marketing |
 
@@ -188,7 +188,7 @@ Do srpna 2026 tenhle článek na devíti místech doporučoval sledovat **impres
 ### 4 leading KPI (týdenní review)
 
 1. **Stránek s krátkou odpovědí** — kolik % top 100 stránek má krátkou odpověď 40–60 slov hned po H1
-2. **Pokrytí FAQPage schematem** — kolik % stránek má validní FAQPage schema. Ne kvůli rozšířenému výsledku ve Vyhledávání, ten skončil 7. 5. 2026 — FAQPage tu slouží jako strukturní vrstva obsahu a interní standard, ne jako garance viditelnosti
+2. **Pokrytí FAQ sekcemi** — kolik % klíčových stránek má viditelnou FAQ sekci s krátkými odpověďmi. Strukturovaná data FAQPage k ní přidávejte jen jako doplněk: rozšířený výsledek pro FAQ skončil 7. 5. 2026 a Google pro funkce s AI zvláštní strukturovaná data nevyžaduje
 3. **AIO a výskyt v AI Mode** — u kolika z top 20 sledovaných dotazů se panel objevil (ruční audit, víc běhů); doplňkově imprese z reportu Přehled výkonu v generativní AI v Search Console, pokud ho už máte
 4. **AI citation count** — manuální audit top 20 KW v ChatGPT/Perplexity, weekly count
 
@@ -217,8 +217,8 @@ Dvě věci k ručnímu auditu. Za prvé **report Přehled výkonu v generativní
 ```
 Objective: Posunout firmu z AIO Maturity L2 na L3 v příštím kvartálu
 
-Key Result 1: Dosáhnout 80% pokrytí FAQPage schematem
-   na top 100 stránek (z aktuálních 35 %)
+Key Result 1: Doplnit FAQ sekce s krátkými odpověďmi
+   na 80 % ze 100 klíčových stránek (výchozí pokrytí: 35 %)
 Key Result 2: Zvýšit výskyt v AIO z 20 % na 35 %
    u top 20 sledovaných dotazů (ruční audit, 3 běhy)
 Key Result 3: 15 zmínek o značce v autoritních zdrojích
@@ -273,7 +273,7 @@ AIO strategie není one-size-fits-all. Tady jsou 3 typické archetypy a jak se j
 - **AEO playbook na kategoriích** s research fází (FAQ, definice, srovnání), ne plošně na produktech
 - **Defenzivní strategie** na dlouhých návodech (kde AIO „bere kliknutí“)
 - **Zmínky o značce** v oborových diskuzích a srovnávačích
-- **Schema:** Product + FAQPage + HowTo + Review
+- **Schema:** Product + Review, FAQPage jen u viditelného FAQ
 
 **KPI zaměření:** návštěvnost z AI do kategorií, conversion rate z AI referral, vyhledávanost značky.
 
@@ -286,7 +286,7 @@ AIO strategie není one-size-fits-all. Tady jsou 3 typické archetypy a jak se j
 - **GEO playbook** — citace v ChatGPT/Perplexity je leading indikátor demo requestů
 - **Vlastní studie a benchmarks** pro press releases jako brand authority engine
 - **Srovnávací obsah** (X vs Y) — high-intent KW pro AIO citaci
-- **Schema:** SoftwareApplication + FAQPage + HowTo + Review
+- **Schema:** SoftwareApplication + Review, FAQPage jen u viditelného FAQ
 
 **KPI zaměření:** AI citation count v top 50 oborových KW, demo request rate z AI referral, vyhledávanost značky.
 
@@ -298,7 +298,7 @@ AIO strategie není one-size-fits-all. Tady jsou 3 typické archetypy a jak se j
 
 - **Lokální SEO základ** + AEO playbook na edukativním obsahu — viz [Local SEO Česko 2026](/blog/local-seo-cesko-2026/)
 - **YMYL E-E-A-T** — autorské profily, citace zdrojů, datace
-- **Schema:** LocalBusiness + Person (autoři) + FAQPage
+- **Schema:** LocalBusiness + Person (autoři), FAQPage jen u viditelného FAQ
 - **Zmínky o značce** v lokálních a oborových zdrojích
 
 **KPI zaměření:** lokální organická návštěvnost, formuláře z AI referral, Google Business Profile views.
@@ -327,7 +327,7 @@ V těchto situacích investujte do **klasického SEO základu**, tvorba obsahu a
 ## Reálné <strong>výsledky</strong> v <span class="hl">praxi</span>
 
 <Insight tone="aio" icon="✦" label="Co reálně vidíme při posunu z L1 na L3">
-U části klientů, kteří prošli z L1 (Reactive) na L3 (Operational) za 6 měsíců, vidíme typický sled aktivit: měsíc 1 — RACI matice, GSC weekly review, robots.txt audit. Měsíc 2–3 — pokrytí FAQPage schematem z desítek na vyšší desítky %, top 20–30 stránek krátké odpovědi 40–60 slov. Měsíc 4–6 — tracking nástroj (Otterly nebo Marketing Miner), zmínky o značce v autoritních zdrojích, vlastní oborová studie pro press release. **Měřitelný posun:** růst výskyt v AIO v ručním auditu a návštěvnosti z AI, ale konkrétní čísla závisí na výchozích pozicích, segmentu, obsahová základna a paralelních aktivitách. Bez kontroly atribuce nelze izolovat AIO dopad od souběžně probíhajícího SEO a brand růstu.
+U části klientů, kteří prošli z L1 (Reactive) na L3 (Operational) za 6 měsíců, vidíme typický sled aktivit: měsíc 1 — RACI matice, GSC weekly review, robots.txt audit. Měsíc 2–3 — krátké odpovědi 40–60 slov na top 20–30 stránkách a v popisovaných projektech i rozšíření FAQPage. To je popis provedené práce, ne doporučení přidávat FAQPage kvůli AI: jeho samostatný přínos z pozorovaného vývoje nevyčteme. Měsíc 4–6 — tracking nástroj (Otterly nebo Marketing Miner), zmínky o značce v autoritních zdrojích, vlastní oborová studie pro press release. **Měřitelný posun:** růst výskytu v AIO v ručním auditu a návštěvnosti z AI, konkrétní čísla ale závisí na výchozích pozicích, segmentu, obsahové základně a paralelních aktivitách. Bez kontroly atribuce nelze izolovat AIO dopad od souběžně probíhajícího SEO a brand růstu.
 </Insight>
 
 <Insight tone="aio" icon="✦" label="Co AIO umí a neumí měřit — limity dat">
@@ -349,7 +349,7 @@ Stránka, kterou právě čtete, je obsahový hub agentury **Sniper Design** —
 **Tento měsíc:**
 
 1. **RACI matice** — 4 role × 8 aktivit
-2. **Top 10 stránek** — krátká odpověď 40–60 slov, FAQPage schema
+2. **Top 10 stránek** — krátká odpověď 40–60 slov, viditelná FAQ sekce
 3. **Robots.txt revize** — povolit AI crawlery
 
 **Tento kvartál:**

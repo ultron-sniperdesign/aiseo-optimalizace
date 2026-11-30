@@ -2024,3 +2024,22 @@ rozebírá…“ · otázka FAQ „Čím Seznam AI běží?“ (nepřirozená va
 označení robota…“ (bez podmětu) → „Seznam-Extended je robot, kterým…“ · „celková návštěvnost ze Seznamu jejich velikost nedokládá“
 (úřední vazba) → „nezaměňujte je s celkovou návštěvností ze Seznamu“ · H2 „tři položky v robots.txt nebo nosnippet“ (četlo se
 jako pokyn přidat všechny tři) → „v robots.txt stačí jedna ze tří položek“.
+
+## 2026-11-30 · blok oprav FAQ a HowTo (17 článků + 3 jen uvozovky)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | **v74 → v75** (pravidlo uvozovek, viz níž) |
+| Mechanický checker | 17 článků bloku po každém kole oprav **0 nálezů**; po úpravě pravidla celý blog (199 článků): nálezy jen ve 3 starších článcích mimo blok (`ai-friendly-url-struktura`, `shoptet-filtry-strankovani`, `navrhy-kam-dal-v-ai-odpovedi`) → fronta, řádek jazykového bloku „AI friendly struktura URL“ |
+| Nezávislý jazykový audit | kolo 2 (Codex): 0 blocker, 10 varování a 3 tipy, vše přijato (dva s vlastním zněním): odkazy na neexistujících „7 kroků“, čtyři FAQ odpovědi bez samostatného začátku, „Schema cookbook“ a „markup“, shoda („Obě formáty“, „blog článek“), OKR se zdvojeným vymezením, `answer` 61 slov, rovné zavírací uvozovky |
+| Závěrečný audit | C5b: všech 7 oprav kola 1 obstálo, nový blocker žádný |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **v75:** `„[^„“\n<>=]{0,160}"` → `„(?:[^„“\n<>=]\| = ){0,400}"` (v tabulce s `\|`) — staré znění propustilo 8 rovných zavíracích uvozovek ve 4 článcích: rovnítko uvnitř uvozovek („jeden dotaz = jedno hledání“) a ukázkové odpovědi delší než 160 znaků. Test: nové znění najde všech 8 v kopiích před opravou, v celém blogu po opravě 0; mimo blog hlásí totéž co staré (87 míst ve správě admina) |
+
+**Opraveno:** „Vlastní framework, který hodnotí…“ (FAQ bez podmětu) → „AEO Coverage Score je náš kontrolní seznam…“ · „Ano, free výchozí
+stav stačí…“ → „AEO lze v základním rozsahu měřit bez placených nástrojů.“ · „Mix leading a lagging metrik.“ → „Pro AIO sledujte
+předstihové (leading) i výsledné (lagging) metriky.“ · H2 „Schema cookbook pro AEO“ → „Strukturovaná data pro AEO: co použít a které
+výsledky Google ukončil“ · „Pokud markup používáte“ → „Pokud strukturovaná data FAQPage používáte“ · „Obě formáty“ → „Oba formáty“ ·
+„Nejčastější issue v praxi … z DB“ → „Častá chyba v praxi … z databáze“ · „růst výskyt … obsahová základna“ → „růst výskytu …
+obsahové základně“.
+
