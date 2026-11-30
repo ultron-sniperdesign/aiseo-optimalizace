@@ -1,34 +1,37 @@
 ---
 title: "Může web vydělávat na AI robotech? Zatím spíš ne"
-description: "Cloudflare staví infrastrukturu pro placený přístup k obsahu, API i datům. Co z toho dnes reálně jde a na co si dát pozor při blokaci tréninku."
-answer: "Nástroje na zpoplatnění přístupu AI robotů existují, ale běžně dostupné ani doložené nejsou. Monetization Gateway má Cloudflare na čekací listině, model Pay Per Use testuje s pěti partnery a žádné vyplacené částky ve svých materiálech neuvádí. Platí se navíc ve stablecoinech."
+seoTitle: "Vydělávat na AI robotech? Co může český web v roce 2026"
+description: "Cloudflare má tři modely placení od AI firem v betě, Google pilotně platí vybraným webům. Co z toho jde pro český web a na co si dát pozor u blokace tréninku."
+answer: "Zpoplatnění AI robotů je placení za přístup k obsahu nebo za jeho užití. U Cloudflare má Pay Per Crawl uzavřenou betu, Pay Per Use betu s nejasnou dostupností všem českým vydavatelům. Monetization Gateway má uzavřenou betu pro způsobilé účastníky z USA. Google platí osloveným zapojeným webům podle podmínek pilotu. Doložený výnos běžného českého webu nemáme. Stav k 30. 11. 2026."
 slug: "vydelavat-na-ai-robotech"
 category: "analysis"
 tags:
   - "technicke-zaklady"
   - "strategie"
 published: "2026-08-01"
-updated: "2026-11-23"
+updated: "2026-11-30"
 keywords:
   - "vydělávat na ai robotech"
   - "pay per crawl"
+  - "pay per use cloudflare"
   - "cloudflare monetizace ai"
   - "x402 platba za obsah"
+  - "google ai contribution pilot"
   - "zpoplatnit ai crawler"
 variant: "rich"
 faq:
   - q: "Můžu si dnes nechat platit za to, že mě prochází AI roboti?"
-    a: "Běžně ne. Cloudflare má Monetization Gateway na čekací listině a model Pay Per Use podle tiskové zprávy testuje s pěti jmenovanými zahraničními partnery. Pro běžný web to zatím není běžně dostupný ani doložený zdroj příjmu — a hlavně: aby to fungovalo, musela by druhá strana chtít platit."
+    a: "Pro běžný český web zatím spíš ne. Cloudflare má od 30. 9. 2026 v betě Pay Per Use, kde AI firmy nabízejí cenu za užití obsahu a Cloudflare s každou z nich jedná napřímo; kupce nejmenuje a jestli se může zapojit každý vydavatel, z oznámení nevyplývá. Pay Per Crawl je podle dokumentace v uzavřené betě a uzavřená beta Monetization Gateway je jen pro způsobilé kupující a prodávající z USA, s dalšími podmínkami účtu a zóny. Google pilotně platí webům, které osloví a které přijmou podmínky programu."
   - q: "Co je x402 a HTTP 402?"
-    a: "402 Payment Required je stavový kód vyhrazený pro situace, kdy server podmiňuje vydání obsahu platbou, a dlouho se prakticky nepoužíval. Protokol x402 na něm staví konkrétní postup: server pošle cenu a platební údaje, klient zaplatí a požadavek zopakuje s dokladem."
+    a: "402 Payment Required je stavový kód vyhrazený pro situace, kdy server podmiňuje vydání obsahu platbou, a dlouho se prakticky nepoužíval. Protokol x402 na něm staví konkrétní postup: server pošle platební podmínky, klient podepíše platbu a požadavek zopakuje. Na x402 staví Monetization Gateway od Cloudflare."
   - q: "V čem se platí?"
-    a: "Ve stablecoinech; Cloudflare jako příklady uvádí Open USD a USDC. Vypořádání popisuje jako peer-to-peer přímo do peněženky prodávajícího. Pro českou firmu to otevírá účetní a daňové otázky, které je rozumné vyjasnit dřív než technické nastavení."
+    a: "Záleží na modelu. U Monetization Gateway je doloženo vypořádání ve stablecoinu USDC na blockchainu Base. Pay Per Crawl vyplácí měsíčně na bankovní účet přes samostatný účet Cloudflare Stripe Connect. Existující účet Stripe použít nelze; propojení zřizuje administrátor nebo superadministrátor. Výplata vyžaduje řádný stav účasti vydavatele a podléhá vypořádacím lhůtám a minimálnímu limitu. U Pay Per Use Cloudflare uvádí měsíční výplatu přes připojený platební účet; měnu oznámení neupřesňuje. Pilot Googlu podle nápovědy, kterou citují Digiday a Search Engine Roundtable, posílá peníze na bankovní účet a vyplacená částka se může od odhadu lišit kvůli daním nebo minimálním limitům plateb."
   - q: "Kolik se tím dá vydělat?"
-    a: "Nevím a nedohledal jsem to. Kolují odhady v desítkách až stovkách tisíc dolarů měsíčně pro velké weby, ale v blogovém oznámení Cloudflare ani v jeho tiskové zprávě žádné takové číslo není a není u něj řečeno, čí je to odhad."
-  - q: "Co se tedy mění doopravdy?"
-    a: "U Cloudflare doopravdy platí hlavně tohle: blokace Training zasáhne u každé domény i smíšené roboty, kteří slouží zároveň vyhledávání, podle oznámení z července 2026 i Googlebota. Trénink proto omezujte volbou Disallow se zapnutým Bot Preference Sync, která smíšené roboty z blokace na Cloudflare vynechává; u nich zůstane jen žádost v robots.txt. Jiné výchozí nastavení nových domén od 15. září Cloudflare v červenci ohlásil; dokumentace aktualizovaná 2. 11. 2026 ale u nových domén uvádí všechny kategorie povolené."
+    a: "Cloudflare žádné částky neuvádí. U pilotu Googlu uvádí The Information podle Search Engine Roundtable z 30. 9. 2026 zhruba stovku zapojených vydavatelů. U několika menších a středních blogů a webů měly platby činit méně než 0,1 % jejich příjmů z reklamy, jiný zapojený vydavatel podle téže zprávy vydělává tempem přes milion dolarů ročně. Tyto údaje nejsou reprezentativním odhadem výnosu pro libovolný web a nezávisle jsem je neověřil."
+  - q: "Na co si dát pozor při blokaci tréninku na Cloudflare?"
+    a: "Blokace Training zasáhne u každé domény i smíšené roboty, kteří slouží zároveň vyhledávání, podle oznámení z července 2026 i Googlebota. Trénink proto omezujte volbou Disallow se zapnutým Bot Preference Sync, která smíšené roboty z blokace na Cloudflare vynechává; u nich zůstane jen žádost v robots.txt. Jiné výchozí nastavení nových domén od 15. září Cloudflare v červenci ohlásil; dokumentace aktualizovaná 2. 11. 2026 ale u nových domén uvádí všechny kategorie povolené."
   - q: "Co mám dělat místo řešení monetizace?"
-    a: "Zjistit si, kolik vás roboti opravdu procházejí a co vám z toho chodí zpátky. Bez toho čísla nemá smysl řešit ani blokování, ani ceník. Teprve pak se rozhodovat, jestli část robotů pustit, nebo ne."
+    a: "Před rozhodnutím o zpoplatnění nebo blokování AI robotů zjistěte počet jejich přístupů k webu a počet návštěv, které vám přivádějí AI služby. Sledujte také, zda tyto návštěvy vedou k objednávkám nebo poptávkám. Tato data pomohou posoudit přínos přístupu robotů pro váš web."
 ---
 
 import Insight from "~/components/blocks/Insight.astro";
@@ -38,13 +41,13 @@ import Mistake from "~/components/blocks/Mistake.astro";
 import MistakeGrid from "~/components/blocks/MistakeGrid.astro";
 import Stepper from "~/components/blocks/Stepper.astro";
 
-Myšlenka je lákavá a stará jako spor o AI a obsah: když si moje texty berou modely, ať za ně zaplatí. Cloudflare dřív popsalo model Pay Per Crawl a v červenci 2026 k němu přidalo výrazně širší Monetization Gateway.
+Každý ze tří modelů Cloudflare účtuje něco jiného. **Pay Per Crawl** účtuje robotům s nastavenou akcí Charge úspěšně stažené stránky. U **Pay Per Use** nabízí cenu za konkrétní užití kupec a vydavatel ji přijme, nebo odmítne. **Monetization Gateway**, uzavřená beta pro způsobilé kupující a prodávající z USA s dalšími podmínkami účtu a zóny, vypořádává platby ve stablecoinu USDC přes protokol x402. Pilot Googlu je samostatný program mimo Cloudflare; podle nápovědy, kterou popsal Digiday, platí zapojeným webům za významný příspěvek obsahu při generování odpovědi.
 
-Tenhle článek je o tom, **co z toho dnes reálně jde** — a proč je odpověď pro běžný český web zatím zklamáním.
+Pro běžný český web tak rozhoduje hlavně to, jestli se do programu dostane a kolik z něj reálně získá. Stav k 30. 11. 2026 vychází z dokumentace a oznámení Cloudflare, textu Googlu z 18. 6. 2026 a sekundárních zpráv o jeho pilotu. Níže porovnáme podmínky modelů a postup pro rozhodnutí o blokaci robotů.
 
-## Tři věci, které se pletou
+## <span class="hl">Platby za obsah pro AI</span> — <strong>tři modely Cloudflare a samostatný pilot Googlu</strong>
 
-Hned na začátku je potřeba rozplést, co je co. V textech o tomhle tématu se tři různé věci často slévají do jedné.
+Tabulka rozlišuje čtyři samostatné modely. Podmínky pilotu Googlu popsal Digiday podle kopie nápovědy; zprávu převzal Search Engine Roundtable 14. 9. 2026.
 
 <CompareTable
   leftLabel="Co to je"
@@ -52,54 +55,65 @@ Hned na začátku je potřeba rozplést, co je co. V textech o tomhle tématu se
   rightLabel="V jakém je to stavu"
   rightTone="seo"
   rows={[
-    { icon: "🕷", label: "Pay Per Crawl", left: "Cloudflare takto označovalo dřívější model mířený na zpoplatnění přístupu robotů k obsahu.", right: "Předchůdce. Cloudflare od něj posunulo důraz jinam — viz další řádek." },
-    { icon: "📈", label: "Pay Per Use", left: "Posun od placení za stažení k placení za užití: vydavatel má dostat zaplaceno, když jeho obsah vytvoří hodnotu, ne když si ho někdo jen stáhne.", right: "Podle tiskové zprávy se testuje s pěti jmenovanými partnery. Vydavatel se musí sám přihlásit." },
-    { icon: "🚪", label: "Monetization Gateway", left: "Nejširší z toho: zpoplatnit jakýkoli zdroj za Cloudflare — stránky, datové sady, rozhraní API i jednotlivá volání nástrojů v MCP.", right: "Otevřená čekací listina. Nejde tedy o funkci dostupnou všem zákazníkům Cloudflare." },
+    { icon: "🕷", label: "Pay Per Crawl", left: "Placení za přístup: pro roboty nastavené na Charge platí jedna cena za úspěšné placené stažení v dané zóně. Cloudflare zajišťuje prodej a platby v roli Merchant of Record a vyplácí měsíčně přes samostatný účet Stripe Connect, s podmínkami a limity výplat.", right: "Spuštěno v roce 2025, podle dokumentace v uzavřené betě. Vedle Pay Per Use dál existuje, vydavatel si model vybírá." },
+    { icon: "📈", label: "Pay Per Use", left: "Placení za užití: AI firma nabídne cenu za konkrétní užití obsahu a vydavatel nabídku přijme, nebo odmítne. Užití firma hlásí sama přes API, Cloudflare jí účtuje a vydavateli platí měsíčně.", right: "Beta od 30. 9. 2026. Podle Cloudflare probíhá spolupráce přímo s každým kupcem a se zapojenými vydavateli; oznámení kupce nejmenuje. Dostupnost pro všechny vydavatele z něj nelze určit." },
+    { icon: "🚪", label: "Monetization Gateway", left: "Zpoplatnění každého požadavku — stránek, rozhraní API, nástrojů MCP nebo datových sad — přes protokol x402.", right: "Uzavřená beta od 30. 9. 2026, jen pro způsobilé kupující a prodávající z USA; platí také podmínky účtu a zóny (viz níž)." },
+    { icon: "🔎", label: "Pilot Googlu (AI contribution pilot)", left: "Platby za významný příspěvek obsahu při generování odpovědi v Gemini, Přehledu od AI nebo režimu AI. Pouhé potvrzení faktů ani odkaz po vytvoření odpovědi nestačí.", right: "Pilot v rané fázi: Google vybírá a oslovuje weby. Výdělek lze zahájit až po přijetí podmínek programu." },
   ]}
 />
 
-Rozdíl mezi prvními dvěma je věcný: účtovat za stažení je snadné změřit, ale nevystihuje hodnotu — jednou stažený text může model použít ve stovkách odpovědí. Placení za užití tenhle problém řeší, zato je těžší ho ověřit.
+U Pay Per Crawl se chybové odpovědi neúčtují. Bezplatné zůstávají cesty /robots.txt, /sitemap.xml, /security.txt, /.well-known/security.txt a /crawlers.json. Blokace robota bezpečnostními nástroji Cloudflare (WAF nebo Bot Management) má před zpoplatněním přednost.
 
-## Jak by placení mělo fungovat
+Monetization Gateway je v uzavřené betě. Kupující i prodávající musí sídlit v USA; samotné sídlo ale přístup nezaručuje. Prodávající musí splnit také tyto podmínky:
 
-Mechanismus používá **HTTP 402 Payment Required** jako signál a nad ním protokol **x402**, který popisuje zbytek.
+- **Podmínky služby a platební údaje:** přijmout podmínky služby, mít uloženou platební kartu a ověřený e-mail.
+- **Účet:** musí být starší než 60 dní a projít bezpečnostními kontrolami účtu.
+- **Doména, v Cloudflare označená jako zóna:** musí být vedena přes proxy Cloudflare, být starší než 30 dní a projít bezpečnostními kontrolami zóny.
+
+Rozdíl mezi Pay Per Crawl a Pay Per Use je věcný: účtovat za stažení je snadné změřit, ale nevystihuje hodnotu — jednou stažený text může model použít ve stovkách odpovědí. Placení za užití tenhle problém řeší, zato stojí na hlášení kupce. Cloudflare podle oznámení kontroluje, zda každé nahlášené užití odpovídá zapojenému vydavateli. Užití hlásí kupec sám a podmínky vyžadují úplné hlášení; způsob nezávislého ověřování jeho úplnosti oznámení nepopisuje.
+
+## Jak funguje <span class="hl">placení za požadavek</span> — <strong>HTTP 402 a x402</strong>
+
+Monetization Gateway používá **HTTP 402 Payment Required** jako signál a nad ním protokol **x402**, který popisuje zbytek.
 
 <Stepper tone="accent" steps={[
   { title: "Klient si řekne o zdroj", desc: "Přijde běžný požadavek na obsah, rozhraní nebo data, která jste označili jako placená." },
-  { title: "Server odpoví 402 místo obsahu", desc: "Spolu s kódem pošle malou zprávu: kolik to stojí, čím se dá zaplatit a kam poslat platbu." },
-  { title: "Klient zaplatí", desc: "Cloudflare popisuje vypořádání jako peer-to-peer přímo do peněženky prodávajícího, ve stablecoinech." },
-  { title: "Požadavek se zopakuje s dokladem", desc: "Tentokrát projde a zdroj se vydá. Celé se to odehrává mezi stroji." },
+  { title: "Server odpoví 402 místo obsahu", desc: "Spolu s kódem pošle platební podmínky: kolik to stojí, čím se dá zaplatit a kam poslat platbu." },
+  { title: "Klient podepíše platbu", desc: "Podepíše autorizaci platby a požadavek zopakuje." },
+  { title: "Ověření, odpověď serveru a vypořádání", desc: "Cloudflare ověří platební autorizaci, původní server připraví odpověď a Gateway vypořádá platbu přes Coinbase x402 Facilitator v USDC na Base. Poté kupující obdrží požadovaný zdroj. U proměnné ceny původní server nahlásí skutečnou částku." },
 ]} />
 
 <Insight tone="signal" icon="◆" label="Proč je to technicky přirozené">
 Model spojuje **požadavek, cenu i platbu do jednoho toku**. Pro automatizované přístupy je to elegantnější než předplatné nebo smlouva sjednaná dopředu. Neznamená to ale, že kolem něj nejsou další provozní, právní a účetní podmínky — jen je nemá vyřešené protokol.
 </Insight>
 
-Nastavuje se to podle Cloudflare výrazy, podobně jako ostatní pravidla, přes vlastní rozhraní. Účtovat se má dát i podle typu požadavku nebo podle složitosti úlohy.
+Pravidla se podle dokumentace nastavují podle adresy, hlaviček, parametrů dotazu nebo vlastností volajícího, takže účtovat jde třeba jen ověřeným robotům. Cena může být pevná, nebo ji podle skutečné spotřeby nahlásí váš server.
 
-## Kde to naráží
+Pay Per Use funguje jinak. Podle Cloudflare se AI firma u Pay Per Use identifikuje jako ověřený robot a obsah může procházet a indexovat jen tehdy, pokud to vydavatel svým nastavením dovolí. Užití hlásí sama přes API; úplné hlášení vyžadují podmínky programu. Cloudflare agreguje nahlášené užití, účtuje kupci a vydavateli platí měsíčně přes připojený platební účet. Podmínky jednotlivých programů určují také dovolené použití obsahu, včetně případných omezení tréninku.
+
+## <span class="hl">Platby od AI firem</span> — <strong>existence programu ještě neznamená dostupný příjem</strong>
 
 Teď ta méně příjemná část. Rozdíl mezi „existuje“ a „můžu to použít“ je tady velký.
 
 <CompareTable
   leftLabel="Co se běžně říká"
   leftTone="aeo"
-  rightLabel="Co k tomu Cloudflare uvádí"
+  rightLabel="Co k tomu uvádějí zdroje"
   rightTone="seo"
   rows={[
-    { icon: "🚪", label: "Dostupnost", left: "Můžete si nechat platit za obsah.", right: "Monetization Gateway má otevřenou čekací listinu — není to funkce dostupná všem zákazníkům." },
-    { icon: "🤝", label: "Placení v praxi", left: "AI firmy platí vydavatelům.", right: "Placení za užití se podle tiskové zprávy testuje s pěti jmenovanými partnery a vydavatel se musí sám přihlásit." },
-    { icon: "💱", label: "Měna", left: "Peníze za obsah.", right: "Stablecoiny; jako příklady se uvádějí Open USD a USDC, do vlastní peněženky." },
-    { icon: "📊", label: "Kolik to nese", left: "Odhady v desítkách až stovkách tisíc dolarů měsíčně.", right: "V blogovém oznámení ani v tiskové zprávě žádné takové číslo není." },
-    { icon: "🧾", label: "Podíl provozovatele", left: "—", right: "V oznámení není uvedený." },
+    { icon: "🚪", label: "Dostupnost", left: "Můžete si nechat platit za obsah.", right: "Pay Per Crawl je v uzavřené betě, Pay Per Use v betě, kde Cloudflare jedná s každým kupcem zvlášť, a Monetization Gateway v uzavřené betě pouze pro způsobilé kupující a prodávající z USA; platí také podmínky účtu a zóny. Do pilotu Googlu se weby dostanou jen po oslovení a přijetí podmínek." },
+    { icon: "🤝", label: "Kdo platí", left: "AI firmy platí vydavatelům.", right: "Kupce Pay Per Use Cloudflare nejmenuje. Google platí, ale sám vybírá, komu a kolik." },
+    { icon: "💱", label: "Měna", left: "Peníze za obsah.", right: "U Monetization Gateway USDC na Base; Pay Per Crawl vyplácí měsíčně přes samostatný účet Cloudflare Stripe Connect, s podmínkami a limity výplat; u Pay Per Use měsíční výplata na připojený platební účet, měnu oznámení neupřesňuje." },
+    { icon: "📊", label: "Kolik to nese", left: "Odhady v desítkách až stovkách tisíc dolarů měsíčně.", right: "Cloudflare částky neuvádí. Podle The Information prostřednictvím Search Engine Roundtable byly platby u několika menších a středních webů pod 0,1 % jejich příjmů z reklamy; výnosy účastníků se výrazně liší." },
+    { icon: "🧾", label: "Podíl provozovatele", left: "—", right: "V oznámeních Cloudflare uvedený není." },
   ]}
 />
 
-### Chybí druhá strana
+### Kdo platí a kdo ne
 
-Nejzávažnější problém není technický ani účetní. Je obchodní.
+Zpoplatnění funguje jen tehdy, když **druhá strana chce zaplatit**. U Cloudflare zatím nevíme, kdo kupuje: oznámení o betě Pay Per Use kupce nejmenuje a říká jen, že Cloudflare s každým jedná napřímo a beta má ukázat, jestli obě strany chtějí pokračovat.
 
-Zpoplatnění funguje jen tehdy, když **druhá strana chce zaplatit**. U žádného z velkých provozovatelů generativního vyhledávání se mi nepodařilo doložit, že by takto platil. To není totéž jako tvrdit, že nikdo neplatí — jen se mi to nepodařilo veřejně doložit. Mezi jmenovanými partnery jsou vydavatelé i platformy, ale ti největší provozovatelé mezi nimi nefigurují.
+Google platí, ale po svém: vlastními programy a jen tomu, koho si vybere — podrobnosti jsou v další části. Pilot Googlu je samostatný program. Z citovaných zdrojů nevyplývá, že by cenu v tomto pilotu určoval ceník vydavatele na Cloudflare; oznámení Pay Per Use současně neuvádí, zda je Google jeho kupcem.
 
 <Insight tone="warn" icon="⚠" label="Nabídka bez poptávky ještě není trh">
 Když nastavíte cenu a robot ji nezaplatí, nedostanete peníze. **Dostanete jen o jeden přístup robota míň** — a jestli je to výhra, nebo ztráta, závisí na tom, jestli vám ten robot přiváděl nějakou hodnotu zpátky. To je úplně jiná otázka než monetizace.
@@ -109,25 +123,39 @@ Když nastavíte cenu a robot ji nezaplatí, nedostanete peníze. **Dostanete je
 
 Při přípravě článku se opakovaně objevilo tvrzení, že weby s vysokou návštěvností mohou z AI robotů vydělávat desítky až stovky tisíc dolarů měsíčně.
 
-Nedohledal jsem ho ani v blogovém oznámení Cloudflare, ani v jeho tiskové zprávě. Není u něj řečeno, čí je to odhad, na jakém vzorku vznikl ani co znamená „vysoká návštěvnost“. Proto v článku není nic než tahle poznámka. Jak taková čísla filtrovat, rozebíráme v textu o [čtení studií o AI viditelnosti](/blog/jak-cist-studie-o-ai-viditelnosti/).
+V oznámeních ani v dokumentaci Cloudflare jsem podklad pro tento obecný odhad nenašel. Není u něj řečeno, čí je to odhad, na jakém vzorku vznikl ani co znamená „vysoká návštěvnost“. Proto v článku není nic než tahle poznámka. Jak taková čísla filtrovat, rozebíráme v textu o [čtení studií o AI viditelnosti](/blog/jak-cist-studie-o-ai-viditelnosti/).
 
-## Co se naopak mění doopravdy
+## <span class="hl">Google platí</span> — <strong>vybraným webům a podle svých pravidel</strong>
 
-Placení zatím běžně dostupné není, jedna ohlášená změna ale měla konkrétní datum.
+Google 18. 6. 2026 v textu o podpoře informačního ekosystému napsal, že mimo zpravodajství pilotně zkouší nový způsob partnerství s weby, jejichž obsah významně přispívá k čerstvosti a faktické správnosti odpovědí generativní AI (grounding). Tento pilot tam nepojmenoval a o platbách za něj nepsal. Zpravodajským vydavatelům Google podle téhož textu platí už teď: v programu News AI pilot jde o více než 200 publikací, v Extended News Previews o více než 5 500 evropských publikací za zobrazení obsahu ve Vyhledávání včetně funkcí generativní AI a v Google News Showcase o více než 2 800 partnerů ve 33 zemích.
+
+Podrobnosti k pilotu pro ostatní weby přinesl 14. 9. 2026 Digiday, který měl kopii nápovědy; citoval ji Search Engine Roundtable:
+
+- **Za co se platí:** když obsah významně přispěje ke vzniku odpovědi AI v aplikaci Gemini, v Přehledu od AI nebo v režimu AI. Obsah, který odpověď jen potvrdí nebo na který AI odkáže až po jejím vytvoření, se nepočítá.
+- **Jak se vyplácí:** na bankovní účet; vyplacená suma se podle nápovědy může od odhadu lišit kvůli daním nebo minimálním limitům plateb. Z programu jde kdykoli vystoupit.
+- **Kdo se účastní:** podle zprávy Digiday Google oslovuje vybrané weby; k zahájení výdělku je nutné přijmout podmínky programu. Digiday psal o nejméně desítkách oslovených vydavatelů, The Information podle Search Engine Roundtable (30. 9. 2026) o zhruba stovce zapojených.
+- **Kolik to nese:** podle The Information měly platby u několika menších a středních blogů a webů činit méně než 0,1 % jejich příjmů z reklamy, jiný zapojený vydavatel ale vydělává tempem přes milion dolarů ročně; platby se prý mění měsíc od měsíce bez vysvětlení.
+- **Co nelze nezávisle ověřit:** rozhraní pilotu jsem neviděl. Podle zpráv Digiday a The Information citovaných Search Engine Roundtable není účastníkům jasné, jak Google výplaty počítá.
+
+Veřejnou přihlášku do pilotu jsem nenašel a jestli v něm jsou i české weby, jsem nedohledal. Pro běžný český web je to proto zatím zpráva o směru, ne zdroj příjmu.
+
+## Co platí už teď — <span class="hl">blokace tréninku</span> <strong>na Cloudflare</strong>
+
+Vedle podmínek placení zkontrolujte i nastavení přístupu AI robotů k webu. U blokace tréninku je potřeba rozlišit červencové oznámení Cloudflare od dokumentace aktualizované 2. 11. 2026.
 
 Cloudflare v červenci ohlásil, že od **15. září 2026** dostanou nově zakládané domény jiné výchozí nastavení: u stránek s reklamou zůstane povolená kategorie Search, ale zablokují se kategorie Training a Agent. Dokumentace aktualizovaná 2. 11. 2026 ale u nových domén uvádí všechny kategorie povolené. Podstatnější je druhá část oznámení: smíšení roboti, kteří kombinují Search a Training, spadnou pod blokaci tréninku u každé domény, která Training blokuje, a podle oznámení mezi ně patří Googlebot, Applebot a Bingbot.
 
-<Insight tone="warn" icon="↻" label="Opraveno 2026-08-02">
+<Insight tone="warn" icon="↻" label="Opraveno 2. 8. 2026">
 V první verzi tohohle článku z 1. srpna stálo, že stávající zákazníci na bezplatném tarifu dostanou nové výchozí nastavení automaticky. **To bylo špatně.** Vzal jsem to z automatického shrnutí tiskové zprávy Cloudflare, aniž bych to ověřil ve změnovém logu — a ten říká jasně, že se nové výchozí hodnoty týkají **nově zakládaných domén**. Blokace smíšených robotů se ale podle oznámení týká i existujících domén, pokud blokují Training (doplněno 23. 11. 2026).
 </Insight>
 
 <Insight tone="accent" icon="◆" label="Tohle je ta praktická část">
-Rozdíl je zásadní: k placení se musíte přihlásit a Pay Per Use je od 30. 9. 2026 teprve v betě. **Ohlášená změna výchozího nastavení se týkala jen nově zakládaných domén a dokumentace aktualizovaná 2. 11. 2026 ji u nich neuvádí; blokace smíšených robotů se ale týká každé domény, která blokuje Training.** Prakticky: máte-li web na Cloudflare, zkontrolujte, jak máte nastavený Training. Trénink omezujte volbou Disallow se zapnutým Bot Preference Sync; ta smíšené roboty z blokace na Cloudflare vynechává, takže u nich zůstane jen žádost v robots.txt. Rozebíráme to v článku o [nastavení AI robotů na Cloudflare](/blog/cloudflare-ai-bot-blocking/).
+Rozdíl je zásadní: k placení se musíte přihlásit a všechny tři modely Cloudflare jsou zatím v betě. **Ohlášená změna výchozího nastavení se týkala jen nově zakládaných domén a dokumentace aktualizovaná 2. 11. 2026 ji u nich neuvádí; blokace smíšených robotů se ale týká každé domény, která blokuje Training.** Prakticky: máte-li web na Cloudflare, zkontrolujte, jak máte nastavený Training. Trénink omezujte volbou Disallow se zapnutým Bot Preference Sync; ta smíšené roboty z blokace na Cloudflare vynechává, takže u nich zůstane jen žádost v robots.txt. Rozebíráme to v článku o [nastavení AI robotů na Cloudflare](/blog/cloudflare-ai-bot-blocking/).
 </Insight>
 
-## Rozhodovací rámec
+## <span class="hl">Zpoplatnění obsahu pro AI</span> — <strong>vývoj sledujte hlavně u těžko nahraditelných dat a textů</strong>
 
-Zadání znělo rozhodnout, komu to dává smysl a komu ne. Tady je odpověď co nejstručněji.
+Sledování placeného přístupu k obsahu má větší smysl u těžko nahraditelných dat a odborných textů. Následující tabulka pomůže rozhodnout, zda tomuto vývoji věnovat čas.
 
 <CompareTable
   leftLabel="Sledovat vývoj má smysl, když…"
@@ -137,29 +165,29 @@ Zadání znělo rozhodnout, komu to dává smysl a komu ne. Tady je odpověď co
   rows={[
     { icon: "📚", label: "Povaha obsahu", left: "prodáváte data, rozhraní API nebo odborný obsah, který má cenu i mimo návštěvu", right: "je váš obsah pozvánkou k nákupu zboží nebo služby" },
     { icon: "🔁", label: "Návratnost", left: "roboti vám berou drahý obsah a zpátky nechodí prakticky nic", right: "z asistentů vám chodí návštěvy, které konvertují" },
-    { icon: "🧾", label: "Provozní připravenost", left: "umíte interně vyřešit příjem ve stablecoinech", right: "platba mimo běžný bankovní styk je pro vás sama o sobě překážka" },
+    { icon: "🧾", label: "Provozní připravenost", left: "máte web za Cloudflare a umíte posoudit podmínky programu, včetně toho, co kupec smí s obsahem dělat", right: "web za Cloudflare nemáte — všechny tři modely jsou jeho funkce" },
     { icon: "🧩", label: "Nahraditelnost", left: "váš obsah se jinde těžko sežene", right: "podobný text existuje na deseti dalších webech" },
   ]}
 />
 
 Poslední řádek stojí za rozvedení. U snadno nahraditelného obsahu je riziko, že zpoplatnění povede spíš k obejití než k platbě — model si vezme některý z ostatních zdrojů. **Vyjednávat může ten, koho někdo potřebuje**, a jednotlivý český web má obvykle slabší pozici, pokud nenabízí něco těžko nahraditelného.
 
-## Co s tím dnes dělat
+## <span class="hl">Přístupy AI robotů</span> — <strong>nejdřív změřte jejich přínos, pak rozhodujte o blokaci</strong>
 
 Doporučení je nudné a přesně proto užitečné: **neřešte ceník, řešte čísla a rozhodnutí.**
 
 <Checklist tone="accent" title="Tři kroky, které dávají smysl teď" items={[
-  { title: "1. Zjistěte, kolik vás roboti opravdu procházejí", desc: "Bez vlastního poměru procházení k návštěvám nemáte co monetizovat ani co bránit. Postup je v samostatném článku o zátěži AI robotů." },
+  { title: "1. Změřte počet přístupů AI robotů k webu", desc: "Porovnejte počet přístupů AI robotů s počtem návštěv z AI služeb. Získáte podklad pro rozhodování o blokaci a zpoplatnění. Postup je v samostatném článku o zátěži AI robotů." },
   { title: "2. Podívejte se, co vám ten provoz přináší zpátky", desc: "Robot, ze kterého chodí lidé, je něco jiného než robot, který jen čerpá obsah. Rozhodnutí o blokování i o ceně stojí na tomhle rozdílu, ne na principu." },
   { title: "3. Rozhodněte o blokování, ne o ceně", desc: "Pro většinu webů je to dnes nejpraktičtější a nejdostupnější páka. Ceník si můžete nastavit, až bude komu ho poslat." },
 ]} />
 
-Kdo si chce nechat možnost do budoucna, může se na čekací listinu přihlásit. Samo o sobě to ale ještě neznamená, že službu dostane k běžnému použití v dohledné době — a rozhodně z toho nedělejte položku v rozpočtu.
+Kdo má web za Cloudflare a chce si nechat možnost do budoucna, může se o betu Pay Per Use nebo Pay Per Crawl zajímat přes Cloudflare; Monetization Gateway je v uzavřené betě pouze pro způsobilé kupující a prodávající z USA a platí také podmínky účtu a zóny. Ani přihlášení ale neznamená příjem — a rozhodně z toho nedělejte položku v rozpočtu.
 
-## Časté chyby
+## <span class="hl">Chyby při zpoplatnění AI robotů</span> — <strong>neplánujte příjem z neověřených výnosů</strong>
 
 <MistakeGrid>
-  <Mistake num="01" title="Plánovat příjem z něčeho, co je na čekací listině" fix="Do rozpočtu si dávejte jen příjem, který je někde veřejně doložený jako skutečně vyplacený. Takový případ jsem nenašel.">
+  <Mistake num="01" title="Plánovat příjem z něčeho, co je v betě" fix="Do rozpočtu si dávejte jen příjem, který máte smluvně zajištěný. U Cloudflare jsem vyplacené částky nenašel, u pilotu Googlu byly podle zpráv u některých menších webů částky malé.">
   Mezi „oznámeno“ a „vyplaceno“ je v tomhle oboru velká vzdálenost. Oznámení nic nestojí, výplata ano.
   </Mistake>
 
@@ -167,21 +195,24 @@ Kdo si chce nechat možnost do budoucna, může se na čekací listinu přihlás
   Blokování funguje hned a nic nestojí. Zpoplatnění potřebuje, aby druhá strana zaplatila — a to je předpoklad, ne jistota.
   </Mistake>
 
-  <Mistake num="03" title="Řešit stablecoiny dřív než účetní" fix="Než začnete cokoli nastavovat, zeptejte se, jak se u vás zaúčtuje příjem v kryptoměně a co k tomu potřebujete doložit.">
-  Platba mimo běžný bankovní styk není jen technický detail. Otevírá účetní, daňové i interní otázky, které se řeší dřív než nastavení pravidel.
+  <Mistake num="03" title="Řešit nastavení dřív než podmínky a účetnictví" fix="Než se do bety přihlásíte, přečtěte si podmínky programu — co kupec smí s obsahem dělat, včetně tréninku — a zjistěte, jak se u vás zaúčtuje příjem ze zahraničí.">
+  Pay Per Crawl i Pay Per Use vyplácejí přes Cloudflare, Monetization Gateway ve stablecoinu. Každá cesta otevírá jiné smluvní, účetní a daňové otázky, které se řeší dřív než nastavení pravidel.
   </Mistake>
 
   <Mistake num="04" title="Zablokovat všechno a čekat, až někdo zaplatí" fix="Odlište roboty, kteří přivádějí návštěvy, od těch, kteří jen čerpají obsah. Plošná blokace vypne i to první.">
-  Kdo zavře dveře úplně, nezískal vyjednávací pozici — jen zmizel z odpovědí.
+  Plošná blokace může omezit získávání nového obsahu i přínos robotů, kteří přivádějí návštěvy. Sama ale nedokládá, že web přestane být zmiňován v AI odpovědích, ani že provozovatel začne za přístup platit.
   </Mistake>
 
 </MistakeGrid>
-## Co si z toho odnést
 
-**Infrastruktura vzniká, trh se zatím nedá doložit.** Technicky je model placení mezi stroji hotový a docela pěkný. Chybí veřejně viditelná část, kde někdo platí.
+## <span class="hl">Výdělek českého webu z AI robotů</span> — <strong>doložený výnos pro běžný web zatím chybí</strong>
 
-**Pro běžný český web z toho dnes není doložený příjem ani běžně dostupný způsob nasazení.** Čekací listina, test s pěti zahraničními partnery, platba ve stablecoinech a nula dohledaných vyplacených částek — to zatím nevypadá jako použitelná podnikatelská příležitost, spíš jako věc k dalšímu sledování.
+Cloudflare nabízí tři modely v betě a u Monetization Gateway popisuje i produkční použití. Google podle sekundárních zpráv platí vybraným zapojeným webům. Veřejně doložený výnos běžného českého webu z těchto programů ale v dostupných podkladech nemám.
+
+Monetization Gateway má uzavřenou betu omezenou na způsobilé účastníky z USA a Pay Per Crawl je v uzavřené betě. U Pay Per Use oznámení neobjasňuje, zda se může zapojit každý český vydavatel. Tyto informace nestačí k plánování konkrétního příjmu.
 
 **Co je reálné, je riziko při blokaci tréninku:** blokace Training zasáhne i smíšené roboty, podle oznámení Cloudflare z července 2026 i Googlebota. Trénink proto omezujte volbou Disallow se zapnutým Bot Preference Sync; smíšeným robotům zůstane jen žádost v robots.txt.
 
-Než začnete řešit ceník, zjistěte si vlastní čísla — [kolik vás AI roboti projdou na jednu návštěvu zpět](/blog/ai-roboti-zatez-webu/). To je základní podklad, bez kterého se o dalším postupu rozhoduje naslepo.
+Než začnete řešit ceník, změřte [poměr přístupů AI robotů k návštěvám z AI služeb](/blog/ai-roboti-zatez-webu/). Je to jeden z podkladů pro rozhodnutí o blokování a zpoplatnění obsahu.
+
+Jestli vás AI odpovědi zmiňují a kteří AI roboti mají k vašemu webu přístup podle účelu, zjistí **[Audit AI viditelnosti](/audit/)** za **3 600 Kč bez DPH**. Seznam úprav seřazený podle dopadu a náročnosti dostanete do pěti pracovních dní od úhrady.

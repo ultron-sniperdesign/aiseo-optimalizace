@@ -1956,3 +1956,20 @@ odst. 7 doplněno vysvětlivkou „(Evropské rady pro umělou inteligenci)“, 
 obsahové podobnosti“ · „Indexer jejich obsah ignoruje“ → „Část vyhledávače, která zpracovává obsah pro index, jejich obsah
 ignoruje“ · „přes API“ → „přes rozhraní API pro automatické odesílání“ · FAQ „Řada základních doporučení je společná“ (bez
 předmětu) → „SEO pro Seznam.cz a Google sdílí doporučení…“ · H2 „co si odnést“ → „prověřte technická pravidla a hlaste změny stránek“.
+
+## 2026-11-30 · `vydelavat-na-ai-robotech` (refresh)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v74, beze změny |
+| Mechanický checker | v draftu i po všech opravách **0 nálezů**; konečná verze 3 382 slov (včetně frontmatteru a komponent), 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 2 blockery (dokončení věcných nálezů kola 1), 7 varování a 2 tipy, vše přijato (`answer` začíná definicí, úvod bez historie a ohlášení tématu, šest H2 s tématem i závěrem, podmínky Gateway jako seznam, vysvětlení Merchant of Record a WAF, sebestačné poslední FAQ, `seoTitle`); navržený úvod by opakoval `answer`, proto přepsán podle pravidla leadu v `ARTICLE_TEMPLATE.md` |
+| Závěrečný audit | C5b všech 14 oprav kola 1 obstálo, nové části bez nového blockeru |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — nálezy se týkaly stavby nadpisů, délky vět a atribuce, ne hlídaných výrazů |
+
+**Opraveno:** popisek „Opraveno 2026-08-02“ (ISO datum ve viditelném textu) → „Opraveno 2. 8. 2026“ · „sám vybírá komu a kolik“
+→ „sám vybírá, komu a kolik“ · „Zadání znělo rozhodnout, komu to dává smysl…“ (věta o zadání článku) → „Sledování placeného
+přístupu k obsahu má větší smysl u těžko nahraditelných dat a odborných textů…“ · H2 „Časté chyby — čeho se vyvarovat“ →
+„Chyby při zpoplatnění AI robotů — neplánujte příjem z neověřených výnosů“ · „Cloudflare je Merchant of Record“ → „Cloudflare
+zajišťuje prodej a platby v roli Merchant of Record“.
