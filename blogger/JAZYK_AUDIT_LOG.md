@@ -1990,3 +1990,20 @@ vysvětlivkami“ · „Řešíte Gemini z druhé strany“ → „Provozujete t
 pojmu) → „Vypnutí Gemini — pět možností podle toho, co chcete změnit“ · čtyři atribuce v jednom odstavci o výchozím asistentovi
 → jedna úvodní a jedna závěrečná („Jde o popis dokumentace; stav na vašem telefonu jsem neověřoval.“) · „Pro odpojení pak uvádí
 vyhledání aplikace, ikonu možností a Odpojit a dokončení podle pokynů“ (řetězení podstatných jmen) → číslovaný postup.
+
+## 2026-11-30 · `navstevy-ze-seznam-ai-v-ga4` (nový článek)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v74, beze změny |
+| Mechanický checker | draft **16 nálezů** (vše „Organic Search“ → organické vyhledávání); opraveno českým názvem v textu a `Organic Search` v zpětných apostrofech tam, kde jde o popisek kanálu GA4; po všech opravách **0 nálezů**, 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 2 blockery (zbytky věcných nálezů kola 1 v `answer` a úvodu), 7 varování a 2 tipy, vše přijato (sebestačné FAQ 3, 5 a 6, proměnné šablony Firmy.cz jako seznam, sekce o médiu sum ve třech odstavcích, „kanál“ v partnerské sekci nahrazen „distribuční službou“, kroky Stepperu bez opakované atribuce a nový H3 o zpětném použití, H2 s pointou, nadpis karty 01 v souladu s textem, přímé CTA) |
+| Závěrečný audit | C5b: všech 12 oprav kola 1 obstálo, nové části bez nového blockeru |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — „Organic Search“ už slovník hlídá; ostatní nálezy se týkaly členění a sebestačnosti |
+
+**Opraveno:** „Odkazy z těchto kanálů… a kanál určuje kampaň“ (dvojí význam slova kanál v článku o kanálech GA4) → „Odkazy z těchto
+distribučních služeb… Konkrétní službu rozlišuje hodnota parametru utm_campaign“ · H2 „Seznam rozdělený na části“ (bez pointy)
+→ „u Seznamu rozhoduje první shoda“ · H2 „shrnutí ve třech bodech“ → „ppd ani sum samy nedokládají návštěvu z AI“ · odpověď FAQ
+„Vlastní skupinou kanálů, kterou…“ (větný fragment závislý na otázce) → „Návštěvy ze Seznamu lze v GA4 oddělit vlastní skupinou
+kanálů.“ · „Kanál pod organickým vyhledáváním by nezachytil nic, co už vzalo“ (bez podmětu) → přepsáno.

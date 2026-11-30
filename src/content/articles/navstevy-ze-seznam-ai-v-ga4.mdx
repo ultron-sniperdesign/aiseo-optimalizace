@@ -1,0 +1,194 @@
+---
+title: "Návštěvy ze Seznam AI v GA4: co z dat poznáte a co ne"
+seoTitle: "Seznam v GA4: médium sum, ppd a kanál AI Assistant"
+description: "Co z exportu GA4 poznáte o návštěvách ze Seznamu a co o Seznam AI nedokládá: média search.seznam.cz / ppd a sum, UTM Seznamu a vlastní skupina kanálů."
+answer: "Návštěvnost ze Seznam AI tvoří návštěvy webu po přechodu z AI funkcí Seznamu. Export GA4 e-shopu MEGA DETAIL za 1. 9.–29. 11. 2026 jejich počet neurčuje: v kanálu AI Assistant nebyl zdroj obsahující „seznam“, médium ppd odpovídá příkladu šablony Firmy.cz a význam média sum jsem v prověřené nápovědě nenašel."
+slug: "navstevy-ze-seznam-ai-v-ga4"
+category: "analysis"
+tags:
+  - "mereni"
+  - "ai-platformy"
+published: "2026-11-30"
+updated: "2026-11-30"
+variant: "rich"
+keywords:
+  - "seznam ai ga4"
+  - "návštěvnost ze seznamu ga4"
+  - "search.seznam.cz ppd"
+  - "search.seznam.cz sum"
+  - "seznam organic ga4"
+  - "ai assistant ga4 seznam"
+  - "utm parametry seznam"
+  - "firmy.cz utm"
+faq:
+  - q: "Patří návštěvy ze Seznam AI v GA4 do kanálu AI Assistant?"
+    a: "V exportu GA4 e-shopu MEGA DETAIL za 1. 9.–29. 11. 2026 nebyla v kanálu AI Assistant žádná relace se zdrojem obsahujícím „seznam“. Nápověda GA4 Seznam mezi příklady AI zdrojů neuvádí. Z těchto podkladů ale nelze určit zařazení všech návštěv ze Seznam AI ani jejich skutečný počet."
+  - q: "Co znamená search.seznam.cz / ppd v GA4?"
+    a: "Médium ppd je v příkladu šablonovatelné URL, kterou nápověda Firmy.cz nabízí pro měření prokliků z profilu firmy; zdroj search.seznam.cz šablona dosadí, když uživatel přejde na web firmy z vyhledávání Seznamu. Jde o volitelné hodnoty parametrů, ne o označení AI. V našich datech měly tyto relace kampaň firmy.cz s číslem provozovny."
+  - q: "Co znamená search.seznam.cz / sum?"
+    a: "Význam kombinace search.seznam.cz / sum v GA4 neznám; v prověřené nápovědě Seznam Partner a Firmy.cz ani v dalších podkladech jsem vysvětlení média sum nenašel. V GA4 e-shopu MEGA DETAIL se objevuje od července 2025, má kampaň (organic) a v ručním klíčovém slově (utm_term) obsahuje text připomínající hledaný dotaz. Samotné médium sum proto nepovažujte za doložený ukazatel návštěv ze Seznam AI."
+  - q: "Jaké UTM parametry Seznam přidává u AI funkcí?"
+    a: "Pro weby partnerů, které využívají službu Newsfeed nebo další distribuční služby Seznamu, uvádí nápověda Seznam Partner parametry utm_source=www.seznam.cz a utm_medium=seznam_distribuce; AI funkce mají utm_campaign=aifunkce a Asistent utm_campaign=asistent. Parametry je nutné při první návštěvě zachovat v URL. Předchozí hodnoty platily do 31. 5. 2026."
+  - q: "Proč je e-mail Seznamu v GA4 v organickém vyhledávání?"
+    a: "V exportu GA4 e-shopu MEGA DETAIL za 1. 9.–29. 11. 2026 patřily relace ze zdroje email.seznam.cz s médiem referral do kanálu organického vyhledávání. Přesný důvod z dostupné nápovědy nevyčtu. Tyto relace lze oddělit vlastní skupinou kanálů s podmínkou na zdroj email.seznam.cz."
+  - q: "Jak v GA4 oddělit návštěvy ze Seznamu?"
+    a: "Návštěvy ze Seznamu lze v GA4 oddělit vlastní skupinou kanálů. Podle nápovědy ji vytvoří uživatel s rolí Editor nebo vyšší na úrovni služby zkopírováním existující skupiny. Kanály pro Seznam s podmínkami na zdroj, médium nebo název kampaně zařaďte před všechny kanály, které by stejné relace zachytily: rozhoduje první shoda. V podporovaných přehledech lze skupinu použít zpětně na dostupná data."
+---
+
+import Insight from "~/components/blocks/Insight.astro";
+import Stepper from "~/components/blocks/Stepper.astro";
+import Mistake from "~/components/blocks/Mistake.astro";
+import MistakeGrid from "~/components/blocks/MistakeGrid.astro";
+
+V exportu GA4 e-shopu MEGA DETAIL za 1. 9.–29. 11. 2026 je pět kombinací zdroje a média se Seznamem v názvu. Čtyři patří do kanálu organického vyhledávání (`Organic Search`), pátá zachycuje naše kampaně v Skliku. Organické vyhledávání zde zahrnuje i webovou poštu Seznamu: přinesla šest nákupů, zatímco kombinace seznam / organic pět. Samotný součet tohoto kanálu proto nevystihuje výkon výsledků vyhledávání.
+
+Následující tabulka rozlišuje naměřené hodnoty od jejich výkladu podle nápovědy Firmy.cz, Seznamu a Googlu. Ukazuje také, co zůstává neověřené a jak Seznam rozdělit vlastní skupinou kanálů. Data jsem získal přes GA4 Data API. Jde o ilustraci z jednoho e-shopu, ne o srovnávací hodnotu pro jiné weby.
+
+## Seznam v <span class="hl">kanálech GA4</span> — <strong>AI Assistant ho mezi příklady nemá</strong>
+
+Kanál AI Assistant podle nápovědy GA4 zahrnuje návštěvy ze zdrojů, jako jsou ChatGPT, Gemini, Deepseek, Copilot nebo Grok; Přehled od AI a režim AI do něj nepatří. Pravidlem kanálu je médium přesně „ai-assistant“. Takové médium a kampaň „(ai-assistant)“ GA4 nastaví sám, pokud odkazující zdroj odpovídá jeho seznamu AI asistentů. Seznam nápověda mezi příklady neuvádí; příklady ale nejsou úplný výčet.
+
+Kanál organického vyhledávání (`Organic Search`, v české nápovědě Organické vyhledávání) podle stejné nápovědy bere relace ze zdrojů, které jsou na seznamu vyhledávačů GA4, nebo s médiem přesně „organic“, a patří do něj i Přehled od AI a režim AI. V našich datech skončily v organickém vyhledávání všechny relace ze zdrojů seznam a search.seznam.cz kromě placených. Z kanálu tedy nepoznáte, jestli návštěvník klikl na klasický výsledek, na firmu z Firmy.cz, nebo na odkaz s jiným označením. Jak funguje kanál AI Assistant obecně, popisuje [článek o měření návštěv z AI v GA4](/blog/ai-navstevnost-konverze/).
+
+## Seznam v datech <span class="hl">MEGA DETAIL</span> — <strong>čtyři kombinace zdroje a média v organickém vyhledávání</strong>
+
+Relace podle zdroje a média za 1. 9.–29. 11. 2026, export GA4 našeho e-shopu:
+
+| Zdroj / médium | Kanál v GA4 | Relace | Nákupy | Co to je |
+|---|---|---|---|---|
+| seznam / organic | `Organic Search` | 3 267 | 5 | výsledky vyhledávání Seznamu; v exportu je klíčové slovo (not provided) |
+| seznam / cpc | `Paid Search` | 297 | 10 | naše kampaně v Skliku |
+| email.seznam.cz / referral | `Organic Search` | 196 | 6 | webová pošta Seznamu |
+| search.seznam.cz / ppd | `Organic Search` | 15 | 1 | hodnoty odpovídají příkladu šablony URL z Firmy.cz |
+| search.seznam.cz / sum | `Organic Search` | 3 | 0 | médium bez vysvětlení v prověřené nápovědě |
+
+Pro srovnání: kanál AI Assistant měl ve stejném období 1 049 relací, z toho 987 z chatgpt.com a 57 z gemini.google.com. Jiný zdroj se Seznamem v názvu než ty v tabulce se v tomto období v exportu neobjevil.
+
+Dvě věci z tabulky stojí za pozornost. Webová pošta Seznamu měla v organickém vyhledávání víc nákupů než samotné výsledky vyhledávání, takže kdo bere celé organické vyhledávání v GA4 jako výsledky vyhledávačů, počítá do něj i e-maily. A obě média se zdrojem search.seznam.cz jsou tak malá, že z nich žádný trend nevyčtete.
+
+## <span class="hl">ppd</span> odpovídá šabloně Firmy.cz — <strong>hodnoty, které si firma nastaví sama</strong>
+
+Nápověda Firmy.cz nabízí šablonovatelnou URL: firma si nastaví adresu webu s proměnnými a Firmy.cz je při prokliku nahradí podle toho, odkud uživatel přišel. Před použitím šablonu schvalují administrátoři Firmy.cz. Příklad pro Google Analytics z nápovědy vypadá takhle:
+
+```text
+?utm_source=##ZDROJ##&utm_medium=ppd&utm_content=##TYP##&utm_term=##NAZEV##&utm_campaign=firmy.cz-##ID##
+```
+
+Šablona používá čtyři proměnné:
+
+- `##ZDROJ##`: služba, ze které uživatel přišel — firmy.cz, mapy.com, search.seznam.cz, seznam.cz, sreality.cz nebo sauto.cz.
+- `##TYP##`: typ stránky — kategorie, hledání nebo hledání v kategorii.
+- `##NAZEV##`: kategorie, hledaná fráze nebo jejich kombinace.
+- `##ID##`: číslo provozovny.
+
+Pokud hodnota chybí, podle nápovědy se dosadí text „nic“. Kombinace média ppd a kampaně firmy.cz s číslem provozovny odpovídá příkladu šablony. Hodnoty parametrů si ale firma volí sama: nejsou jednoznačným důkazem původu prokliku ani označením AI.
+
+V exportu za 1. 1.–29. 11. 2026 měly relace s médiem ppd kampaň ve tvaru firmy.cz s číslem provozovny. Část řádků měla obsah „hledani“ a ruční klíčové slovo s názvem firmy či místním dotazem; u 66 relací byly oba údaje (not set). Z výpisu neurčuji, který typ dotazu převažoval.
+
+<Insight tone="accent" label="Prakticky">
+  Podle nápovědy se změna šablony na Firmy.cz a ve vyhledávání Seznamu projeví během desítek minut, na Sreality.cz a Sauto.cz dvakrát denně. První dny po nasazení data kontrolujte. U části relací v našem exportu ruční klíčové slovo chybí.
+</Insight>
+
+## Médium <span class="hl">sum</span> — <strong>v datech je, vysvětlení jsem nenašel</strong>
+
+V prověřené nápovědě Seznam Partner, Firmy.cz a GA4 jsem vysvětlení média sum nenašel. Jeho význam proto neznám a nepovažuji ho za doložený ukazatel návštěv ze Seznam AI.
+
+V časové řadě od 1. 1. 2025 do 29. 11. 2026 se sum poprvé objevilo v červenci 2025. Od té doby má celkem 139 relací, v jednotlivých měsících 0 až 20. Listopad 2026 je zachycen jen do 29. 11. Relace mají kampaň „(organic)“.
+
+Příklady ručních klíčových slov pocházejí z exportu za 1. 1.–29. 11. 2026. Připomínají hledané dotazy, často celé otázky: „Ztrácí se voda v autě“, „benzín optimal 95 složení“, „závady ford kuga“.
+
+Lupa.cz 23. 1. 2025 informovala o postupném nasazování souhrnů ve webovém vyhledávání Seznamu. Podle tehdejšího vyjádření Seznamu šlo primárně o neinzertní, vysoce informační dotazy, pro které ještě neexistovala jiná forma přímé odpovědi. Jde o historický popis, ne o ověření podmínek zobrazování v listopadu 2026. Souhrny ani adresy odkazů z nich jsem přímo netestoval, a z časové řady proto význam média sum nevyvozuji. Vedeme ho jako samostatnou skupinu a k návštěvám z AI ho nepřičítáme.
+
+## Co Seznam <span class="hl">dokumentuje</span> — <strong>parametry pro partnerské weby</strong>
+
+Nápověda Seznam Partner popisuje parametry pro weby partnerů služby Newsfeed a dalších služeb Seznamu, jako jsou Novinky – denní tisk, HP boxy, Trending Topics, Asistent, AI funkce nebo Lidé.cz. Odkazy z těchto distribučních služeb mají zdroj a médium `utm_source=www.seznam.cz&utm_medium=seznam_distribuce`. Konkrétní službu rozlišuje hodnota parametru `utm_campaign`:
+
+```text
+?utm_source=www.seznam.cz&utm_medium=seznam_distribuce&utm_campaign=aifunkce
+?utm_source=www.seznam.cz&utm_medium=seznam_distribuce&utm_campaign=asistent
+?utm_source=www.seznam.cz&utm_medium=seznam_distribuce&utm_campaign=trending_topics
+```
+
+Podle nápovědy platí tento režim pro partnery využívající uvedené distribuční služby. Standardní partner bez těchto služeb postup neimplementuje. Při první návštěvě proklikem ze Seznamu zachovejte UTM v URL, aby je mohl přečíst skript Seznam SSP pro výdej reklamy. Tento skript musí být na stránce dostupný. Takto označeným návštěvníkům zobrazujte pouze reklamu Seznamu.
+
+Předchozí hodnoty, například médium sekce-z-internetu, platily do 31. 5. 2026.
+
+Stránka nápovědy o Seznam AI uvádí pro partnery tři místa, odkud návštěvnost přichází: Seznam Asistent, trendující témata a AI sumarizace ve vyhledávání. Pokud využíváte některou z uvedených partnerských služeb a parametry se zachovají, můžete návštěvy rozlišovat podle kampaně. Jak takové relace zařadí GA4, z našich dat neověřím, protože MEGA DETAIL partnerem není a relace se zdrojem www.seznam.cz a médiem seznam_distribuce u nás nejsou.
+
+## <span class="hl">Vlastní skupina kanálů</span> — <strong>u Seznamu rozhoduje první shoda</strong>
+
+Výchozí skupinu kanálů upravit nejde. Obecný [postup vytvoření vlastní skupiny kanálů v GA4](/blog/ai-navstevnost-konverze/) popisuje samostatný článek. Pro Seznam můžete přidat tyto kanály:
+
+| Kanál | Podmínka | K čemu |
+|---|---|---|
+| Seznam – Firmy.cz | název kampaně obsahuje firmy.cz | prokliky ze šablony Firmy.cz, pokud jste převzali příklad z nápovědy |
+| Seznam – médium sum | zdroj přesně search.seznam.cz a médium přesně sum | nevysvětlené médium zvlášť |
+| Seznam – partnerské kanály | médium přesně seznam_distribuce | jen pro partnerské weby; kampaň rozliší aifunkce, asistent a další |
+| Seznam – pošta | zdroj přesně email.seznam.cz | webová pošta mimo organické vyhledávání |
+
+Ve vlastní skupině rozhoduje první odpovídající kanál. Nové kanály pro Seznam proto dejte před všechny jiné kanály, které by mohly stejné relace zachytit. U našich relací ppd, sum a email.seznam.cz / referral to znamená i před organické vyhledávání; u partnerského média seznam_distribuce zařazení z vlastních dat neznáme. Kanál níž v pořadí přijde jen o relace, které už splnily definici některého kanálu nad ním.
+
+Postup a jeho omezení vycházejí z nápovědy GA4:
+
+<Stepper
+  steps={[
+    {
+      title: "Vytvořte kopii existující skupiny",
+      desc: "Potřebujete roli Editor nebo vyšší na úrovni služby. Nová vlastní skupina vzniká zkopírováním existující skupiny.",
+    },
+    {
+      title: "Přidejte kanály pro Seznam",
+      desc: "Pravidla mohou využívat ID a název kampaně, výchozí skupinu kanálů, ruční obsah reklamy, médium, zdroj a platformu zdroje. Klíčové slovo (utm_term) mezi dostupnými poli není.",
+    },
+    {
+      title: "Seřaďte kanály podle první shody",
+      desc: "Kanály pro Seznam dejte před všechny kanály, které by stejné relace zachytily. U našich relací s médii ppd a sum a u webové pošty to znamená i před organické vyhledávání.",
+    },
+    {
+      title: "Ověřte možnosti zpětného použití",
+      desc: "V podporovaných přehledech lze skupinu použít zpětně na dostupná data. Pro publika a primární skupinu platí jiný režim; omezení jsou rozepsaná pod postupem.",
+    },
+  ]}
+/>
+
+### Kde lze vlastní skupinu kanálů použít zpětně
+
+- Nová definice se uplatní na dostupná data v podporovaných přehledech, segmentech a průzkumech.
+- V přehledu cest ke klíčovým událostem vlastní skupinu použít nelze.
+- Změny publik se zpětně neuplatní. Změna definice primární skupiny platí pro budoucí data.
+
+V našem exportu přes GA4 Data API jsou hodnoty ručního klíčového slova v dimenzi `sessionManualTerm`. Jejich dostupnost v konkrétním průzkumu či vlastním přehledu jsem v rozhraní neověřoval. Stejně tak API export zachycuje médium sum od července 2025, ale neslibuji, že stejnou historii uvidíte v každé obrazovce GA4.
+
+## <span class="hl">Časté chyby</span> při měření Seznamu — <strong>pět zkreslení v GA4</strong>
+
+<MistakeGrid>
+  <Mistake num="01" title="Brát celý kanál organického vyhledávání jako výsledky Seznamu nebo AI" fix="Z kanálu organického vyhledávání podíl souhrnů ani jiných prvků vyhledávání nevyčtete.">
+  V našem exportu zahrnoval kanál organického vyhledávání vedle seznam / organic také email.seznam.cz / referral a média ppd a sum. Kombinace seznam / cpc patřila do placeného vyhledávání.
+  </Mistake>
+
+  <Mistake num="02" title="Považovat ppd za signál AI" fix="Zkontrolujte název kampaně; firmy.cz s číslem provozovny odpovídá příkladu šablony Firmy.cz.">
+  Médium ppd je hodnota z příkladu šablony v nápovědě Firmy.cz. Parametry jsou volitelné, takže samy původ prokliku nedokazují.
+  </Mistake>
+
+  <Mistake num="03" title="Přičíst sum k návštěvám z AI" fix="Veďte ho zvlášť, dokud Seznam jeho význam nepopíše.">
+  Vysvětlení média sum jsem v prověřené nápovědě nenašel a z časové řady se vyvodit nedá.
+  </Mistake>
+
+  <Mistake num="04" title="Nechat webovou poštu v organickém vyhledávání" fix="Oddělte zdroj email.seznam.cz vlastním kanálem.">
+  V našich datech měl zdroj email.seznam.cz za září až listopad 2026 víc nákupů než seznam / organic.
+  </Mistake>
+
+  <Mistake num="05" title="Měnit šablonu Firmy.cz bez kontroly dat" fix="První dny po změně zkontrolujte, co do GA4 přichází.">
+  Nápověda Firmy.cz doporučuje podobu URL dobře promyslet a po nasazení ji testovat.
+  </Mistake>
+</MistakeGrid>
+
+## <span class="hl">Seznam v GA4</span> — <strong>ppd ani sum samy nedokládají návštěvu z AI</strong>
+
+- **V našem exportu nebyl v kanálu AI Assistant žádný zdroj obsahující „seznam“;** všechny skutečné návštěvy ze Seznam AI tím ale neumíme identifikovat.
+- **Médium ppd odpovídá šabloně Firmy.cz, médium sum zůstává nevysvětlené.** Ani jedno nedokládá návštěvu ze Seznam AI.
+- **Parametry pro AI funkce Seznam popisuje pro partnerské weby** (médium seznam_distribuce, kampaň aifunkce nebo asistent) a jen se zachovanými parametry v URL. Ostatní weby si Seznam rozdělí vlastní skupinou kanálů.
+
+## <span class="hl">Audit AI viditelnosti</span> — <strong>i pro český trh se Seznamem</strong>
+
+**Chcete ověřit připravenost webu pro Seznam AI?** Objednejte si [Audit AI viditelnosti](/audit/) za 3 600 Kč bez DPH. Audit mimo jiné kontroluje přístup robota Seznam-Extended a správnost firemních údajů na Firmy.cz. Viditelnost v Seznam AI ověřuje ručně na vzorku dotazů. Měření návštěvnosti v GA4 audit neobsahuje.
