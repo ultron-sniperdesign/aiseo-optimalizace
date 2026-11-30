@@ -1973,3 +1973,20 @@ předmětu) → „SEO pro Seznam.cz a Google sdílí doporučení…“ · H2 �
 přístupu k obsahu má větší smysl u těžko nahraditelných dat a odborných textů…“ · H2 „Časté chyby — čeho se vyvarovat“ →
 „Chyby při zpoplatnění AI robotů — neplánujte příjem z neověřených výnosů“ · „Cloudflare je Merchant of Record“ → „Cloudflare
 zajišťuje prodej a platby v roli Merchant of Record“.
+
+## 2026-11-30 · `jak-vypnout-gemini-v-telefonu` (nový článek)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v74, beze změny |
+| Mechanický checker | v draftu i po všech opravách **0 nálezů**; konečná verze 2 270 slov (včetně frontmatteru a komponent), 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 2 blockery (zbytky věcných nálezů kola 1 ve shrnutí a ve vlastnosti `fix`), 6 varování a 1 tip, vše přijato (úvod bez opakování `answer`, sekce o návratu k Asistentovi až za praktickou tabulkou, podmínka zamčeného telefonu pod tabulkou, číslované postupy Historie a Konektorů, sebestačné FAQ 2 a 6, CTA bez žargonu, H2 tabulky s pojmem Gemini) |
+| Závěrečný audit | C5b: všech 11 oprav kola 1 obstálo, nové části bez nového blockeru |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — nálezy se týkaly stavby odstavců, opakované atribuce a srozumitelnosti CTA, ne hlídaných výrazů |
+
+**Opraveno:** „Na wireframu homepage s deseti anotacemi“ (žargon pro uživatele telefonu) → „návrh hlavní stránky webu s deseti
+vysvětlivkami“ · „Řešíte Gemini z druhé strany“ → „Provozujete také web nebo e-shop…?“ · H2 „Pět možností z nápovědy“ (bez
+pojmu) → „Vypnutí Gemini — pět možností podle toho, co chcete změnit“ · čtyři atribuce v jednom odstavci o výchozím asistentovi
+→ jedna úvodní a jedna závěrečná („Jde o popis dokumentace; stav na vašem telefonu jsem neověřoval.“) · „Pro odpojení pak uvádí
+vyhledání aplikace, ikonu možností a Odpojit a dokončení podle pokynů“ (řetězení podstatných jmen) → číslovaný postup.
