@@ -2076,3 +2076,21 @@ strukturovaná data“.
 publikované články, ani jestli … data neukazují“ (dvojí zápor) → dvě věty · „Míra prokliku zbytku do součtu“ → „Míra prokliku
 vypočtená z rozdílu součtů“.
 
+
+## 2026-11-30 · `blokovat-ai-odpovedi-gsc` (refresh)
+
+| Průchod | Výsledek |
+|---|---|
+| Verze slovníku | v75, beze změny |
+| Mechanický checker | draft refreshe 2 nálezy („Přehledech od AI“ → jednotné číslo, anglické „Publisher“ v textu odkazu → český text s originálním názvem v závorce), po opravách a po všech kolech **0 nálezů**, 276 pravidel |
+| Nezávislý jazykový audit | kolo 2 (Codex): 3 blocker (nedotažené opravy kola 1: H2 a karta k CMA, „i o preferované zdroje“ v rozhodovací tabulce, rozsah v `answer`, `description` a úvodu), 6 varování, vše přijato; třetí navržený H2 upraven, aby se nekryl span se shrnutím |
+| Závěrečný audit | C5b: 12 ze 14 oprav kola 1 obstálo, 2 doopraveny přesně podle návrhu (protokol u předpony URL, územní podmínka CMA ve FAQ 4) |
+| LLM průchod ze skillu | externí volání gpt-5.4 se nepoužívá (OpenAI API vypnuté rozhodnutím z 30. 10. 2026); náhradou nezávislý jazykový audit kola 2 |
+| Nová pravidla | **žádné** — vady byly ve stavbě vět a v pořadí vysvětlení, ne ve slovníku |
+
+**Opraveno:** „jejich srovnání samo samostatný dopad … neurčí“ → „Jejich srovnání samo neurčí, jak se odhlášení projevilo
+na návštěvách a tržbách“ · hodnotící věty bez informace („je pořád víc než dojem“, „Filtr výše je nejdál, kam se dá dojít…“)
+vypuštěny · výčet navázaný na „webům“, který jmenoval obsah a obchodní modely → „webům, které prodávají samotné informace,
+například formou předplatného nebo licencí k obsahu“ · „ukotvení“ vysvětleno před prvním použitím v tabulce · předpoklady
+kombinací s Google-Extended z jednoho souvětí do tří vět · CTA „Pokud je pro vás hlavní problém právě to, že…“ rozděleno
+do tří odstavců podle účelu.

@@ -1,35 +1,39 @@
 ---
-title: "Blokovat AI odpovědi Googlu? Přepínač a co neumí"
-description: "V Search Console je nastavení pro odhlášení webu z generativních funkcí Googlu. Co přesně dělá, čeho se netýká a komu může dávat smysl se odhlásit."
-answer: "Nastavení generativní AI ve vyhledávání (Search generative AI control) je v Search Console přepínač na úrovni celého vlastnictví. Rozhoduje, jestli se obsah smí objevovat v AI Overviews, AI Mode a generativních funkcích Discoveru. Podle Googlu se nepoužije jako signál hodnocení ani zařazení v ostatních částech vyhledávání a netýká se trénování modelů."
+title: "Odhlásit web z AI odpovědí Googlu? Ovládání v Search Console a jeho hranice"
+seoTitle: "Odhlásit web z Přehledu od AI: ovládání v Search Console"
+description: "Odhlásit web z Přehledu od AI: co řídí Search Console, jak funguje dědění mezi službami a proč nastavení nemění Merchant Center ani Google Ads."
+answer: "Ovládání generativní AI ve Vyhledávání je nastavení v Search Console pro zahrnutí či vyloučení odkazů a obsahu v Přehledu od AI, režimu AI a generativních funkcích Objevit. Výsledný rozsah určuje nastavení služeb včetně dědění a ručních výjimek. Nastavení nemění účast v Merchant Center ani Google Ads a neřeší trénink modelů."
 slug: "blokovat-ai-odpovedi-gsc"
 category: "analysis"
 tags:
   - "ai-platformy"
   - "strategie"
 published: "2026-07-18"
-updated: "2026-07-31"
+updated: "2026-11-30"
 hub: "AIPREHLED"
 keywords:
+  - "odhlásit web z přehledu od ai"
+  - "ovládání generativní ai ve vyhledávání"
+  - "search generative ai control"
   - "blokovat ai odpovědi"
-  - "odhlásit web z ai overviews"
   - "search console přepínač ai"
   - "opt out ai google"
+  - "google-extended"
   - "vypnout ai overviews web"
 variant: "rich"
 faq:
-  - q: "Co ten přepínač v Search Console dělá?"
-    a: "Je to nastavení pro celý web, kterým majitel rozhodne, jestli se jeho web smí objevovat v generativních funkcích Googlu a sloužit jako podklad pro jejich odpovědi — tedy v AI Overviews, AI Mode i v AI Overviews v Discoveru. Google uvádí, že odhlášený web z těchto funkcí nedostane návštěvy ani zobrazení."
-  - q: "Mám ho už ve svém účtu?"
-    a: "Možná ano. Zpočátku se objevil u části britských webů a podle dostupných hlášení už není omezený jen na Británii. Nápověda Googlu ale pořád mluví o části majitelů webů, takže jde o nasazování po dávkách. Jediný spolehlivý způsob je podívat se do nastavení svého vlastnictví v Search Console."
-  - q: "Uškodí odhlášení mému běžnému hodnocení ve vyhledávání?"
-    a: "Podle Googlu ne. V nápovědě uvádí, že se toto nastavení nepoužije jako signál hodnocení ani zařazení v ostatních částech vyhledávání. To je ale vyjádření dodavatele o vlastním produktu, ne nezávisle ověřená záruka dopadu. Pozor také na to, že mezi dotčené funkce Google řadí i generativní funkce v Discoveru."
+  - q: "Co ovládání generativní AI v Search Console dělá?"
+    a: "Ovládání generativní AI ve Vyhledávání podle Googlu řídí zobrazení obsahu a jeho použití jako podkladu pro odpovědi v Přehledu od AI, režimu AI a generativních funkcích Objevit. Z účinně vyloučeného rozsahu služby odkazy ani obsah v těchto funkcích nemají získávat zobrazení ani návštěvy. Účast v Merchant Center a Google Ads nastavení nemění a podobný obsah jiných webů zůstává."
+  - q: "Mám ovládání generativní AI už v Search Console?"
+    a: "Podle Googlu je ovládání od 31. 8. 2026 dostupné pro všechny weby po celém světě; dřív ho testoval jen u části britských webů. Základní výchozí volbou je zahrnutí webu, služba s nadřazenou službou ale ve výchozím stavu nastavení dědí. Jak ovládání vypadá v rozhraní Search Console, jsem pro tento článek neověřoval."
+  - q: "Uškodí odhlášení mému hodnocení ve vyhledávání?"
+    a: "Ovládání generativní AI v Search Console se podle Googlu nepoužívá jako signál hodnocení ani zahrnutí v ostatních částech Vyhledávání. Jde o tvrzení Googlu o vlastním produktu. Vyloučený web ale ztrácí způsobilost být preferovaným zdrojem v Přehledu od AI a režimu AI; u Hlavních událostí dokumentace podmínku zahrnutí v tomto ovládání nestanoví."
   - q: "Můžu odhlásit jen část webu?"
-    a: "Zatím ne. Ovládání je na úrovni celého vlastnictví a možnost odhlásit jednotlivé stránky Google neoznámil. Prakticky to znamená všechno nebo nic: nejde si nechat sekce, které z AI odpovědí těží, a odhlásit jen ty ostatní."
+    a: "Část webu lze vyloučit přes podřízenou službu v Search Console, například službu s předponou URL pro adresář blogu; její vlastník může nastavit vlastní volbu. Předpona platí jen pro daný protokol a hostitele. Ovládání jedné URL nápověda nepopisuje; text stránky omezí nosnippet, max-snippet nebo data-nosnippet. CMA od 3. 3. 2027 požaduje ovládání ukotvení po stránkách pro výstupy uživatelům ve Spojeném království."
   - q: "Je to totéž jako nosnippet nebo robots.txt?"
-    a: "Není. Direktivy jako nosnippet a data-nosnippet omezují, jaký obsah smí Google z dané stránky nebo jejího bloku použít ve výstupech vyhledávání. Pravidlo v robots.txt řídí, jestli konkrétní robot smí obsah vůbec procházet. Přepínač v Search Console je samostatná úroveň: rozhoduje o zapojení celého vlastnictví do generativních funkcí. A ani jeden z nich neřeší trénování modelů — na to má Google samostatné pravidlo Google-Extended."
+    a: "Ovládání v Search Console, direktivy a robots.txt řeší každé něco jiného. Ovládání rozhoduje o zahrnutí rozsahu služby do AI funkcí Vyhledávání. Pravidla nosnippet a max-snippet omezují úryvky stránky a podle Googlu umožní vyloučit obsah jako přímý vstup pro Přehled od AI a režim AI, data-nosnippet omezí pasáž. Pravidla pro Google-Extended omezují trénink a ukotvení v některých AI produktech Googlu."
   - q: "Komu může odhlášení dávat smysl?"
-    a: "Nejspíš webům, jejichž produktem je samotná informace — placený obsah, předplatné nebo obsah, který se licencuje. I tam jde ale o obchodní rozhodnutí, ne technické. Pro weby, které něco prodávají a mají z AI odpovědí návštěvy, které konvertují, znamená vypnutí ztrátu tohoto kanálu, kterou je potřeba poměřit s tím, co si od odhlášení slibujete."
+    a: "Odhlášení z AI funkcí Vyhledávání Google může dávat smysl webům, které prodávají samotné informace, například formou předplatného nebo licencí k obsahu. Přínos odhlášení je potřeba poměřit se ztrátou zobrazení a návštěv z odkazů a obsahu ve skutečně vyloučeném rozsahu, jakmile se změna projeví. Účast v Merchant Center a Google Ads nastavení nemění."
 ---
 
 import Insight from "~/components/blocks/Insight.astro";
@@ -37,95 +41,108 @@ import CompareTable from "~/components/blocks/CompareTable.astro";
 import MistakeGrid from "~/components/blocks/MistakeGrid.astro";
 import Mistake from "~/components/blocks/Mistake.astro";
 
-**Nastavení generativní AI ve vyhledávání je v Search Console přepínač na úrovni celého vlastnictví, kterým majitel rozhodne, jestli se jeho obsah smí objevovat v generativních funkcích Googlu.** Podle Googlu se nepoužije jako signál hodnocení mimo tyto funkce a netýká se trénování modelů. Nasazuje se postupně.
+Odhlásit odkazy a obsah webu z [Přehledu od AI](/prehled-od-ai/), režimu AI a generativních funkcí Objevit jde od 31. 8. 2026 u všech webů. Nastavuje se pro služby, tedy vymezené rozsahy webu v Search Console. Služby mohou nastavení dědit nebo mít vlastní volbu, takže vyloučení domény nemusí zahrnout všechny části webu. Změna se obvykle projeví za několik dní, u části obsahu později. Účast v Merchant Center a Google Ads nastavení nemění.
 
-Nejpraktičtější informace hned na začátek: přepínač **není teoretický, existuje**. Zpočátku se objevil u části britských webů a podle dostupných hlášení už není omezený jen na Británii. Nápověda Googlu ale pořád mluví o části majitelů webů, takže se nasazuje po dávkách — podívejte se do nastavení svého vlastnictví, jestli ho tam už máte.
+Technicky je to jednoduché, obchodně ne: z vyloučeného rozsahu pak v těchto funkcích nemají přibývat zobrazení ani návštěvy a obsah podobný vašemu tam dál může být z jiných webů. Článek shrnuje, co ovládání dělá, kde má hranice, jak souvisí s britským rozhodnutím úřadu CMA a podle čeho se rozhodovat. Stav k 30. 11. 2026.
 
-<Insight tone="signal" icon="↻" label="Aktualizováno 31. 7. 2026">
-V první verzi tohohle článku z 18. července stálo, že Google přepínač „chystá“ a testuje ho jen ve Velké Británii. To bylo zastaralé už při vydání: nastavení bylo spuštěné 3. června 2026 a mezitím se rozšířilo dál. Doplnili jsme také dvě věci, které v článku úplně chyběly — že se přepínač **netýká trénování modelů** a **proč vůbec vznikl**.
+<Insight tone="signal" icon="↻" label="Aktualizováno 30. 11. 2026">
+Verze z 31. 7. psala, že se nastavení nasazuje po dávkách a že je to jeden vypínač pro celé vlastnictví. Obojí už neplatí: od 31. 8. 2026 ho mají všechny weby a nastavuje se po službách s děděním. Doplnili jsme plné znění britského rozhodnutí, preferované zdroje a novou dokumentaci Googlu z 24. 11. 2026.
 </Insight>
 
-## Co přepínač podle Googlu dělá
+## <span class="hl">Ovládání generativní AI</span> — <strong>řídí zobrazení a použití obsahu v odpovědích</strong>
 
-Nastavení má v nápovědě Search Console vlastní název — **Search generative AI control** — a rozhoduje, jestli se stránky smí objevovat v generativních funkcích vyhledávání a sloužit jako podklad pro jejich odpovědi: v AI Overviews, v AI Mode a v generativních funkcích Discoveru.
+Česká nápověda Search Console mu říká **ovládání generativní AI ve Vyhledávání**, anglická *Search generative AI control*. Týká se Přehledu od AI, režimu AI a generativních funkcí ve feedu Objevit. Ukotvení znamená dohledání aktuálních informací ve vyhledávacím indexu při tvorbě odpovědi. Nápověda popisuje tři volby, které lze u každé služby v Search Console nastavit:
 
-Čtyři věci z nápovědy stojí za zapamatování:
+| Volba | Co znamená | Kdy je výchozí |
+|---|---|---|
+| Zahrnout odkazy a obsah webu | obsah se může zobrazovat, být odkazovaný a sloužit k ukotvení AI odpovědí | pokud služba nemá nadřazenou službu; jinak je výchozí dědění |
+| Vyloučit odkazy a obsah webu | obsah ani odkazy z vyloučeného rozsahu se nezobrazí a nemají z těchto funkcí získávat zobrazení ani návštěvy | — |
+| Zdědit nastavení z nadřazené služby | služba přebírá nastavení nadřazené služby | pokud služba nadřazenou službu má |
 
-- **Odhlášený web nedostane z generativních funkcí návštěvy ani zobrazení.**
-- **Nastavení se podle Googlu nepoužije jako signál hodnocení ani zařazení** pro ostatní části vyhledávání. Mezi dotčené funkce ale Google řadí i generativní funkce v Discoveru.
-- Ovládání je **na úrovni celého vlastnictví** — jednotlivé stránky odhlásit nejde.
-- Změna se neprojeví okamžitě: obsah se z dotčených funkcí vyloučí **do jednoho až dvou dnů**, u části obsahu to podle nápovědy trvá déle.
+Co dál podle nápovědy platí pro vyloučení:
 
-Vedle přepínače Google zmiňuje i nové přehledy: zobrazení v generativních funkcích, které stránky se v AI odpovědích objevují a v jakých zemích, s tím, že další metriky mají přibývat. Co ty přehledy umí a co ne, rozebíráme v článku o [GSC AI reportu](/blog/gsc-ai-segmenty-mereni/).
+- **Obsah nebude vstupem pro AI odpovědi ani náhledy** v těchto funkcích. Obsah jiných webů, který může vypadat podobně, tam zůstane.
+- **Nepoužívá se jako signál hodnocení ani zahrnutí** v ostatních částech Vyhledávání a nepřepisuje účast v Merchant Center a Google Ads.
+- **Obsah může dál sloužit Vyhledávání jako celku**, například k tomu, aby systémy lépe rozuměly jazyku dotazů a stránek.
+- **Projeví se obvykle za několik dní:** podle nápovědy do jednoho až dvou dnů od aktivace, část obsahu kvůli mezipaměti a šíření později.
 
-<Insight tone="accent">
-Není to jemný nástroj, kterým si necháte sekce, co fungují, a odhlásíte zbytek. Je to jeden vypínač pro celé vlastnictví — a proto se nedá použít jako experiment. Možnost odhlásit jednotlivé stránky Google neoznámil.
+## <span class="hl">Dědění v Search Console</span> — <strong>podřízená služba může zvolit jinak</strong>
+
+Ovládání podle nápovědy není jeden vypínač pro celou doménu. Služba ponechaná v režimu dědění přebírá nastavení nejbližší nadřazené služby, která má dědění ručně vypnuté a vlastní volbu; když taková není, dědí ze služby typu Doména nejvyšší úrovně.
+
+Vlastník podřízené služby, například služby s předponou URL pro adresář `/blog/`, může pro její rozsah ručně zvolit zahrnutí, nebo vyloučení. Předpona URL v Search Console zahrnuje protokol, hostitele a cestu. Například služba pro adresář blogu na HTTPS bez `www` automaticky nepokrývá odpovídající adresy na HTTP ani na hostiteli s `www`. Prakticky to znamená, že **vyloučení u domény nezaručí vyloučení všech částí webu**: podřízená služba s ručně zvoleným zahrnutím může zůstat zahrnutá.
+
+<Insight tone="accent" label="Ovládání po stránkách nápověda nepopisuje">
+Nápověda dokumentuje ovládání podle rozsahu služby a jejích podstránek; samostatné ovládání pro jednu URL nepopisuje. Text konkrétní stránky omezí pravidla nosnippet a max-snippet, pasáž atribut data-nosnippet. CMA od 3. 3. 2027 požaduje ovládání ukotvení po stránkách pro výstupy uživatelům ve Spojeném království, viz níž.
 </Insight>
 
-## Čeho se přepínač netýká: trénování modelů
+## <span class="hl">Trénink modelů</span> — <strong>ovládání ho neřeší, na to je Google-Extended</strong>
 
-Tohle je nejčastější nedorozumění a v původní verzi článku chybělo úplně.
+Google v dokumentaci z 24. 11. 2026 rozlišuje dvě použití obsahu: **trénink** budoucích modelů a **ukotvení** odpovědí. Ovládání v Search Console se týká jen ukotvení a zobrazení v AI funkcích Vyhledávání. Trénink podle nápovědy neřeší.
 
-Nápověda Googlu k tomu nastavení říká výslovně, že **se netýká trénování AI**. Na omezení trénování modelů, které stojí za odpověďmi ve vyhledávání, slouží u Googlu jiný nástroj: `Google-Extended`. Není to samostatný soubor ani přepínač — je to jméno, na které se v robots.txt zapíše pravidlo. Robots.txt je tedy obecný mechanismus, kterým se dá řídit jak procházení, tak (přes tohle jméno) použití obsahu k trénování.
+Na omezení tréninku modelů, které stojí za AI funkcemi Vyhledávání, slouží jméno `Google-Extended` v souboru robots.txt. Podle Googlu omezuje trénink a ukotvení u některých komerčních AI produktů a nemá vliv na zahrnutí webu ve Vyhledávání. Čtyři kombinace z dokumentace popisují povolené použití obsahu, ne záruku zobrazení. Pro způsobilost ve Vyhledávání musí mít robot Googlebot k obsahu přístup a obsah nesmí být vyloučený z indexace. V Search Console rozhoduje výsledné nastavení daného rozsahu po započtení dědění a ručních výjimek.
 
-<Insight tone="warn" icon="⚠" label="Jedním přepínačem se ze všeho neodhlásíte">
-Odhlášení z generativních funkcí a odhlášení z trénování jsou **dvě různá rozhodnutí ve dvou různých nástrojích**. Kdo chce obojí, musí udělat obojí. A pozor: `Google-Extended` řeší jen Google — ostatní roboti mají vlastní pravidla, viz [robots.txt pro AI roboty](/blog/ai-crawler-robots-txt/).
-</Insight>
+| AI funkce Vyhledávání | Trénink a ukotvení řízené Google-Extended | Co nastavit |
+|---|---|---|
+| Povolit | Povolit | výsledné zahrnutí v Search Console; Google-Extended nezakazovat |
+| Vyloučit | Povolit | výsledné vyloučení v Search Console; Google-Extended nezakazovat |
+| Povolit | Omezit | výsledné zahrnutí v Search Console; Google-Extended zakázat |
+| Vyloučit | Omezit | výsledné vyloučení v Search Console; Google-Extended zakázat |
 
-## Proč přepínač vůbec vznikl
+`Google-Extended` řeší jen Google; ostatní roboti mají vlastní pravidla, viz [robots.txt pro AI roboty](/blog/ai-crawler-robots-txt/).
 
-Stojí za to vědět, odkud se vzal, protože to vypovídá o tom, jak pevná ta možnost je.
+## <span class="hl">Britské rozhodnutí CMA</span> — <strong>první povinnosti od 3. 12. 2026</strong>
 
-Třetího června 2026 — v den, kdy Google nastavení oznámil — vydal britský úřad pro hospodářskou soutěž CMA rozhodnutí, kterým Googlu jako subjektu se **strategickým postavením na trhu** uložil povinnosti vůči vydavatelům. Podle tiskové zprávy úřadu jde mimo jiné o to, že vydavatelé se budou moci odhlásit z využití svého obsahu pro AI funkce ve vyhledávání, že Google musí obsah v AI odpovědích **řádně uvádět s jasnými odkazy**, a že vydavatelé se budou moci odhlásit i z **dolaďování modelů**.
+Britský úřad pro hospodářskou soutěž CMA uložil Googlu 3. 6. 2026 povinnosti vůči vydavatelům (v originále *Publisher Conduct Requirement*). Google ve stejný den ovládání oznámil a nejdřív ho testoval u části britských webů. Oznámení pracuje s pojmem, který v originále zní *Search Content*: obsah vydavatelů, který Google získá Googlebotem nebo jiným robotem při procházení webu pro své vyhledávání. Povinnosti se týkají takového obsahu; plné znění mimo jiné požaduje:
 
-Google má na zavedení všech změn **devět měsíců** od toho rozhodnutí; úřad zároveň očekává, že podstatné části budou dostupné dřív.
+| Bod | Co CMA požaduje |
+|---|---|
+| 3 | ovládání, kterým vydavatel zabrání použití takového obsahu k tréninku i ukotvení, a to v AI funkcích vyhledávání i v širších AI službách Googlu |
+| 4 | u AI funkcí vyhledávání ovládání ukotvení po adresářích (a) a po stránkách (b) |
+| 7 | jasné a podrobné metriky zapojení uživatelů s takovým obsahem, pokud je použitý v AI funkcích vyhledávání |
+| 8 | přiměřené kroky k jasnému a přesnému připsání obsahu zdroji a k jeho snadnému otevření, se zohledněním uživatelského zážitku, vzhledu a rozmanitosti zdrojů; zveřejnit, jak to Google dělá a jak zajišťuje a měří faktickou přesnost |
+| 9 | nebránit vydavatelům v použití ovládání a netrestat je za něj, například horším řazením v ostatním vyhledávání |
+
+Povinnosti nabývají účinnosti šest měsíců po oznámení, tedy **3. 12. 2026**; ovládání po stránkách (bod 4.b) za devět měsíců, **3. 3. 2027**. Body 3 až 8 se podle oznámení vztahují na výstupy pro uživatele ve Spojeném království.
 
 <Insight tone="accent" icon="◆" label="Co z toho plyne pro český web">
-Povinnost platí v Británii, ne u nás. Prakticky ale Google technické ovládání nestaví zvlášť pro každý trh, takže se k českým webům dostává jako vedlejší efekt britské regulace. **Nárok na něj z toho ale neplyne** — kdyby Google rozsah zúžil, český vydavatel se nemá o co opřít.
-
-Stojí za povšimnutí i to, že britský požadavek zahrnuje odhlášení z dolaďování modelů, zatímco přepínač, který Google spustil, se tréninku výslovně netýká. Ty dvě věci se zatím nepřekrývají.
+U bodů 3 až 8 rozhoduje příjemce výstupu, ne původ webu: výstup pro uživatele ve Spojeném království může využívat i obsah českého webu. **Povinnost nabídnout stejné ovládání pro výstupy uživatelům v Česku z oznámení nevyvodíte.** Bod 9 se na územní omezení bodu 2 výslovně neodkazuje a jeho dosah tu neposuzuji. Ovládání v Search Console mají české weby proto, že ho Google 31. 8. 2026 spustil pro všechny weby. Dokumentaci k atribuci a faktické přesnosti Google zveřejnil 24. 11. 2026; co v ní stojí, shrnuje článek [jak Google vybírá zdroje pro Přehled od AI a režim AI](/blog/jak-google-vybira-zdroje-ai-odpovedi/).
 </Insight>
 
-## Jak se to liší od direktiv a robots.txt
+## <span class="hl">Ovládání, nosnippet a robots.txt</span> — <strong>každé řeší něco jiného</strong>
 
-To si lidé pletou nejčastěji, protože se všechno tváří jako „blokování AI“.
+Google ovládání v Search Console 21. 10. 2026 zařadil do dokumentace o tom, jak omezit, co se zobrazuje ve Vyhledávání, mezi ostatní existující možnosti. Liší se tím, co a v jakém rozsahu řídí:
 
 <CompareTable
-  leftLabel="Nástroj"
+  leftLabel="Co řídí"
   leftTone="accent"
-  rightLabel="Co řeší"
+  rightLabel="Rozsah"
   rightTone="accent"
   rows={[
-    { icon: "🚧", label: "robots.txt", left: "Přístup konkrétního robota", right: "Jestli konkrétní robot smí obsah procházet; není to alternativa k přepínači" },
-    { icon: "✂️", label: "nosnippet a spol.", left: "Použití obsahu ve výstupech vyhledávání", right: "Jaký obsah z dané stránky nebo jejího bloku smí Google použít; po stránce nebo bloku" },
-    { icon: "🔌", label: "Přepínač v Search Console", left: "Zapojení webu do generativních funkcí", right: "Jestli se web vůbec účastní; celé vlastnictví" },
-    { icon: "🧠", label: "Google-Extended", left: "Trénování modelů", right: "Jestli se obsah smí použít k trénování; zapisuje se do robots.txt a přepínač v Search Console tohle neřeší" },
+    { icon: "🔌", label: "Ovládání v Search Console", left: "Zobrazení a ukotvení v AI funkcích Vyhledávání", right: "Služba v Search Console, s děděním; trénink neřeší" },
+    { icon: "✂️", label: "nosnippet a max-snippet", left: "Úryvky stránky; podle Googlu i přímý vstup pro Přehled od AI a režim AI", right: "Stránka; platí i pro klasické výsledky" },
+    { icon: "🧩", label: "data-nosnippet", left: "Úryvek z jedné pasáže", right: "Pasáž na stránce" },
+    { icon: "🧠", label: "Google-Extended", left: "Trénink a ukotvení v některých AI produktech Googlu", right: "Pravidla pro Google-Extended v robots.txt; zahrnutí ve Vyhledávání nemění" },
+    { icon: "🚫", label: "noindex", left: "Zobrazení ve Vyhledávání včetně AI funkcí", right: "Stránka; vyřadí ji z Vyhledávání úplně" },
   ]}
 />
 
-Uživatelskou stranu — tedy jak si AI Overviews vypnout sám pro sebe — a práci s direktivami rozebírá [jak omezit AI Overviews](/blog/jak-vypnout-ai-overview/); blokaci na úrovni procházení [robots.txt pro AI roboty](/blog/ai-crawler-robots-txt/).
+Uživatelskou stranu, tedy jak se Přehledu od AI vyhnout při hledání, rozebírá [jak omezit Přehled od AI](/blog/jak-vypnout-ai-overview/). Jak se tyto možnosti liší od nastavení jiných platforem, porovnává článek [co vypne který opt-out](/blog/co-vypne-ktery-opt-out/).
 
-## Kde se to láme: přínos toho kanálu neumíte čistě změřit
+## <span class="hl">Před odhlášením</span> — <strong>co si ověřit v datech</strong>
 
-Dostupnost není ten hlavní problém. Hlavní problém je samotné rozhodnutí.
+Abyste odhlášení vyhodnotili, potřebujete vědět, kolik vám AI funkce přinášejí. Search Console k tomu má **přehled výkonu v generativní AI**, který Google sám doporučuje k odhadu dopadu změny nastavení. Google v nápovědě dokumentuje zobrazení odkazů na váš web v Přehledu od AI a režimu AI a členění po stránkách, zemích, datech a zařízeních; experimenty Search Labs přehled nezahrnuje a při nedostatku zobrazení nemusí být dostupný. Kliky ani tržby nápověda nepopisuje; nabídku metrik v rozhraní jsem neověřoval.
 
-Abyste odhlášení vyhodnotili, potřebovali byste vědět, kolik vám generativní funkce reálně přinášejí a co by odchod stál. Jenže jednotlivá místa s AI odpověďmi se z běžně dostupných dat oddělit nedají — Search Console je vykazuje souhrnně, jak rozebírá [měření AI Mode](/blog/mereni-ai-mode-limity/).
+Než se rozhodnete, zvažte ještě dvě věci:
+
+- **Preferované zdroje.** Preferovaným zdrojem může být podle dokumentace doména nebo subdoména, ne samostatný adresář. V Přehledu od AI a režimu AI může být její obsah jako preferovaný zvýrazněný uživatelům, kteří si zdroj vybrali, v jazycích a lokalitách, kde jsou tyto funkce dostupné, a jen pokud je web v ovládání zahrnutý. Vyloučení tuto způsobilost odebere; u Hlavních událostí dokumentace podmínku zahrnutí nestanoví.
+- **Návštěvy z asistentů obecně.** Na e-shopu MEGA DETAIL přišlo z AI nástrojů **1 867 návštěv za dvanáct měsíců** s konverzní mírou **3,5 procenta oproti 0,88 procenta** z organického vyhledávání. Jde o jeden e-shop, výchozí stav před optimalizací a o asistenty obecně, ne jen o Google; data jsou v [case study](/blog/case-study-megadetail-ai-navstevnost/).
 
 <Insight tone="warn">
-Prakticky to znamená, že byste **vypínali kanál, jehož přínos zatím neumíte spolehlivě změřit** — a po vypnutí byste neměli s čím srovnávat, protože zobrazení z těch funkcí prostě zmizí. Je to rozhodnutí, které se špatně dělá dopředu a ještě hůř vyhodnocuje zpětně.
-
-Neznamená to ale rezignovat. I bez čistého experimentu jde srovnat tři věci: **jaký podíl návštěv chodí z asistentů, jak se tihle lidé chovají oproti ostatním a jak citlivý je obsah, který chráníte.** To na rozhodnutí nestačí, ale je to výrazně víc než dojem.
+Po vyloučení nemají pro dotčený obsah přibývat nová zobrazení z těchto funkcí. Nápověda neuvádí, že by se tím smazala historická data; při nedostatku zobrazení ale přehled nemusí být dostupný. Výchozí data si proto uložte před změnou. Jejich srovnání samo neurčí, jak se odhlášení projevilo na návštěvách a tržbách.
 </Insight>
 
-## Co ukazuje jeden e-shopový příklad
-
-Naše vlastní čísla nejsou reprezentativní, ale ukazují směr. Na e-shopu MEGA DETAIL přišlo z AI nástrojů **1 867 návštěv za dvanáct měsíců** — objemově málo. Konverzní míra u nich byla **3,5 procenta oproti 0,88 procenta** z organického vyhledávání.
-
-Jde o jeden e-shop, výchozí stav před optimalizací a o návštěvy z asistentů obecně, ne konkrétně z Googlu; celá data jsou v [case study](/blog/case-study-megadetail-ai-navstevnost/). I tak z toho plyne otázka, kterou má smysl si položit: jakou hodnotu má pro vás kanál, který nosí málo lidí, ale s nadprůměrnou konverzí?
-
-## Rozhodovací filtr: pro koho to dává smysl
-
-Důvod k odhlášení existuje. Bez vašich čísel za vás nikdo nerozhodne, ale filtr se postavit dá — a je poměrně ostrý.
+## <span class="hl">Rozhodnutí o odhlášení</span> — <strong>porovnejte přínos s hodnotou návštěv</strong>
 
 <CompareTable
   leftLabel="Co to znamená pro rozhodnutí"
@@ -134,51 +151,50 @@ Důvod k odhlášení existuje. Bez vašich čísel za vás nikdo nerozhodne, al
   rightTone="accent"
   rows={[
     { icon: "📚", label: "Produktem je samotná informace", left: "Odhlášení má srozumitelnou logiku — dát shrnutí zdarma je jiná kalkulace než u e-shopu", right: "Kolik obsahu je opravdu vaše zboží, a ne jen marketing" },
-    { icon: "🛒", label: "Prodáváte zboží nebo služby", left: "Vypínáte celý kanál, ne jeho problematickou část", right: "Jestli z asistentů chodí konverze, ne jen návštěvy" },
-    { icon: "🤷", label: "Přínos neumíte ani rámcově odhadnout", left: "Nemáte z čeho dopad vyhodnotit — ani předem, ani zpětně", right: "Co ve svých datech o AI kanálu vůbec vidíte" },
+    { icon: "🛒", label: "Prodáváte zboží nebo služby", left: "Porovnejte přínos odhlášení s hodnotou návštěv a konverzí z AI funkcí", right: "Jestli z asistentů chodí konverze, ne jen návštěvy" },
+    { icon: "🗂️", label: "Citlivá je jen část webu", left: "Zvažte vyloučení jejího rozsahu přes podřízenou službu v Search Console", right: "Jestli má citlivá část vlastní službu v Search Console" },
+    { icon: "🤷", label: "Přínos neumíte ani rámcově odhadnout", left: "Bez uložených výchozích dat bude dopad změny obtížné posoudit", right: "Co ukazuje přehled výkonu v generativní AI" },
   ]}
 />
 
 I u prvního řádku jde o obchodní rozhodnutí, ne o technické nastavení.
 
-## Časté chyby
+## <span class="hl">Časté chyby</span> při odhlašování — <strong>co nastavení neudělá</strong>
 
 <MistakeGrid>
-  <Mistake num="01" title="Rozhodnout dřív, než máte přepínač i data">
-    Teoretické rozhodnutí bez vlastních čísel budete nejspíš přehodnocovat, až se přepínač objeví ve vašem vlastnictví.
+  <Mistake num="01" title="Vyloučit doménu a nehlídat podřízené služby" fix="Zkontrolujte nastavení podřízených služeb.">
+    Podřízená služba s ručně zvoleným zahrnutím může zůstat zahrnutá i po vyloučení domény; vlastní vyloučení naopak její rozsah ponechá vyloučený.
   </Mistake>
-  <Mistake num="02" title="Zaměňovat ho s direktivami">
-    nosnippet a data-nosnippet omezují, jaký obsah smí Google ze stránky použít ve výstupech vyhledávání; robots.txt řídí přístup robotů. Přepínač je samostatná úroveň.
+  <Mistake num="02" title="Čekat, že ovládání vyřadí web z tréninku" fix="Na trénink použijte Google-Extended v robots.txt.">
+    Ovládání v Search Console se podle nápovědy týká jen zobrazení a ukotvení v AI funkcích Vyhledávání.
   </Mistake>
-  <Mistake num="03" title="Odhlásit se ze strachu o hodnocení">
-    Google výslovně uvádí, že se nastavení nepoužije jako signál hodnocení mimo generativní funkce.
+  <Mistake num="03" title="Zaměňovat ovládání s direktivami" fix="Na stránky a pasáže použijte nosnippet, max-snippet nebo data-nosnippet.">
+    Ovládání platí pro službu, direktivy pro stránku nebo její část.
   </Mistake>
-  <Mistake num="04" title="Rozhodovat bez dat">
-    Když neumíte oddělit jednotlivé plochy, dopad čistě neověříte. Rámcový odhad z podílu a chování návštěv z asistentů ale udělat jde a je to víc než dojem.
+  <Mistake num="04" title="Odhlásit se ze strachu o hodnocení" fix="Rozhodujte podle přínosu AI funkcí, ne podle obavy z penalizace.">
+    Google uvádí, že ovládání není signálem hodnocení ani zahrnutí v ostatních částech Vyhledávání. Jde o tvrzení Googlu o vlastním produktu.
+  </Mistake>
+  <Mistake num="05" title="Rozhodovat bez dat" fix="Před změnou si stáhněte přehled výkonu v generativní AI.">
+    Před změnou si uložte výchozí data. Po projevení vyloučení nemají odkazy ani obsah ze skutečně vyloučeného rozsahu získávat nová zobrazení z příslušných AI funkcí Vyhledávání. Účast v Merchant Center a Google Ads nastavení nemění.
   </Mistake>
 </MistakeGrid>
 
-## Kde má tenhle článek hranice
+## <span class="hl">Hranice článku</span> — <strong>co z něj nevyvozovat</strong>
 
-**Nedává termíny dostupnosti pro Česko.** Devítiměsíční lhůta je povinnost vůči britskému úřadu, ne příslib pro ostatní trhy. Kdy přesně nastavení uvidí konkrétní český web, Google neuvedl.
+Článek vychází z dokumentace Googlu a oznámení CMA, ne z nezávislého testu. Rozhraní Search Console jsem neověřoval. Samostatné ovládání po jednotlivých stránkách pro výstupy uživatelům mimo Spojené království dodané zdroje neslibují. Obchodní přínos odhlášení je potřeba posoudit podle dat konkrétního webu.
 
-**Popis chování stojí na nápovědě Googlu, ne na nezávislém testu.** Že se odhlášení nepoužije jako signál hodnocení, tvrdí dodavatel o vlastním produktu. Nezávislé ověření k dispozici není a z povahy věci se dělá špatně.
+## <span class="hl">Odhlášení z AI funkcí</span> — <strong>shrnutí ve třech bodech</strong>
 
-**Britské rozhodnutí jsem četl jen v tiskové zprávě úřadu**, ne v plném znění. Některé přehledy k němu uvádějí i výslovný zákaz odvety vůči odhlášeným vydavatelům; v tiskové zprávě to není, takže to tady netvrdím.
-
-**Nerozhodne za vás.** Filtr výše je nejdál, kam se dá dojít bez znalosti vašich čísel.
-
-
-## Co si odnést
-
-Přepínač je reálná věc a postupně se nasazuje. Je to jeden vypínač pro celé vlastnictví — a netýká se trénování modelů, to je samostatné rozhodnutí.
-
-Podstatnější než mechanika je otázka, na kterou málokdo odpoví poctivě: **podle čeho byste se rozhodovali?** Přesné oddělení jednotlivých AI ploch dnes z běžně dostupných dat nejde a po vypnutí by nebylo s čím srovnávat. O to důležitější je udělat aspoň rámcový odhad — kolik lidí z asistentů chodí, co u vás dělají a jestli nakupují — než rozhodovat úplně naslepo.
-
-Hranice vede mezi weby, které chrání samotný obsah, a weby, které z návštěvy potřebují obchodní výsledek. Na které straně jste, víte líp než kdokoli jiný. Co vám ten kanál nese, ale zatím možná nevíte — a to se dá zjistit dřív, než se cokoli vypne.
+- **Ovládání mají od 31. 8. 2026 všechny weby.** Z účinně vyloučeného rozsahu služby se odkazy ani obsah v Přehledu od AI, režimu AI a generativních funkcích Objevit nemají zobrazovat ani sloužit k ukotvení; Merchant Center a Ads to nemění.
+- **Nastavuje se po službách s děděním, trénink neřeší.** Části webu vyloučíte přes podřízené služby. Pravidla nosnippet, max-snippet a data-nosnippet omezují úryvky a použití textu stránky nebo pasáže, nejsou totožná s vyloučením celé služby; trénink a ukotvení v dalších AI produktech Googlu omezuje Google-Extended.
+- **Rozhoduje přínos, ne technika.** Před změnou si projděte přehled výkonu v generativní AI a návštěvy z asistentů a výchozí data si uložte; jejich srovnání samo dopad na tržby neurčí.
 
 ---
 
-Pokud je pro vás hlavní problém právě to, že přínos návštěv z AI odpovědí neumíte z vlastních dat odhadnout, k rámcovému odhadu vám pomůže průběžné měření zmínek v AI odpovědích, zobrazení ze Search Console a návštěv a konverzí z GA4. Takové měření, **[Monitoring AI viditelnosti](/sluzby/monitoring-ai/)**, nabízíme zatím jen na poptávku. Samostatný přínos AI odpovědí Googlu ale takovým měřením neurčíme. Výchozí stav, tedy co o vás AI odpovědi říkají dnes a z jakých stránek čerpají, ukáže **[Audit AI viditelnosti](/audit/)** za 3 600 Kč bez DPH. Hotové vzory stránek najdete v [AI SEO Wireframe Packu](/pack/).
+Pro průběžné vyhodnocování nabízíme na poptávku **[Monitoring AI viditelnosti](/sluzby/monitoring-ai/)**. Spojuje sledování zmínek v AI odpovědích, zobrazení v Search Console a návštěv a konverzí v GA4. Samostatný přínos AI odpovědí Googlu tím neurčíme.
 
-*Zdroje: nápověda Google Search Console k nastavení generativní AI ve vyhledávání; oznámení Google „New opportunities, control and insights for website owners“ (3. 6. 2026); tisková zpráva britského úřadu CMA z téhož dne. Stav k 31. 7. 2026 — dostupnost se může měnit, článek budeme aktualizovat.*
+Výchozí stav — co o vás AI odpovědi říkají a z jakých stránek čerpají — zjistí **[Audit AI viditelnosti](/audit/)** za 3 600 Kč bez DPH. Získáte také prioritní seznam úprav pro svůj web.
+
+Pro vlastní úpravy najdete hotové vzory stránek v [AI SEO Wireframe Packu](/pack/).
+
+*Zdroje: nápověda Search Console — [Ovládání generativní AI ve Vyhledávání](https://support.google.com/webmasters/answer/16908024?hl=cs), [Přehled výkonu v generativní AI](https://support.google.com/webmasters/answer/16984139?hl=cs); Google Search Central — [Control how your content is used for generative AI at Google](https://developers.google.com/search/docs/fundamentals/gen-ai-controls) (24. 11. 2026), [Control what you share with Google Search](https://developers.google.com/search/docs/crawling-indexing/control-what-you-share) (21. 10. 2026), [Preferred sources](https://developers.google.com/search/docs/appearance/preferred-sources) (18. 9. 2026); blog Googlu [New opportunities, control and insights for website owners](https://blog.google/products-and-platforms/products/search/new-opportunities-control-and-insights-for-website-owners/) (3. 6. 2026, aktualizace 31. 8. 2026); [oznámení CMA o povinnostech vůči vydavatelům](https://assets.publishing.service.gov.uk/media/6a1ec73a59fb7a60f827f64e/Publisher_CR_Notice.pdf) (3. 6. 2026). Stav k 30. 11. 2026.*
