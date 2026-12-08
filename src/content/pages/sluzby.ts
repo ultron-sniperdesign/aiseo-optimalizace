@@ -83,7 +83,7 @@ export const steps = {
       num: "01",
       meta: "Audit · pevná cena",
       title: "Zjistíme, kde ztrácíte",
-      desc: "Projdeme techniku i obsah webu a nad výsledky proběhne meeting (30–60 minut). Řekneme si, jaký je ideální další krok, jaký bude mít dopad a jak implementaci naplánovat — i co zvládnete sami. [Co audit kontroluje](/blog/ai-seo-audit/)",
+      desc: "Projdeme techniku i obsah webu a nad výsledky proběhne online konzultace na 30 minut. Řekneme si, jaký je ideální další krok, jaký bude mít dopad a jak implementaci naplánovat — i co zvládnete sami. [Co audit kontroluje](/blog/ai-seo-audit/)",
       priceHtml: "<b>3 600 Kč</b> <i>· bez DPH · pevná cena</i>",
       cta: { label: "Objednat audit", href: "/audit/", gold: true },
     },
@@ -328,7 +328,7 @@ export const offer = {
   items: [
     "Rozbor techniky i obsahu vašeho webu",
     "Vyhodnocení: co vás u AI brzdí a co má největší dopad",
-    "Meeting 30–60 minut: ideální další krok, jeho dopad a plán implementace",
+    "Online konzultace na 30 minut: ideální další krok, jeho dopad a plán implementace",
     "Výstup do 5 pracovních dní",
   ],
   price: "3 600 Kč",

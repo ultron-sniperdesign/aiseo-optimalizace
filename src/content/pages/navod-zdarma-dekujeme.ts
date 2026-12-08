@@ -56,7 +56,7 @@ export const tiers: PricingTier[] = [
     featured: true,
     pill: "★&nbsp;To nejlepší",
     title: "Audit AI&nbsp;viditelnosti od Sniper Design",
-    body: "Získáte přesný plán, co změnit na&nbsp;každé stránce, aby vás AI začala doporučovat zákazníkům. Víte, co AI hledá u&nbsp;vašeho oboru, kde má konkurence díry a&nbsp;jak ji předběhnout. Plus meeting 30&ndash;60 minut.",
+    body: "Získáte přesný plán, co změnit na&nbsp;každé stránce, aby vás AI začala doporučovat zákazníkům. Víte, co AI hledá u&nbsp;vašeho oboru, kde má konkurence díry a&nbsp;jak ji předběhnout. Plus online konzultace na&nbsp;30&nbsp;minut.",
     chip: "✓ Postavili jsme 600+ e‑shopů na Upgates a Shoptet",
     price: "3&nbsp;600&nbsp;Kč",
     priceNote: "jednorázově, bez DPH",

@@ -236,8 +236,8 @@ export const services = {
       num: "02",
       titleHtml: "Audit AI&nbsp;viditelnosti s&nbsp;cenou předem",
       descHtml:
-        "Viditelnost v&nbsp;AI dnes, technika, obsah a&nbsp;důvěryhodnost webu. Dostanete prioritní seznam úprav s&nbsp;odhadem dopadu a&nbsp;meeting 30&ndash;60 minut, kde ho projdeme spolu. Cena i&nbsp;termín předem.",
-      metaHtml: "3&nbsp;600&nbsp;Kč bez DPH &middot; výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;úhrady",
+        "Viditelnost v&nbsp;AI dnes, technika, obsah a&nbsp;důvěryhodnost webu. Dostanete prioritní seznam úprav s&nbsp;odhadem dopadu a&nbsp;online konzultaci na&nbsp;30&nbsp;minut, kde ho projdeme spolu. Cena i&nbsp;termín předem.",
+      metaHtml: "3&nbsp;600&nbsp;Kč bez DPH &middot; výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;předání přístupů do&nbsp;Search Console a&nbsp;Analytics",
     },
     {
       href: "https://www.sniperdesign.cz/upgates-moduly",

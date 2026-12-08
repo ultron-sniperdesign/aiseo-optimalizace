@@ -109,7 +109,7 @@ export const deliverables: TileItem[] = [
   },
   {
     num: 3,
-    title: "meeting 1:1 (30&ndash;60 minut)",
+    title: "Online konzultaci 1:1 na&nbsp;30&nbsp;minut",
     body: "Nálezy s&nbsp;vámi projdeme na&nbsp;online konzultaci. Vysvětlíme priority, odpovíme na&nbsp;otázky a&nbsp;pomůžeme vám rozhodnout, co řešit jako první.",
   },
 ];
@@ -136,7 +136,7 @@ export const auditCard = {
   title: "Audit AI&nbsp;viditelnosti od Sniper Design",
   bodies: [
     "Projdeme váš konkrétní web a&nbsp;připravíme prioritní plán úprav pro AI&nbsp;SEO. Zaměříme se na&nbsp;techniku, obsah a&nbsp;důvěryhodnost &mdash; tedy na&nbsp;oblasti, které rozhodují, jestli AI systémy stránkám rozumí, mají z&nbsp;čeho citovat a&nbsp;mají důvod váš web doporučit.",
-    "Součástí je <strong>meeting 1:1 (30&ndash;60 minut)</strong>, kde projdeme hlavní nálezy, vysvětlíme priority a&nbsp;doporučíme další postup pro váš tým, copywritera nebo vývojáře.",
+    "Součástí je <strong>online konzultace 1:1 na&nbsp;30&nbsp;minut</strong>, kde projdeme hlavní nálezy, vysvětlíme priority a&nbsp;doporučíme další postup pro váš tým, copywritera nebo vývojáře.",
   ],
   chip: "✓ Stejný tým, který vytvořil Pack &mdash; Sniper Design",
   priceMain: "3&nbsp;600&nbsp;Kč",

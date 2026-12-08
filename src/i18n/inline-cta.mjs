@@ -36,7 +36,7 @@ export const INLINE_CTA = {
     text:
       "Projdeme váš konkrétní web ve čtyřech vrstvách — viditelnost v AI dnes, technika, obsah, důvěryhodnost — " +
       "a dostanete prioritní seznam úprav. U každé uvidíte dopad i náročnost, takže víte, " +
-      "co řešit první. Výstup do 5 pracovních dní od úhrady a meeting 30–60 minut nad výsledky.",
+      "co řešit první. Výstup do 5 pracovních dní od předání přístupů do Search Console a Analytics, k tomu online konzultace na 30 minut nad výsledky.",
     linkText: "Získat audit",
     href: "/audit/",
   },

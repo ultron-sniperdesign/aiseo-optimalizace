@@ -183,7 +183,7 @@ export const upsellTiers: PricingTier[] = [
     featured: true,
     pill: "★&nbsp;To nejlepší",
     title: "Audit AI&nbsp;viditelnosti od Sniper Design",
-    body: "Získáte přesný plán, co změnit na každé stránce, aby vás AI začala doporučovat zákazníkům. Víte, co AI hledá u vašeho oboru, kde má konkurence díry a jak ji předběhnout. Plus meeting 30–60 minut. Výstup do 5 pracovních dní od úhrady.",
+    body: "Získáte přesný plán, co změnit na každé stránce, aby vás AI začala doporučovat zákazníkům. Víte, co AI hledá u vašeho oboru, kde má konkurence díry a jak ji předběhnout. Plus online konzultace na 30 minut. Výstup do 5 pracovních dní od předání přístupů do Search Console a Analytics.",
     chip: "✓ 600+ klientů od roku 2016, převážně e-shopy na Upgates a Shoptetu",
     price: "3&nbsp;600&nbsp;Kč",
     priceNote: "jednorázově, bez DPH (4 356 Kč s DPH)",
@@ -230,7 +230,7 @@ export const faq: FaqItem[] = [
   },
   {
     q: "Co když chci, ať to za mě uděláte vy?",
-    a: "Sniper Design nabízí [Audit AI viditelnosti](/audit/) za 3 600 Kč. Projdeme váš web ve čtyřech vrstvách (viditelnost v AI dnes, technika, obsah, důvěryhodnost), dáme vám prioritní seznam úprav a meeting 30–60 minut. Výstup do 5 pracovních dní od úhrady.",
+    a: "Sniper Design nabízí [Audit AI viditelnosti](/audit/) za 3 600 Kč. Projdeme váš web ve čtyřech vrstvách (viditelnost v AI dnes, technika, obsah, důvěryhodnost), dáme vám prioritní seznam úprav a online konzultaci na 30 minut nad výsledky. Výstup do 5 pracovních dní od předání přístupů do Search Console a Analytics.",
   },
 ];
 

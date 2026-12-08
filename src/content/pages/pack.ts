@@ -447,7 +447,7 @@ export const decision = {
     {
       need: "Konkrétní doporučení pro&nbsp;<strong>můj web</strong> od&nbsp;specialisty",
       choice:
-        '<a href="/audit/" class="pack-decision__link">Audit AI&nbsp;viditelnosti</a> &mdash; prioritní seznam + meeting 30&ndash;60&nbsp;minut',
+        '<a href="/audit/" class="pack-decision__link">Audit AI&nbsp;viditelnosti</a>: prioritní seznam + online konzultace na&nbsp;30&nbsp;minut',
       price: "<strong>3&nbsp;600&nbsp;Kč</strong><br /><small>bez DPH</small>",
       featured: false,
     },

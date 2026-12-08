@@ -59,7 +59,7 @@ export const steps: NumberedStep[] = [
   {
     num: 5,
     html:
-      "<strong>Projdeme plán společně.</strong> Na&nbsp;online meetingu (30&ndash;60 minut) vysvětlíme nálezy, odpovíme na&nbsp;otázky a&nbsp;srovnáme pořadí prací. Po hovoru víte, co změnit jako první a&nbsp;jak implementaci předat dál.",
+      "<strong>Projdeme plán společně.</strong> Na&nbsp;30minutové online konzultaci vysvětlíme nálezy, odpovíme na&nbsp;otázky a&nbsp;srovnáme pořadí prací. Po hovoru víte, co změnit jako první a&nbsp;jak implementaci předat dál.",
   },
 ];
 
