@@ -26,7 +26,7 @@ import type { FaqItem } from "~/content/pages/_types";
 export const meta = {
   title: "Audit AI viditelnosti e-shopu i webu za 3 600 Kč | Sniper Design",
   description:
-    "Audit AI viditelnosti za 3 600 Kč: je váš web připravený na ChatGPT, Perplexity a režim AI a kde má obsahové mezery? Ne klasický SEO audit. Do 5 dní.",
+    "Audit AI viditelnosti za 3 600 Kč: je váš web připravený na ChatGPT, Perplexity a režim AI a kde má obsahové mezery? Ne klasický SEO audit. Do 5 pracovních dní.",
   /**
    * Datum revize — vykresluje se pod krátkou odpovědí a jde do `dateModified`
    * ve WebPage schématu. Při věcné změně textu ho posuň; sitemap `lastmod`
@@ -40,7 +40,7 @@ export const meta = {
  * Mini markdown — žádné HTML entity. Pravidlo webu je 40–60 slov.
  */
 export const answer =
-  "Audit AI viditelnosti je kontrola toho, jestli je váš web připravený na [AI vyhledávání](/slovnik/ai-vyhledavani/) — ChatGPT, Perplexity, [Přehled od AI](/prehled-od-ai/) a [režim AI](/ai-mode/) — a jestli nemá obsahové mezery, kvůli kterým AI doporučuje konkurenci. Není to klasický SEO audit. Sniper Design ho dělá za 3 600 Kč: prioritní seznam úprav do pěti pracovních dní od úhrady a meeting.";
+  "Audit AI viditelnosti je kontrola toho, jestli je váš web připravený na [AI vyhledávání](/slovnik/ai-vyhledavani/) — ChatGPT, Perplexity, [Přehled od AI](/prehled-od-ai/) a [režim AI](/ai-mode/) — a jestli nemá obsahové mezery, kvůli kterým AI doporučuje konkurenci. Není to klasický SEO audit. Sniper Design ho dělá za 3 600 Kč: prioritní seznam úprav do pěti pracovních dní od předání přístupů a 30minutová online konzultace.";
 
 /**
  * Service schema.org JSON-LD.
@@ -58,7 +58,7 @@ export const serviceJsonLd = {
   provider: { "@id": "https://aiseo-optimalizace.cz/#publisher" },
   areaServed: { "@type": "Country", name: "Czech Republic" },
   description:
-    "Kontrola připravenosti webu na vyhledávání v AI nástrojích: co o značce dnes říkají ChatGPT, Perplexity a Přehled od AI, jestli mají AI roboti k webu přístup, jestli obsah nabízí citovatelné odpovědi a kde jsou obsahové mezery. Výstupem je prioritní seznam úprav s odhadem dopadu do pěti pracovních dní od úhrady a meeting 30–60 minut. Není to klasický SEO audit zaměřený na pozice ve výsledcích vyhledávání.",
+    "Kontrola připravenosti webu na vyhledávání v AI nástrojích: co o značce dnes říkají ChatGPT, Perplexity a Přehled od AI, jestli mají AI roboti k webu přístup, jestli obsah nabízí citovatelné odpovědi a kde jsou obsahové mezery. Výstupem je prioritní seznam úprav s odhadem dopadu do pěti pracovních dní od předání přístupů do Search Console a Analytics a online konzultace na 30 minut nad výsledky. Není to klasický SEO audit zaměřený na pozice ve výsledcích vyhledávání.",
   offers: {
     "@type": "Offer",
     price: "3600",
@@ -80,7 +80,7 @@ export const hero = {
   eyebrow: "Audit AI viditelnosti od Sniper Design",
   title:
     "Audit AI viditelnosti: <strong>je váš web připravený na&nbsp;ChatGPT, Perplexity a&nbsp;režim AI?</strong>",
-  lead: "Projdeme váš konkrétní web optikou <strong>ChatGPT, Perplexity, Přehledu od&nbsp;AI a&nbsp;režimu AI</strong>: co o&nbsp;vás dnes říkají, jestli k&nbsp;vám jejich roboti mají přístup a&nbsp;kde má obsah mezery. Dostanete prioritní seznam úprav a&nbsp;<strong>meeting 30&ndash;60 minut</strong>. Výstup do&nbsp;<strong>5&nbsp;pracovních dní</strong> od&nbsp;úhrady.",
+  lead: "Projdeme váš konkrétní web optikou <strong>ChatGPT, Perplexity, Přehledu od&nbsp;AI a&nbsp;režimu AI</strong>: co o&nbsp;vás dnes říkají, jestli k&nbsp;vám jejich roboti mají přístup a&nbsp;kde má obsah mezery. Dostanete prioritní seznam úprav a&nbsp;<strong>online konzultaci na&nbsp;30&nbsp;minut</strong>. Výstup do&nbsp;<strong>5&nbsp;pracovních dní</strong> od&nbsp;předání přístupů do&nbsp;Search Console a&nbsp;Analytics.",
   outcomes: [
     "<strong>Prioritní seznam úprav</strong>, ne obecný audit bez pořadí",
     "U&nbsp;každého bodu uvidíte <strong>dopad &times; náročnost</strong>, abyste věděli, co řešit jako první",
@@ -126,7 +126,7 @@ export const heroForm = {
     'Souhlasím se&nbsp;<a href="/gdpr/">zpracováním osobních údajů</a> za&nbsp;účelem zpracování této poptávky.',
   submitLabel: "Objednat audit za 3&nbsp;600&nbsp;Kč",
   legal:
-    "Odesláním si&nbsp;<strong>závazně rezervujete zpracování auditu za&nbsp;3&nbsp;600&nbsp;Kč bez DPH</strong>. Do&nbsp;jednoho pracovního dne potvrdíme rozsah, vystavíme fakturu a&nbsp;po&nbsp;úhradě začínáme. Výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;úhrady. <strong>Do&nbsp;potvrzení rozsahu a&nbsp;vystavení faktury můžete objednávku bez&nbsp;problémů zrušit</strong>; po&nbsp;zahájení auditu jde o&nbsp;službu na&nbsp;míru a&nbsp;storno řešíme podle rozpracovanosti. Údaje použijeme pro vyřízení této objednávky a&nbsp;komunikaci k&nbsp;auditu &mdash; bez&nbsp;samostatného souhlasu vás nezařadíme do&nbsp;marketingových e&#8209;mailů.",
+    "Odesláním si&nbsp;<strong>závazně rezervujete zpracování auditu za&nbsp;3&nbsp;600&nbsp;Kč bez DPH</strong>. Do&nbsp;jednoho pracovního dne potvrdíme rozsah, vystavíme fakturu a&nbsp;po&nbsp;úhradě začínáme. Výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;předání přístupů do&nbsp;Search Console a&nbsp;Analytics. <strong>Do&nbsp;potvrzení rozsahu a&nbsp;vystavení faktury můžete objednávku bez&nbsp;problémů zrušit</strong>; po&nbsp;zahájení auditu jde o&nbsp;službu na&nbsp;míru a&nbsp;storno řešíme podle rozpracovanosti. Údaje použijeme pro vyřízení této objednávky a&nbsp;komunikaci k&nbsp;auditu &mdash; bez&nbsp;samostatného souhlasu vás nezařadíme do&nbsp;marketingových e&#8209;mailů.",
 };
 
 /**
@@ -323,7 +323,7 @@ export const deliverable = {
       desc: "Co řešit první týden, druhý, třetí, čtvrtý &mdash; v&nbsp;pořadí, které dává smysl.",
     },
     {
-      label: "Meeting 30&ndash;60 minut",
+      label: "Online konzultace na&nbsp;30&nbsp;minut",
       desc: "Projdeme závěry, dáme prostor na&nbsp;otázky, doladíme priority podle&nbsp;vašich možností.",
     },
   ],
@@ -351,7 +351,7 @@ export const processSteps = [
   },
   {
     num: "03",
-    when: "do 5 pracovních dní od úhrady",
+    when: "do 5 pracovních dní od předání přístupů",
     title: "Zpracujeme audit",
     desc: "Projdeme čtyři vrstvy, sestavíme prioritní tabulku a&nbsp;30denní plán. Dokument dostanete předem, ať si&nbsp;ho&nbsp;stihnete přečíst.",
   },
@@ -359,7 +359,7 @@ export const processSteps = [
     num: "04",
     when: "podle vašeho termínu",
     title: "Projdeme to&nbsp;spolu na&nbsp;meetingu",
-    desc: "Online, 30&ndash;60 minut. Odpovíme na&nbsp;otázky a&nbsp;doladíme pořadí podle&nbsp;toho, co reálně zvládnete.",
+    desc: "Online, 30&nbsp;minut. Odpovíme na&nbsp;otázky a&nbsp;doladíme pořadí podle&nbsp;toho, co reálně zvládnete.",
   },
 ];
 
@@ -436,7 +436,7 @@ export const compare = [
       "Potřebujete <strong>prioritní seznam úprav</strong> &mdash; co změnit jako první, proč a&nbsp;jaký to bude mít dopad",
       "Chcete <strong>meeting s&nbsp;týmem</strong>, kde si projdete závěry osobně",
       "Nemáte čas ani chuť projít Pack vlastní silou a&nbsp;preferujete hotový plán",
-      "Výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;úhrady + meeting 30&ndash;60 minut",
+      "Výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;předání přístupů do&nbsp;Search Console a&nbsp;Analytics + online konzultace na&nbsp;30&nbsp;minut",
     ],
     ctaLabel: "Chci konkrétní plán pro&nbsp;svůj web&nbsp;&rarr;",
     ctaHref: "#objednat",
@@ -519,7 +519,7 @@ export const faq: FaqItem[] = [
 /** FINAL CTA banner. */
 export const finalCta = {
   title: "Připraveni na audit? <strong>Ozveme se do&nbsp;jednoho pracovního dne.</strong>",
-  lead: "3&nbsp;600&nbsp;Kč bez DPH · prioritní seznam úprav · meeting 30&ndash;60 minut · výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;úhrady.",
+  lead: "3&nbsp;600&nbsp;Kč bez DPH · prioritní seznam úprav · online konzultace na&nbsp;30&nbsp;minut · výstup do&nbsp;5&nbsp;pracovních dní od&nbsp;předání přístupů do&nbsp;Search Console a&nbsp;Analytics.",
   btnLabel: "Objednat audit za 3&nbsp;600&nbsp;Kč",
   btnHref: "#objednat",
   trust:
