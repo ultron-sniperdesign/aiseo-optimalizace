@@ -145,6 +145,7 @@
 | 145 | 2026-08-26 | `jak-overit-dostupnost-ai-funkce` | 2026-08-20 | v55 | — | 0 | 0 | **0,0** | 0 | — |
 | 146 | 2026-08-26 | `podil-seznamu-v-ceskem-vyhledavani` | 2026-08-23 | v55 | — | 0 | 1 | **0,0** | 0 | — |
 | 147 | 2026-08-26 | `videoobject-strukturovana-data` | 2026-07-17 | v55 | — | 0 | 1 | **0,0** | 2 | +1 |
+| 148 | 2026-12-13 | `kliky-ai-search-console` | nový článek | v75 | 1 668 před opravou | 0 | 7 | **0,0 stroj / 4,2 LLM** | 7 | 0 |
 
 ## Poznámky k jednotlivým článkům
 
@@ -2111,3 +2112,12 @@ strukturovaná data…“ (`seo-nastroje-2026`, `seo-pro-ai`) · souvětí se dv
 (`e-e-a-t-pro-ai`) → tři věty · FAQ bez předmětu („Ano. Do sameAs…“, „Článek na Wikipedii nejspíš nebude.“, „Protože je to
 korelace…“) → odpovědi, které pojmenují téma i podmínku · nadpis „čtyři pilíře“ po vyjmutí strukturovaných dat z pilířů →
 „obsah, aktuálnost a shoda zdrojů“ · poslední řádek tabulky, který neodpovídal sloupcům → samostatný odstavec.
+
+
+## 2026-12-13 — kliky-ai-search-console
+
+Autor: aiseo-blogger / OpenAI Codex. Nový článek podle Content Workflow Codex.md.
+
+Mechanická kontrola proti slovníku v75: před úpravami 0 nálezů / 1 668 slov, po C4 0 nálezů / 1 712 slov (metoda počtu slov z checkeru, včetně frontmatteru). Nezávislý LLM průchod C3 podle skillu cestina-audit: 5 WARNING + 2 TIP = 7 nálezů; před opravou 4,2 nálezu na 1 000 slov. Všech sedm přijato.
+
+Opravy: správný směr podílu objednávky / kliknutí; přesné přiřazení nákupů místo „spojení návštěvníků“; běžná čeština místo „vymezených rozměrů“; přesné pojmenování chybějícího rozlišení AI funkcí; jednoznačný popis postupné dostupnosti v těle i FAQ; vypuštění neobjasněné britské výjimky; počet kliknutí místo neurčitého objemu. Žádné nové pravidlo: všech sedm nálezů závisí na kontextu věty. Věcný F1 o Search Labs se do jazykové hustoty nepočítá. Úplné nálezy a vypořádání: research/kliky-ai-search-console/audit-jazyk.md a vyporadani.md.

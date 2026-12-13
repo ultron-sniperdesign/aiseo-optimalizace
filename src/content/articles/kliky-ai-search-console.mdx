@@ -1,0 +1,136 @@
+---
+title: "Kliknutí z AI v Search Console: co ukáže nové CTR"
+seoTitle: "Search Console už měří kliknutí z AI. Jak číst CTR"
+description: "Google přidal kliknutí a CTR do přehledu generativní AI. Dva modelové výpočty ukazují, proč vyšší míra prokliku nemusí přinést více návštěv."
+answer: "Přehled výkonu v generativní AI v Search Console už uvádí kliknutí, zobrazení a míru prokliku. Google rozšíření oznámil 1. prosince 2026. Data zahrnují Přehled od AI a režim AI mimo experimenty v Search Labs. Pro české weby přibyly údaje o proklicích, nikoli o objednávkách nebo výkonu každé AI funkce zvlášť."
+slug: "kliky-ai-search-console"
+category: "analysis"
+tags:
+  - "mereni"
+  - "ai-platformy"
+published: "2026-12-13"
+updated: "2026-12-13"
+keywords:
+  - "search console ai"
+  - "search console ctr"
+  - "kliky z ai"
+  - "kliknutí z přehledu od ai"
+  - "měření režimu ai"
+  - "generative ai performance report"
+variant: "rich"
+faq:
+  - q: "Ukazuje Search Console už i kliknutí z AI odpovědí?"
+    a: "Ano. Google přidání kliknutí a průměrné míry prokliku oznámil 1. prosince 2026. Nápověda pro Vyhledávání nyní uvádí kliknutí, zobrazení a CTR za Přehled od AI a režim AI dohromady, mimo experimenty v Search Labs. Aplikaci Gemini přehled nepokrývá."
+  - q: "Jaké CTR z AI je dobré?"
+    a: "Jedno univerzální číslo vám neřekne, jestli je výsledek dobrý pro váš web. Srovnávejte podobné stránky za stejné období a se stejnými filtry. Vedle poměru sledujte počet kliknutí: tři procenta z pěti tisíc zobrazení jsou méně kliknutí než dvě procenta z deseti tisíc."
+  - q: "Znamená růst CTR, že z AI přichází více lidí?"
+    a: "Nemusí. CTR roste i tehdy, když zobrazení ubývají rychleji než kliknutí. K vyhodnocení příchodů proto potřebujete také absolutní počet kliknutí; počet uživatelů a relací pak sledujte zvlášť v analytice webu."
+  - q: "Jsou v Search Console jednotlivé dotazy z režimu AI?"
+    a: "Detailní přehled generativní AI nemá rozpad po jednotlivých dotazech. Google nově nabízí tematické skupiny dotazů v Přehledech Search Console, ale tuto samostatnou funkci postupně zpřístupňuje jen některým webům po celém světě. Skupina není úplný seznam přesných dotazů."
+  - q: "Poznám z nových kliknutí tržby z AI?"
+    a: "Z počtu kliknutí ani CTR tržby nevyčtete. Metriky Search Console je potřeba posuzovat vedle správně nastaveného měření nákupů na webu. Ani zobrazení dat Search Console uvnitř GA4 samo nedokládá, kterou objednávku přinesla konkrétní AI odpověď."
+---
+
+import Insight from "../../components/blocks/Insight.astro";
+import Checklist from "../../components/blocks/Checklist.astro";
+
+Představte si měsíční přehled, ve kterém míra prokliku z AI stoupla ze dvou na tři procenta. Na první pohled úspěch. Jestli ale současně ubyla polovina zobrazení, přišlo méně kliknutí než předtím. Právě takové situace teď můžete rozlišit přímo v datech Googlu.
+
+Prosincová změna rozšiřuje možnosti vyhodnocení. Nestačí ovšem přidat do pravidelného přehledu další procento. Podívejme se, jak s novými údaji rozhodovat o obsahu a proč je nesčítat s celkovým výkonem vyhledávání.
+
+## Do <span class="hl">Search Console</span> přibyly <strong>kliknutí a míra prokliku</strong>
+
+Google v [oznámení z 1. prosince 2026](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights) rozšířil dosavadní přehledy zaměřené na zobrazení. Přidal kliknutí a průměrnou míru prokliku pro generativní funkce ve Vyhledávání i v Discoveru. Tady se věnujeme **Vyhledávání**, tedy Přehledu od AI a režimu AI. Přehled nezahrnuje experimenty v Search Labs, aplikaci Gemini ani jiné produkty Googlu mimo Vyhledávání.
+
+Podle [české i anglické nápovědy](https://support.google.com/webmasters/answer/16984139?hl=cs) jde o tři veličiny:
+
+- **Zobrazení:** kolikrát se lidem v AI funkci zobrazily odkazy na web.
+- **Kliknutí:** kolikrát z takové funkce přešli kliknutím na web.
+- **CTR neboli míra prokliku:** počet kliknutí dělený počtem zobrazení, vyjádřený v procentech.
+
+Samotný přehled Google podle nápovědy zpřístupnil celosvětově už 31. srpna 2026. Dostupnost u konkrétního webu ale závisí i na tom, zda má dost zobrazení a není z generativních funkcí vyloučený. Přihlášené rozhraní českého účtu jsme při přípravě článku nekontrolovali; popisujeme dokumentaci ověřenou 13. prosince 2026.
+
+<Insight label="Co se mění">
+Nově lze oddělit dvě otázky: **objevuje se na nás odkaz** a **kliká se na něj**. Počet kliknutí přesto není počet jedinečných zákazníků ani dokončených objednávek.
+</Insight>
+
+## Vyšší <span class="hl">CTR</span> může doprovázet <strong>méně kliknutí</strong>
+
+Následující čísla jsou **modelový výpočet**, nikoli měření našeho webu nebo klienta. Představují dvě období stejné stránky se stejnými filtry.
+
+| Období | Zobrazení v AI | Kliknutí z AI | CTR |
+|---|---:|---:|---:|
+| A | 10 000 | 200 | 2 % |
+| B | 5 000 | 150 | 3 % |
+
+Míra prokliku vzrostla o jeden procentní bod, relativně o polovinu. Kliknutí přitom ubyla o čtvrtinu. Věta „AI nám přivádí o polovinu více návštěv“ by byla přesným opakem toho, co tabulka říká.
+
+**Vyšší míra prokliku sama o sobě nedokládá růst počtu kliknutí. V modelovém příkladu jich naopak ubylo.** Pro rozhodnutí o další práci potřebujete obě informace. Stránka může být při menším dosahu přesvědčivější; může se také zobrazovat v jiných situacích. Samotná tabulka příčinu nerozliší.
+
+Stejně opatrně posuzujte velmi malé počty. Jediné další kliknutí změní u sta zobrazení CTR o celý procentní bod. Nemá smysl podle takové změny ihned přepisovat celou kategorii e-shopu. Nejdřív si uložte výchozí hodnoty, prodlužte srovnatelné období a ověřte, zda se směr opakuje.
+
+Při srovnávání držte stejnou zemi, zařízení i typ vyhledávání. Pokud jednou hodnotíte všechny návštěvníky a podruhé jen české mobilní vyhledávání, porovnáváte jiné skupiny. Takový rozdíl nemusí mít s úpravou obsahu nic společného.
+
+## <span class="hl">Souhrnné CTR</span> počítejte <strong>z počtů, ne z průměru procent</strong>
+
+Další modelová situace: vyexportovali jste dva řádky stránek ze stejného přehledu. Jedna má malé množství zobrazení a vysoké CTR, druhá velké množství a nižší CTR.
+
+| Stránka | Zobrazení | Kliknutí | CTR |
+|---|---:|---:|---:|
+| Menší návod | 100 | 5 | 5 % |
+| Velká kategorie | 9 000 | 90 | 1 % |
+
+Prostý průměr pěti a jednoho procenta dává tři procenta. Souhrnná míra prokliku **těchto dvou řádků** je ale 95 kliknutí dělených 9 100 zobrazeními: přibližně **1,04 %**. Rozdíl způsobují různé váhy stránek.
+
+Při vlastním přehledu tedy nejdřív sečtěte srovnatelná kliknutí a zobrazení a teprve potom dělte. U změny mezi obdobími se navíc podívejte na stejné stránky jednotlivě. Celkový poměr se může změnit jen tím, že se začne častěji zobrazovat jiná část webu.
+
+<Insight tone="warn" label="Pozor na dva různé součty">
+Vypočtených 1,04 % patří součtu modelových řádků. **Součet stránek nemusí odpovídat číslu za celou službu v grafu.** Search Console pracuje podle pohledu s odlišným seskupením dat; tabulka má také omezený počet řádků. Rozdíl nejdřív prověřte, nevyhlašujte ho za chybu měření.
+</Insight>
+
+Rozdíly mezi grafem a tabulkou vysvětluje [nápověda k nesrovnalostem v datech](https://support.google.com/webmasters/answer/17010575?hl=en). Pro vlastní srovnání si vždy poznamenejte, zda jde o celek za službu, filtrovanou stránku, nebo součet vyexportovaných řádků. Tři různá čísla mohou být správná a přesto nemusí znamenat totéž.
+
+## <span class="hl">Nová data</span> mají stále <strong>konkrétní hranice</strong>
+
+Nový údaj o kliknutích neukazuje, ze které AI funkce nebo ze kterého jednotlivého dotazu kliknutí pochází. Prosincová [dokumentace API](https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms) výslovně neuvádí jednotlivé dotazy ani průměrnou pozici mezi podporovanými údaji. Přehled pro Vyhledávání navíc nadále zahrnuje Přehled od AI a režim AI společně.
+
+Odlišnou novinkou jsou **tematické skupiny dotazů v Přehledech Search Console**. Podle prosincového oznámení je Google postupně zpřístupňuje jen některým webům po celém světě. To není totéž jako kompletní seznam přesných otázek ani příslib, že tuto kartu už má každý účet. Skupiny dotazů a nový údaj o kliknutích proto neposuzujte jako jednu funkci se shodnou dostupností.
+
+Také si nepřičítejte AI výkon podruhé. [Nápověda k AI přehledu](https://support.google.com/webmasters/answer/16984139?hl=en) říká, že jeho data jsou zahrnutá v typu Web hlavního přehledu výkonu. Když k celkovým kliknutím z Webu přidáte ještě kliknutí z AI, započítáte část výkonu dvakrát.
+
+První prosinec je datum oznámení nové metriky, nikoli automatická hranice historie dat. Google u API, které rozšířil 9. prosince, uvádí historii generativních dat od **18. května 2026**. Konkrétní dostupné období ověřte u své služby; starý export obsahující jen zobrazení se novým sloupcem v rozhraní zpětně nedoplní.
+
+## <span class="hl">Kliknutí a objednávky</span> měřte <strong>jako různé události</strong>
+
+Pro e-shop je podstatné, co lidé udělají po příchodu na web. [Google při společné práci se Search Console a Analytics](https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console) upozorňuje, že kliknutí a relace vznikají odlišným způsobem a jejich počty se neshodují. Rozdíly ovlivňuje například nastavení měření nebo souhlas návštěvníka.
+
+Počet všech objednávek proto nedělte počtem kliknutí z AI a výsledek nenazývejte konverzním poměrem AI. V čitateli a jmenovateli byste měli údaje za jiné skupiny návštěv. Celkové objednávky mohou zahrnovat placenou reklamu, přímé návštěvy i další zdroje, které AI přehled nepokrývá.
+
+<Insight label="GA4 není zkratka k přiřazení objednávky">
+Nápověda GA4 už popisuje i [přehled generativní AI](https://support.google.com/analytics/answer/19061024?hl=en) po propojení se Search Console. **Jde o přenos jejích metrik**, ne o důkaz, že konkrétní objednávku přinesla konkrétní AI odpověď.
+</Insight>
+
+Podle [nápovědy k propojení](https://support.google.com/analytics/answer/10737381?hl=en) lze metriky Search Console kombinovat jen s některými údaji, například se vstupní stránkou, zemí a zařízením. Když vedle sebe u stejné stránky vidíte kliknutí z AI a nákupy, samotná shoda adresy ještě nepřiřazuje jednotlivé nákupy těmto kliknutím.
+
+U vlastního vyhodnocení označte zdroj každého sloupce. Do jedné tabulky můžete dát kliknutí z AI ze Search Console a relace z organického Googlu v GA4, ale uveďte, že jde o různé údaje. **Takové srovnání je užitečné; samo však neumožňuje přiřadit konkrétní návštěvy a nákupy ke kliknutím z AI.**
+
+## Z <span class="hl">nového měření</span> vyberte <strong>jednu ověřitelnou změnu</strong>
+
+Google ve svém [průvodci pro generativní vyhledávání](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide#measure-visibility-in-generative-ai-features-with-search-console) doporučuje sledovat stránky s vyšším CTR a rozlišovat trvalejší přísun kliknutí od krátkých výkyvů. Je to podklad k hledání, co na webu funguje. Není to univerzální recept na délku titulku ani důkaz, že za rozdílem stojí jeden odstavec.
+
+Pro první vyhodnocení si připravte malý přehled:
+
+<Checklist items={[
+  { title: "Jedna srovnatelná skupina", desc: "Zvolte podobné stránky a ponechte v obou obdobích stejné filtry. Nově přidané stránky vyhodnoťte zvlášť." },
+  { title: "Všechny tři veličiny vedle sebe", desc: "Ukládejte zobrazení, kliknutí i míru prokliku. Vlastní souhrn CTR přepočítejte z počtů." },
+  { title: "Záznam konkrétní úpravy", desc: "Poznamenejte si, kterou stránku jste změnili a kdy. Současné změny mnoha částí webu ztěžují vysvětlení výsledku." },
+  { title: "Závěr přiměřený datům", desc: "Růst kliknutí označte jako růst kliknutí. Objednávky, jedinečné uživatele a příčinu změny dokládejte samostatně." },
+]} />
+
+Například u dvou obdobných poradenských stránek zjistíte, že jedna dlouhodobě získává více prokliků. Přečtěte obě: dostane čtenář v jedné přesnou odpověď na svůj problém, zatímco druhá jen obecně představuje sortiment? To je konkrétní hypotéza pro úpravu. Z rozdílného CTR samotného ji ale ještě nemáte prokázanou.
+
+**Nové metriky zlepšují výběr toho, čemu věnovat pozornost. Výsledek práce za vás nevyhodnotí.** Začněte stránkou, u které dokážete popsat zamýšlenou změnu a později porovnat stejně vymezená data.
+
+Chcete k vybraným stránkám také jednorázovou kontrolu technické a obsahové připravenosti pro AI vyhledávání? [Audit AI viditelnosti](/audit/) od Sniper Design stojí 3 600 Kč bez DPH. Výstupem je prioritní seznam úprav a online konzultace na 30 minut; zpracování trvá do pěti pracovních dní od předání přístupů do Search Console a Analytics.
+
+*Stav dokumentace ověřen 13. prosince 2026. Číselné tabulky jsou modelové příklady, nikoli klientská ani vlastní výkonová data.*
