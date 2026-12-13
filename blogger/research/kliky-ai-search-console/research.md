@@ -71,4 +71,4 @@ Hrubé CSV/JSON a enrichment jsou jen v `blogger/Data Drive/data/2026-12-13_klik
 
 `research/` drží malé doklady rozhodnutí a auditů podle § 6 struktury projektu; pracovní kopie jsou v `tmp/`, hrubá data a originál média v `Data Drive/`. Místní `.gitignore` nově vyřazuje obě tyto složky. Stávající soubory se nepřesouvají.
 
-Publikační stav a výsledky kontrol se doplní až po skutečném provedení, do té doby zůstává řádek plánu `ne`.
+Publikováno commitem `105dd9176a26e6480adb2248e8d4669bb917e1b6`; [publikační CI](https://github.com/ultron-sniperdesign/aiseo-optimalizace/actions/runs/49173525760) skončilo úspěšně. Živý [článek](https://aiseo-optimalizace.cz/blog/kliky-ai-search-console/) i oba obrázky vracejí 200, článek je v listingu i sitemapě. Podrobný skutečný výsledek kontrol je v `kontroly.md`. Vybraný řádek plánu byl teprve po těchto kontrolách nastaven na `ano` s URL; uzávěr se ukládá samostatným commitem.
