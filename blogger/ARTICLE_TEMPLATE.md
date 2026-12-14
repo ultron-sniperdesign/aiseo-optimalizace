@@ -3,6 +3,8 @@
 # POVINNÝ FRONTMATTER
 # Validuje se proti src/content.config.ts při `npm run build`.
 # Bez správně vyplněných polí článek NEPROJDE buildem a nezveřejní se.
+# Pro články, jejichž pointu vysvětluje graf, výpočet nebo schéma, použij
+# tento frontmatter a tělo podle ARTICLE_TEMPLATE_VISUAL_ANALYSIS.md.
 # ─────────────────────────────────────────────────────────────────────────────
 
 title: "Titulek článku — 50 až 60 znaků, klíčové slovo nahoru"

@@ -19,11 +19,13 @@
 > **Ostatní dokumenty** (společné pro obě varianty):
 > - `blogger/README.md` — mechanika publikace (frontmatter, build, commit, deploy).
 > - `blogger/ARTICLE_TEMPLATE.md` — šablona článku.
+> - `blogger/ARTICLE_TEMPLATE_VISUAL_ANALYSIS.md` — šablona Vizuální analýza pro výklad dat, vztahů a rozhodnutí.
 > - `blogger/IMAGE_GUIDE.md` — featured / OG image (blok D2).
 > - `blogger/obsahovy-plan.csv` — fronta témat. **Velký soubor, prohledávej grepem.**
 > - `blogger/JAZYK_SLOVNIK.md` + `jazyk-check.py` — jazyková kontrola (blok C6).
 > - `marketing/05-messaging-a-tonalita.md` — brand voice + zakázaný slovník.
 > - `docs/section-page-standard.md` — komponenty pro blok D1.
+> - `_kontext/vizualni-vyklad-clanku.md` — volba infografiky, obrázků a vizuálního členění před C1.
 >
 > **Režim provozu:** plná autonomie. Jediný lidský dotyk je závěrečný report URL (D5).
 > Roli recenzenta plní **auditorští subagenti**, ne uživatel.
@@ -63,13 +65,12 @@ než se dostaneš k práci** (ověřeno 14. 9. 2026 — session spadla na
 | Audit obsahu (C2–C5) | **Subagenti** — viz blok C. Žádné volání OpenAI API, Codex je OpenAI |
 | Jazyková kontrola, mechanická část | `python3 blogger/jazyk-check.py` — lokální skript, běží přímo |
 | Keyword research + Trends | **Marketing Miner API + Google Trends** — hotový venv, příkaz v A2. Nic neinstaluj |
-| Featured / OG image | **OpenAI Images API** — volání ven, viz D2. Codex sám obrázky negeneruje |
+| Featured / OG image | **Vestavěný imagegen v Codexu**, viz D2 |
 | Design komponenty | `docs/section-page-standard.md` → `src/components/blocks/*.astro` |
 | Publikace | `npm run build` → git → CI, viz `blogger/README.md` |
 
-> **Pozor na dvě věci, které se vydávají za totéž.** Audity textu jdou přes subagenty,
-> protože Codex text umí sám. **Obrázek a keyword data ale přes API jít musí** — Codex
-> je nevygeneruje ani nezjistí. Nesnaž se je „vyřešit subagentem", nemá čím.
+> Audity textu dělají subagenti, empirická data o hledanosti dodává Marketing Miner.
+> Pro ilustrace použij vestavěný imagegen. Přesné datové grafy sestav z ověřených hodnot.
 
 ---
 
@@ -304,7 +305,8 @@ Podle `blogger/ARTICLE_TEMPLATE.md` + `blogger/README.md`:
   a zapiš to do `research.md`. Bez toho nejde poznat, jestli FAQ stojí na datech, nebo na dojmu.
 - Brand voice + zakázaný slovník dle `marketing/05-messaging-a-tonalita.md`.
 - **Vazba na aktuální rok:** kde to dává smysl, ukotvi titulek / obsah / `keywords` na aktuální rok. Rok zjisti z dnešního data.
-- **Design komponenty rovnou tady, ne až v bloku D** (změna z 15. 9. 2026): rozbij text komponentami podle `docs/section-page-standard.md` — výčet a pravidla v **D1**. Důvod: při převodu odstavce do tabulky nebo kroků se ztrácejí výhrady („podle dokumentace", „většinou"), které se do buňky nevejdou. **Auditoři musí vidět text v podobě, která půjde ven**, ne polotovar.
+- **Naplánuj vizuální výklad už v osnově.** Vyber hlavní vztah, srovnání nebo postup, který čtenář pochopí rychleji z infografiky, a v `research.md` zapiš její pointu, zdroj, místo a pasáž, kterou převezme. Postup a konkrétní vzory jsou v `_kontext/vizualni-vyklad-clanku.md`. Infografiku, obrázky a obsahové bloky dokonči v C1 podle D1. Auditorům předej stejná čísla, popisky, podmínky a podklady, jaké dostane čtenář.
+- **Zvol šablonu Vizuální analýza**, když graf, výpočet nebo schéma vysvětlí hlavní pointu článku. Použij postup a kostru z `ARTICLE_TEMPLATE_VISUAL_ANALYSIS.md`. Nejdřív dej čtenáři hlavní výsledek, pak jeho výklad, meze a způsob použití.
 
 ### C2 — Auditor faktů (subagent, běží souběžně s C3)
 
@@ -320,6 +322,7 @@ Zadání pro auditora faktů:
 > Ověř věcnou správnost. U každého tvrzení, čísla, data a odkazu na zdroj zkontroluj,
 > jestli sedí a jestli je doložené. Hledej nepodložené sliby a overclaimy.
 > Zvlášť si všímej tvrzení o tom, co která AI platforma dělá — ta zastarávají nejrychleji.
+> U infografiky ověř také hodnoty, jednotky, popisky, měřítko a shodu s textem a zdrojem.
 >
 > **Hledej si vlastní zdroje.** Podklady z `research.md` ber jako výchozí bod, ne jako
 > hranici. Ověřuj proti zdrojům, které si najdeš sám — v podkladech chybí přesně to,
@@ -452,18 +455,21 @@ python3 blogger/jazyk-check.py src/content/articles/<slug>.mdx --slovnik blogger
 
 ## BLOK D — Design, featured image, publikace, uzávěr
 
-- **D1 — Design optimalizace** — **dělá se už v C1, před audity** (změna z 15. 9. 2026). Tady zůstává referenční popis a kontrola, že je hotová. Podle `docs/section-page-standard.md` rozbij „wall of text" komponentami z `src/components/blocks/` (`DoDont`, `Stepper`, `Insight`, `Mistake`/`MistakeGrid`, `Persona`/`PersonaGrid`, `CompareTable`, `SourceCard`, `PromptList`…). Vizuální landmark min. každých 200–300 slov.
+- **D1 — Vizuální výklad v těle článku** (připrav v C1, před audity).
+  - U běžného článku počítej alespoň s jednou vysvětlující infografikou v těle, ideálně v první třetině. U delšího článku přidej další vizuál k jiné otázce čtenáře, třeba srovnávací graf, schéma nebo vlastní snímek postupu. Pokud je krátký text sám nejrychlejší cestou k odpovědi, zaznamenej důvod v `research.md`.
+  - Každý vizuál nese jednu pointu a přebírá část výkladu. Zachovej krátké textové shrnutí a potřebná čísla či podmínky jako přístupný text. Hlavní obrázek pro kartu a hero má vlastní úlohu v D2.
+  - Podle `docs/section-page-standard.md` střídej odstavce s vhodnými bloky jako `CompareTable`, `Stepper`, `DoDont`, `Figure` a `Insight`. Po zhruba 200–300 slovech prózy dej čtenáři nový bod, o který se může při čtení opřít. Pro soubory v těle použij `public/blog/<slug>/` a `Figure` s `alt`, rozměry a popiskem. Detail k výběru formátu a přístupnosti je v `_kontext/vizualni-vyklad-clanku.md`.
   - Článek je proto **`.mdx`** + `variant: "rich"` ve frontmatteru.
   - Importy v hlavičce MDX za frontmatterem: `import X from "../../components/blocks/X.astro";`
 - **D2 — Featured / OG image** (POVINNÁ — bez ní 404 na kartě i heru). Plný postup: `blogger/IMAGE_GUIDE.md`.
 
-  > **Tohle Codex sám neudělá** — obrázek se generuje voláním OpenAI Images API, model `gpt-image-2`, `--size 1536x1024`, `--quality high`. Klíč `OPENAI_API_KEY` je v `~/.zshenv`. Použít jde i hotový skript `~/.claude/skills/open-ai-api-core/scripts/image.py` — je to obyčejný Python soubor, spustíš ho přímo.
+  > Hlavní obrázek vygeneruj vestavěným imagegen v Codexu. Z `IMAGE_GUIDE.md` přebírej pravidla stylu, ořezu a odvozenin. Historické příkazy k OpenAI API se v této větvi nepoužívají.
 
   - Prompt = **doslovně převzatá** konstantní stylová preambule z `IMAGE_GUIDE.md` §5 + scéna k tématu + **CZ text vlevo nahoře** + pojistky předepsané guidem. Preambuli neskládej z paměti a nepřidávej vlastní zákazy.
   - **Kompozice:** důležitý obsah do horních **~84 %** — zobrazení ořízne spodních ~16 %.
   - ⛔ **Do promptu NIKDY `no text` / `no letters`** — CZ nadpis je povinná součást stylu. Na tomhle spadly runy 51–62, 81–86 i 120–121.
   - **Zkontroluj vygenerovaný obrázek na ořezu**, ne na originálu (postup v `IMAGE_GUIDE.md` §6 krok 3).
-  - **Vyrob `.jpg` (1200×800) + `.webp`** — to jsou jediné dva soubory, které jdou do repa.
+  - **Vyrob `.jpg` (1200×800) + `.webp`** jako dvě verze hlavního obrázku pro web.
   - **PNG smaž** (`rm public/og/<slug>.png`) — je to pracovní mezikrok, šablona na něj nesahá.
 - **D3 — Publikace** (dle `blogger/README.md`):
   - `npm run build` (validace frontmatteru + komponent)
@@ -520,6 +526,8 @@ python3 blogger/jazyk-check.py src/content/articles/<slug>.mdx --slovnik blogger
   každý zkontroluj v čitelné velikosti shora dolů. Oko řeší to, co skript neumí
   posoudit: čitelnost, ořez obrázků, zalomení nadpisů, pořadí prvků.
   **Celostránkový zmenšený snímek ani šířka dokumentu vizuální kontrolu nenahrazují.**
+
+  U každé plánované infografiky a snímku potvrď, že produkční HTML vykreslilo `Figure` a obrázek se načetl. Při 375 px přečti klíčovou pointu i popisky při běžné velikosti stránky. Zkontroluj shodu s textem a zdrojem. Když je kresba na mobilu příliš jemná, zjednoduš ji nebo rozlož na čitelné části.
 
   Do reportu piš **jen skutečně provedené kontroly**. Po dokončení vrať viewport zpět.
 
@@ -580,7 +588,7 @@ python3 blogger/jazyk-check.py src/content/articles/<slug>.mdx --slovnik blogger
 - [ ] C5: **třetí subagent** — nejdřív samostatné posouzení, pak kontrola vypořádání
 - [ ] **C5b: zásadní nálezy doověřeny** (max 1 kolo navíc, pak eskalace na člověka)
 - [ ] **C6: `jazyk-check.py` na 0 nálezů** + případná nová pravidla do slovníku
-- [ ] D1: design komponenty hotové **už před audity** (v C1), `.mdx` + `variant: rich`, žádný wall of text
+- [ ] D1: obrázky a infografika mají místo a konkrétní úkol ve výkladu v těle, jsou hotové **před audity** (v C1), `.mdx` + `variant: rich`, vizuály jsou ověřené v buildu a čitelné při 375 px
 - [ ] D2: featured image z doslovné preambule §5, `.jpg` + `.webp` (CZ text v horních ~84 %, zkontrolováno na ořezu), **PNG smazané**
 - [ ] D3: `npm run build` OK + text každé použité komponenty nalezen v `dist/` → druhý fetch a kontrola souběhu → jmenovité stagování → commit → push → CI → curl 200 (článek i `og/<slug>.jpg`)
 - [ ] D4: jen vlastní řádek tabulky `E = ano`, `F = URL`; šest sloupců a CRLF znovu ověřeny

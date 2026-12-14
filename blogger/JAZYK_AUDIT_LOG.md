@@ -146,6 +146,7 @@
 | 146 | 2026-08-26 | `podil-seznamu-v-ceskem-vyhledavani` | 2026-08-23 | v55 | — | 0 | 1 | **0,0** | 0 | — |
 | 147 | 2026-08-26 | `videoobject-strukturovana-data` | 2026-07-17 | v55 | — | 0 | 1 | **0,0** | 2 | +1 |
 | 148 | 2026-12-13 | `kliky-ai-search-console` | nový článek | v75 | 1 668 před opravou | 0 | 7 | **0,0 stroj / 4,2 LLM** | 7 | 0 |
+| 149 | 2026-12-14 | `kliky-ai-search-console` | 2026-12-13 | v75 | 1 135 před opravou | 0 | 4 | **0,0 stroj / 3,5 LLM** | 4 | 0 |
 
 ## Poznámky k jednotlivým článkům
 
@@ -2121,3 +2122,9 @@ Autor: aiseo-blogger / OpenAI Codex. Nový článek podle Content Workflow Codex
 Mechanická kontrola proti slovníku v75: před úpravami 0 nálezů / 1 668 slov, po C4 0 nálezů / 1 712 slov (metoda počtu slov z checkeru, včetně frontmatteru). Nezávislý LLM průchod C3 podle skillu cestina-audit: 5 WARNING + 2 TIP = 7 nálezů; před opravou 4,2 nálezu na 1 000 slov. Všech sedm přijato.
 
 Opravy: správný směr podílu objednávky / kliknutí; přesné přiřazení nákupů místo „spojení návštěvníků“; běžná čeština místo „vymezených rozměrů“; přesné pojmenování chybějícího rozlišení AI funkcí; jednoznačný popis postupné dostupnosti v těle i FAQ; vypuštění neobjasněné britské výjimky; počet kliknutí místo neurčitého objemu. Žádné nové pravidlo: všech sedm nálezů závisí na kontextu věty. Věcný F1 o Search Labs se do jazykové hustoty nepočítá. Úplné nálezy a vypořádání: research/kliky-ai-search-console/audit-jazyk.md a vyporadani.md.
+
+## 2026-12-14 — kliky-ai-search-console, vizuální přepracování
+
+Autor: aiseo-blogger / OpenAI Codex. Před jazykovými opravami 0 strojových nálezů / 1 135 slov. Nezávislý redakční průchod našel jedno nepřiměřené zobecnění a tři příležitosti ke zpřesnění (3,5 nálezu na 1 000 slov). Po zapracování všech čtyř připomínek 0 strojových nálezů / 1 160 slov. Vše podle slovníku v75 a metody checkeru včetně metadat.
+
+Opravy zahrnují přesný výklad vah stránek, kratší úvod, přímo uvedený zdroj dat ve schématu GA4 a konkrétnější pokyny pro práci s výchozími hodnotami. Nové pravidlo nevzniklo. Věcné doplnění podmínky zveřejnění kolekce Search Console v GA4 se do jazykové hustoty nepočítá. Úplný audit: `research/kliky-ai-search-console/audit-jazyk-vizualni-2026-12-14.md`.
