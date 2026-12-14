@@ -1,0 +1,11 @@
+# C5b – všechny tři zásadní opravy obstály
+
+14. 12. 2026 · aiseo-blogger / OpenAI Codex
+
+Ověřená revize `tmp/principy-razeni-google/clanek-rev.mdx`, SHA-256 `5a60a821ad6bffc97cb4d1aedf3c0822f5cf756e0711805bddfbf70331fa60ac`.
+
+1. **OBSTOJÍ – podmínky zobrazení Přehledu od AI.** FAQ na ř. 24–25 uvádí podporované země a jazyky včetně Česka a češtiny, užitečnost pro dotaz a důvody pro vynechání odpovědi. Bezpečnost, pravidla Vyhledávání a nedostatek spolehlivých zdrojů odpovídají kontrolám popsaným Googlem. [Dostupnost Přehledu od AI](https://support.google.com/websearch/answer/14901683?hl=cs), [Kontroly před zobrazením odpovědi](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality#checks-before-a-response-is-shown).
+2. **OBSTOJÍ – způsobilost stránky pro podpůrný odkaz.** FAQ na ř. 26–27 i odstavec na ř. 54 uvádějí indexaci, technickou způsobilost k úryvku a zahrnutí webu do funkcí s generativní AI v Search Console. Podmínka je vyjádřena jako stav nastavení, kde je zahrnutí výchozí. Krátká odpověď i FAQ zachovávají závěr, že ani první pozice odkaz nezaručí. [Příručka ke způsobilosti](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide#build-and-maintain-a-clear-technical-structure), [Výchozí nastavení](https://support.google.com/webmasters/answer/16908024?hl=cs).
+3. **OBSTOJÍ – rozsah kliknutí a zobrazení v Search Console.** Ř. 78–80 výslovně odlišují ruční hledání jednoho dotazu od souhrnu za stránku. Přehled slučuje Přehled od AI a režim AI. Text uvádí vyloučení jednotlivých dotazů, pozic a experimentů Search Labs i důvody, proč přehled nemusí být dostupný. FAQ na ř. 30–31 potvrzuje společné kliky a postup na ř. 83–85 přiřazuje dotaz a pozici k ručnímu pozorování. [Rozsah přehledu a dostupnost](https://support.google.com/webmasters/answer/16984139?hl=cs), [Oznámení z 1. prosince](https://developers.google.com/search/blog/2026/12/search-generative-ai-insights), [Veřejný snímek rozhraní](https://developers.google.com/static/search/blog/images/san-genai-web-fullnav.png).
+
+Oba revidované mobilní náhledy jsem otevřel. První označuje podpůrné odkazy podle jejich účelu a druhý je označený jako modelový příklad. Podmínky z přehledu Search Console jsem porovnal s nápovědou a s veřejným snímkem ověřeným v C2.

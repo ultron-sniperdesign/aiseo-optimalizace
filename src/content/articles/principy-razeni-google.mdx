@@ -1,0 +1,92 @@
+---
+title: "Jak Google řadí výsledky a kdy ukáže Přehled od AI"
+seoTitle: "Jak Google řadí výsledky a kdy ukáže Přehled od AI"
+description: "Dvě schémata ukazují, jak Google vybírá výsledky a odkazy v AI odpovědích. Zjistěte, jak na svém webu sledovat pozici a kliknutí z AI."
+answer: "Podle Googlu se webové odkazy, obrázky, karusely i Přehled od AI posuzují podle toho, jak pomáhají s konkrétním dotazem. Systémy rozhodují, co a kde na stránce ukázat. Google také vybírá podpůrné odkazy uvnitř Přehledu od AI a režimu AI. Ani první pozice ve výsledcích odkaz v odpovědi nezaručí."
+slug: "principy-razeni-google"
+category: "analysis"
+tags:
+  - "ai-platformy"
+  - "strategie"
+published: "2026-12-14"
+updated: "2026-12-14"
+keywords:
+  - "jak google řadí výsledky"
+  - "jak funguje vyhledávání google"
+  - "řazení výsledků google"
+  - "google ranking"
+  - "přehled od ai"
+  - "google ai overviews"
+variant: "rich"
+faq:
+  - q: "Podle čeho Google řadí výsledky vyhledávání?"
+    a: "Google podle svých principů posuzuje, jak je výsledek užitečný pro konkrétní dotaz. Výběr může ovlivnit i místo hledání, jazyk a zařízení. Principy řazení neuvádějí přesné váhy jednotlivých signálů."
+  - q: "Kdy se Přehled od AI zobrazí?"
+    a: "V podporovaných zemích a jazycích Google zvažuje, jestli by Přehled od AI pomohl s dotazem. Odpověď může vynechat kvůli bezpečnosti, pravidlům Vyhledávání nebo nedostatku spolehlivých zdrojů. Česko i čeština jsou podporované."
+  - q: "Zaručí první pozice odkaz v Přehledu od AI?"
+    a: "Ani první pozice ve výsledcích nezaručí odkaz v Přehledu od AI. Podpůrným odkazem může být indexovaná stránka, která splňuje technické podmínky pro zobrazení s úryvkem. Web musí být v Search Console zahrnutý do funkcí s generativní AI."
+  - q: "Mohou hodnotitelé Googlu ručně změnit pozici stránky?"
+    a: "Hodnotitelé Googlu posuzují kvalitu výsledků při testování systémů. Jejich hodnocení přímo nemění pozici konkrétní stránky. Google uvádí ruční zásahy do řazení jako výjimku kvůli zákonným povinnostem a pravidlům obsahu."
+  - q: "Poznám v Search Console kliknutí jen z Přehledu od AI?"
+    a: "Přehled výkonu v generativní AI ve Vyhledávání ukazuje v Search Console společná kliknutí z Přehledu od AI a režimu AI, pokud je pro vaši službu dostupný. Z přehledu samotného tedy kliknutí jen z Přehledu od AI nezjistíte."
+---
+
+import Figure from "../../components/blocks/Figure.astro";
+import Insight from "../../components/blocks/Insight.astro";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+Vaše stránka se ve Vyhledávání zobrazuje mezi prvními. Přehled od AI u stejného dotazu odkazuje na jiný web. Google u obou výstupů podle svých principů posuzuje, jak člověku pomohou s dotazem. Výběr výsledku a výběr odkazu v odpovědi řeší dvě různé otázky.
+
+## Jak Google vybírá <span class="hl">výsledky</span> a <strong>odkazy v AI odpovědi</strong>
+
+<Figure
+  src="/blog/principy-razeni-google/co-google-vybira.webp"
+  width={1360}
+  height={1020}
+  alt="Google u obou výběrů zvažuje, co člověku pomůže s dotazem. Na stránce výsledků vybírá typ výsledku a jeho umístění, třeba webový odkaz, mapu či Přehled od AI. Uvnitř Přehledu od AI a režimu AI vybírá odkazy, které mají doložit odpověď."
+  caption="Pozici mezi webovými odkazy a odkaz uvnitř AI odpovědi sledujte zvlášť."
+/>
+
+Schéma vychází z [principů řazení výsledků](https://developers.google.com/search/docs/ranking/principles-for-ranking-results), které Google zveřejnil 24. listopadu 2026. U [faktorů řazení](https://www.google.com/search/howsearchworks/how-search-works/ranking-results/) Google uvádí, že jejich váha závisí na povaze dotazu.
+
+V [podporovaných zemích a jazycích](https://support.google.com/websearch/answer/14901683?hl=cs) včetně Česka a češtiny se Přehled od AI může zobrazit, když systémy Googlu vyhodnotí, že s dotazem pomůže. Google může odpověď [vynechat](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality#checks-before-a-response-is-shown) kvůli bezpečnosti, pravidlům Vyhledávání nebo nedostatku spolehlivých podkladů.
+
+U Přehledu od AI Google podle [dokumentace k výběru zdrojů](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality) nejprve posoudí už seřazené výsledky. Model může dohledat další stránky k dílčím otázkám. Při výběru odkazů Google zohledňuje relevanci a kvalitu z řazení, rozvržení a různorodost zdrojů.
+
+Pro podpůrný odkaz musí být stránka indexovaná a splňovat [technické podmínky pro zobrazení s úryvkem](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide#build-and-maintain-a-clear-technical-structure). Web zároveň musí být v Search Console zahrnutý do funkcí s generativní AI. Zahrnutí je výchozí volba a podřízená služba může [zdědit nastavení nadřazené](https://support.google.com/webmasters/answer/16908024?hl=cs).
+
+## U dvou <span class="hl">dotazů na jízdní kola</span> lidé <strong>potřebují jiné informace</strong>
+
+<Figure
+  src="/blog/principy-razeni-google/dva-dotazy.webp"
+  width={1360}
+  height={1000}
+  alt="Modelový příklad cyklodílny. Kdo hledá servis jízdních kol v Brně, potřebuje vědět, kde a kdy má dílna otevřeno a jak ji kontaktovat. Kdo se ptá, jak poznat opotřebený řetěz, potřebuje návod s ukázkou měření."
+  caption="V modelovém příkladu má stránka dílny pomoct s návštěvou provozovny. Návod má čtenáře provést kontrolou řetězu."
+/>
+
+[Podle Googlu](https://developers.google.com/search/docs/fundamentals/how-search-works#serving) se skladba výsledků mění podle dotazu a relevanci může ovlivnit i místo, jazyk nebo zařízení. V návodu na kontrolu řetězu třeba ukažte na vlastní fotce, kam přiložit měřidlo a jak hodnotu přečíst.
+
+## <span class="hl">Testování řazení</span> sleduje <strong>užitečnost celé stránky výsledků</strong>
+
+Podle Googlu se při testování změn posuzuje přínos celé stránky s výsledky, včetně různých typů obsahu. [Hodnotitelé](https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/) pomáhají porovnat kvalitu výsledků. Jejich hodnocení přímo nemění pozici konkrétní stránky. Ruční zásahy do řazení Google popisuje jako výjimku kvůli zákonným povinnostem a uplatňování pravidel obsahu.
+
+<Insight tone="warn" label="Četnost odkazů a důvod jejich výběru">
+Google uvádí, že při řazení žádný výsledek nezvýhodňuje. Ve [vzorku odpovědí z režimu AI](https://www.tryprofound.com/blog/google-com-is-now-ai-mode-s-2-cited-domain) zaznamenala společnost Profound od 15. dubna do 30. června 2026 nárůst podílu odkazů na google.com. Většinu růstu tvořily odkazy na firemní profily a produktové panely. Četnost odkazů sama neukazuje důvod jejich výběru ani kolik lidí na ně kliklo.
+</Insight>
+
+## Na <span class="hl">vlastním webu</span> sledujte <strong>pozici a kliknutí z AI zvlášť</strong>
+
+Ruční hledání ukáže podobu výsledků pro konkrétní dotaz. V [přehledu výkonu v generativní AI](https://support.google.com/webmasters/answer/16984139?hl=cs) najdete za vybranou stránku souhrn kliknutí a zobrazení z Přehledu od AI a režimu AI. Jednotlivé dotazy, pozice ani experimenty v Search Labs přehled neuvádí.
+
+Přehled může chybět při malém počtu zobrazení nebo vyloučení webu z funkcí AI. Až stránku upravíte, v [Kontrole adresy URL](https://support.google.com/webmasters/answer/9012289?hl=cs) ověřte stav indexace a datum posledního procházení. [Rozbor kliknutí a CTR](/blog/kliky-ai-search-console/) vysvětluje, jak dostupné údaje porovnávat.
+
+<Stepper steps={[
+  { title: "Zapište výchozí výsledky", desc: "U jednoho dotazu zapište datum, zařízení, oblast, jazyk a personalizaci. Zapište pozici stránky mezi webovými odkazy. Poznamenejte také, zda se objevil Přehled od AI a jestli na stránku odkázal. Máte-li přehled výkonu v generativní AI, uložte výchozí zobrazení a kliknutí pro její kanonickou adresu, období a filtry." },
+  { title: "Doplňte odpověď, která lidem schází", desc: "Vyberte jednu obsahovou mezeru. V návodu třeba doplňte snímek kroku, u kterého si lidé nemohou ověřit, zda postupují správně." },
+  { title: "Zkontrolujte stejnou stránku po změně", desc: "Až Google upravenou stránku znovu projde a eviduje ji v indexu, zopakujte hledání za stejných podmínek. Pro srovnání údajů o stránce použijte stejně dlouhá období a stejné filtry. Příčinu případné změny z tohoto srovnání samotného neurčíte." },
+]} />
+
+Pokud potřebujete zjistit, co se o vaší značce objevuje v AI odpovědích a kde obsah neodpovídá na otázky zákazníků, [Audit AI viditelnosti](/audit/) ukáže mezery a sestaví prioritní seznam úprav.
+
+*Stav dokumentace ověřen 14. prosince 2026. Schémata vycházejí z veřejných principů a modelového příkladu.*

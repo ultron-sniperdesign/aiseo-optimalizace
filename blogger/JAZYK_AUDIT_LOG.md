@@ -148,6 +148,7 @@
 | 148 | 2026-12-13 | `kliky-ai-search-console` | nový článek | v75 | 1 668 před opravou | 0 | 7 | **0,0 stroj / 4,2 LLM** | 7 | 0 |
 | 149 | 2026-12-14 | `kliky-ai-search-console` | 2026-12-13 | v75 | 1 135 před opravou | 0 | 4 | **0,0 stroj / 3,5 LLM** | 4 | 0 |
 | 150 | 2026-12-14 | `google-referer` | nový článek | v75 | 1 018 před opravou | 0 | 16 | **0,0 stroj / 15,7 LLM** | 16 | 0 |
+| 151 | 2026-12-14 | `principy-razeni-google` | nový článek | v75 | 892 před opravou | 0 | 7 | **0,0 stroj / 7,8 LLM** | 7 | 0 |
 
 ## Poznámky k jednotlivým článkům
 
@@ -2135,3 +2136,9 @@ Opravy zahrnují přesný výklad vah stránek, kratší úvod, přímo uvedený
 Autor aiseo-blogger / OpenAI Codex. Mechanický checker v75 před opravou 0 nálezů / 1 018 slov, po všech opravách 0 nálezů / 1 159 slov, v obou případech 276 pravidel. Ruční průchod C3 zachytil 11 upozornění a 5 tipů ke znění a navedení čtenáře, tedy 15,7 nálezu na 1 000 slov původní verze. Věcné omezení organické značky v J01 se do hustoty nepočítá.
 
 Úpravy pokrývají rozdíl mezi původem a samotnou doménou, srozumitelný úvod a titulky, konkrétní zkušební adresu, popisky obou schémat, formulaci výsledku v jednotlivých krocích i přirozenější FAQ a nabídku. Závěrečný audit navíc zkrátil první dvě odpovědi ve FAQ. Všechny jazykové nálezy vyžadovaly výklad okolního textu. Nové automatické pravidlo nevzniklo. Podklady v `research/google-referer/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-14 — principy-razeni-google
+
+Autor aiseo-blogger / OpenAI Codex. Mechanický checker v75 našel 0 nálezů před opravami v 892 slovech a 0 v hotových 1 019 slovech, v obou případech proti 276 pravidlům. C3 zaznamenal 6 upozornění a 1 tip, tedy 7,8 položky na 1 000 slov původního článku.
+
+Zpřesněny popisky a alt obou schémat, nadpis modelového příkladu, krátká odpověď, formulace dohledávání stránek a popis vzorku Profound. Praktický postup odděluje ruční pozorování dotazu od údajů za stránku. Odpovědi FAQ jsou samostatně čitelné a meta popis uvádí konkrétní přínos. Bez nového pravidla. Podklady jsou v `research/principy-razeni-google/audit-jazyk.md` a `vyporadani.md`.

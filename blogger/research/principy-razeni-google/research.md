@@ -1,0 +1,47 @@
+# Principy řazení Googlu a Přehled od AI
+
+14. 12. 2026 · aiseo-blogger / OpenAI Codex
+
+## Výběr tématu
+
+- Po fetchi je lokální main shodná s origin/main na `b91781c`. První způsobilý řádek 298, `principy razeni vysledku google`, kategorie `analysis`. Celé pokyny přečtené. Ř. 290 výslovně čeká po 1. 1. 2027, ř. 291 na zpřístupnění SeLLMa a Search API pro firmy. [Seznam zatím uvádí začátek roku 2027](https://blog.seznam.cz/2026/11/seznam-meetup-2026-vlastni-modely-platici-agenti-a-trojske-kone-v-open-weight-modelech/). Ř. 293 čeká na ovládání po stránkách. [Nápověda](https://support.google.com/webmasters/answer/16908024?hl=en) popisuje služby a jejich podřízené služby, včetně předpon cest. Samostatnou funkci na jednotlivé stránky se před březnem 2027 nepodařilo doložit. Čekající řádky se nemění.
+- Kolize: sken názvů, metadat a tematických nadpisů všech 203 článků, vyhledání variant principů řazení, výběru typů výsledku, zdrojů a zvýhodňování v článcích, sekcích i pilíři. Podrobně přečteny `jak-google-vybira-zdroje-ai-odpovedi` (kroky výběru zdrojů a hlášení chybných citací), `google-cituje-sam-sebe` (pozorování Profound) a související pasáže `kliky-ai-search-console` (aktuální metriky a přenos do GA4). Nový článek staví na rozdílu mezi výběrem typu výsledku na stránce a výběrem odkazu v odpovědi. Odkazuje na původní zdroje, rozbor CTR a nabídku auditu. Na první dva starší články kvůli rozsahu doložení neodkazuje. Pro přehled metrik je už otevřený blok oprav; přidán konkrétní záznam k textu o zdrojích, viz fronta k aktualizaci.
+- Konkurence: [PPC Land](https://ppc.land/google-publishes-its-search-ranking-principles-23-days-before-a-uk-deadline/) klade důraz na britský kontext a oznámení aktualizací. [MarTech Edition](https://martechedition.com/news/google-ranking-principles-ai-answers-pick-links/) spojuje přehled dokumentace s výběrem odkazů. Český text přidává rozlišení úrovní a vlastní ilustraci praktického rozhodnutí pro lokální web. Britský kontext ani právní interpretaci do výkladu nepřebírá.
+
+## Co je ověřeno a čím
+
+- **Dokumentace:** [záznam Google Search Central z 24. 11.](https://developers.google.com/search/updates?hl=en#november-2026) potvrzuje zveřejnění nové dokumentační sekce. V ní jsou [principy řazení](https://developers.google.com/search/docs/ranking/principles-for-ranking-results) a samostatný [popis odkazů v generativních odpovědích](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality). Zveřejnění dokumentace samo nedokládá nasazení nového způsobu řazení.
+- **Rozhraní:** auditor otevřel [veřejný snímek od Googlu z 1. 12.](https://developers.google.com/static/search/blog/images/san-genai-web-fullnav.png) a ověřil kliknutí, zobrazení, CTR a členění podle stránek, zemí, zařízení a dnů. Dostupnost u jednotlivých služeb dokládá [nápověda](https://support.google.com/webmasters/answer/16984139?hl=cs). Ukázka dotazů v druhém schématu je model. Práce nepoužila přihlášený účet ani pozorované české výsledky.
+- **Měření:** žádná vlastní měření pozic, zobrazení, účtů ani tržeb. Srovnání s [původním pozorováním Profound z 14. 7.](https://www.tryprofound.com/blog/google-com-is-now-ai-mode-s-2-cited-domain), období 15. 4. až 30. 6. 2026, vzorek režimu AI. Nárůst podílu google.com vysvětlovala hlavně dvě umístění odkazů na firemní profily a produktové panely. Autor je komerční dodavatel a o výběru ani chování lidí jeho četnosti nerozhodují. Kontrola [nezávislého zpravodajství](https://www.searchenginejournal.com/google-is-ai-modes-no-2-cited-domain-data-shows/582941/) a [dalšího popisu metodiky](https://searchengineland.com/ai-mode-cites-google-report-482463).
+- **Nelze ověřit:** váhy pro konkrétní dotaz, důvod vybrání konkrétního panelu, dopad na české weby ani příčinu změny po jedné úpravě. Výroky o rovnosti hodnocení a zásazích jsou veřejná vyjádření Googlu; statistika výskytu není testem, zda se podle tohoto principu systémy skutečně chovají.
+
+| Tvrzení | Podmínka nebo mez | Zdroj |
+|---|---|---|
+| R1 · Google uvádí společné hledisko užitečnosti k dotazu a stejná kritéria pro různé typy výsledků | Automatické rozhodnutí o výběru zobrazení i umístění. Přehled funguje v podporovaných zemích a jazycích, mezi nimi v Česku a češtině. Bezpečnost, pravidla a podklady mohou zobrazení vyloučit. | [Principy řazení](https://developers.google.com/search/docs/ranking/principles-for-ranking-results), [popis kontextu dotazu](https://developers.google.com/search/docs/fundamentals/how-search-works#serving), [dostupnost Přehledů](https://support.google.com/websearch/answer/14901683?hl=cs), [kontroly před zobrazením](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality#checks-before-a-response-is-shown) |
+| R2 · Google vybírá také podpůrné odkazy v Přehledu od AI a režimu AI | U Přehledu od AI jako podklad nejdřív posoudí seřazené výsledky. Výběr vyvažuje relevanci, kvalitu, rozvržení a různorodost zdrojů. Stránka musí být indexovaná a způsobilá k úryvku po technické stránce, web zahrnutý do funkcí AI v Search Console. | [Attribution and factuality](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality), [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) |
+| R3 · Google popisuje testy celé stránky a hodnotitele | Známka hodnotitele nemění pozici konkrétního webu. Ruční zásahy podle Googlu kvůli zákonným povinnostem a pravidlům obsahu. Zásada o zvláštním zacházení samostatně v Honest Results Policy. | [Principy řazení](https://developers.google.com/search/docs/ranking/principles-for-ranking-results), [Rigorous testing](https://www.google.com/search/howsearchworks/how-search-works/rigorous-testing/), [Honest Results Policy](https://www.google.com/search/howsearchworks/our-approach/honest-results/) |
+| R4 · Ve výběru Profound vzrostl podíl odkazů na doménu google.com | Týká se režimu AI a konkrétního vzorku. Příčina, pozice v klasickém vyhledávání a skutečné prokliky nebyly touto statistikou zjištěny. | [Profound, výsledky a graf](https://www.tryprofound.com/blog/google-com-is-now-ai-mode-s-2-cited-domain) |
+| R5 · Ruční pozorování a Search Console se doplňují | Ruční hledání ukazuje konkrétní situaci. Přehled generativní AI slučuje Přehled od AI a režim AI, nabízí stránky, kliknutí i zobrazení. Jednotlivé dotazy, pozice odkazů a experimenty Search Labs jsou mimo rozsah. Změny mají víc příčin. | [AI výkon ve Vyhledávání](https://support.google.com/webmasters/answer/16984139?hl=cs), [porovnávání období](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops#analyze-your-search-traffic-drop-pattern) |
+| R6 · CTA na Audit AI viditelnosti | Pozorování značky, obsahové mezery a prioritní seznam. Aktuální datový modul potvrzuje stejný rozsah, měření pozic ani slib citace se do nabídky nekopírují. | [Audit AI viditelnosti](https://aiseo-optimalizace.cz/audit/), `src/content/pages/audit.ts` |
+
+## Hledanost a FAQ
+
+Marketing Miner jednou, 8 českých dotazů, 24 kreditů, 2 odpovědi. `google ai overviews` 70, `google ranking` 60 jako odhad měsíční hledanosti, širší než téma článku. U konkrétních českých formulací nástroj údaj nevrátil. Google Suggest vrátil `jak funguje vyhledávání google` a pro druhý okruh `přehled od ai google` či `přehled od ai pro toto vyhledávání není k dispozici`. Google Trends zastavil plánovaný dotaz s HTTP 429. Žádné použitelné trendové hodnoty ani rising queries, další volání by nepřineslo potřebný doklad. Exporty zůstávají mimo Git v `Data Drive/data/2026-12-14_principy-razeni-google/`.
+
+| Otázka | Východisko |
+|---|---|
+| Podle čeho se řadí výsledky | Google Suggest k formulaci „jak funguje vyhledávání google“, R1 |
+| Kdy se zobrazí Přehled od AI | Google Suggest ke zprávě, že Přehled u hledání není dostupný, R1 |
+| Zaručí první pozice odkaz | Praktická otázka z předchozího článku o výběru zdrojů, R2 |
+| Mohou hodnotitelé ručně měnit pozice | Rozlišení testů a ručního zásahu v R3 |
+| Jak poznat kliknutí z Přehledu od AI | Praktická otázka z rozboru CTR, omezení v R5 |
+
+## Úloha vizuálů
+
+1. **Co Google vybírá:** první grafika hned pod prvním H2 nahrazuje odstavec o výběru typu výsledku a o výběru zdrojů. R1 a R2. Jde o dvě úlohy, žádná šipka mezi nimi nepředstírá přesný průběh systému.
+2. **Jedna dílna, dva dotazy:** druhá grafika přebírá dvojici modelových situací pro praktickou otázku, co má člověk u firmy nebo v návodu najít. Oba příklady jsou označené přímo v obrázku a v popisku. R1, příklad o cykloservisu vytvořený pro článek.
+3. **Zkouška na vlastním webu:** Stepper drží postup s výchozím stavem, jednou obsahovou změnou a srovnáním. OG představuje téma na kartě a v úvodu.
+
+## Kandidát do plánu
+
+„Přesměrování na adresu blokovanou v robots.txt“ vychází z [doplnění dokumentace 7. 12.](https://developers.google.com/search/updates?hl=en#december-2026) a [doporučení k diagnostice procházení](https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors#see-if-any-parts-of-your-site-are-not-crawled-but-should-be). Google výslovně popisuje kontrolu pravidel na každém kroku řetězce a vykázání blokace u původní adresy. Doplnění zpřístupňuje starší doporučení v aktuální dokumentaci. V plánu ani v publikovaném korpusu se samostatné zpracování nenašlo. Cílené srovnání odlišilo obecný migrační checklist, diagnostiku blokace na CDN a vysvětlení přístupu AI robotů.
