@@ -1,0 +1,99 @@
+---
+title: "Návštěvy z Googlu: co zjistíte z hlavičky Referer"
+seoTitle: "Hlavička Referer: jak poznat návštěvy z Googlu"
+description: "Dvě schémata ukazují, co poznáte z hlavičky Referer, kdy pomůže googsrc=ai-uk a jak na vlastním webu ověřit, že přesměrování značku zachová."
+answer: "Referer je hlavička HTTP s údajem o odkazující stránce. U webového Vyhledávání Google může obsahovat jen původ, například https://www.google.com/. Z něj typ výsledku nepoznáte. Google přidává googsrc=ai-uk při kliknutí ve Spojeném království na organický odkaz v Přehledu od AI, režimu AI nebo generativní funkci feedu Objevit. Značka může zůstat i ve sdíleném odkazu."
+slug: "google-referer"
+category: "tutorial"
+tags:
+  - "mereni"
+  - "ai-platformy"
+published: "2026-12-14"
+updated: "2026-12-14"
+keywords:
+  - "http referer"
+  - "hlavička referer"
+  - "referer header"
+  - "referrer policy"
+  - "google referer"
+  - "googsrc ai uk"
+  - "měření návštěv z Googlu"
+variant: "rich"
+faq:
+  - q: "Co znamená Referer v serverovém záznamu?"
+    a: "Hlavička Referer uvádí údaje o odkazující stránce a může chybět. Podle nastavení může obsahovat i cestu a parametry odkazující adresy. U webového Vyhledávání Google pravidlo origin ponechá jen původ, například https://www.google.com/."
+  - q: "Poznám z google.com, že návštěva přišla z Přehledu od AI?"
+    a: "Samotná doména google.com typ výsledku u jednotlivé návštěvy nerozlišuje. Pokud je přehled výkonu v generativní AI ve Vyhledávání pro váš web dostupný, Search Console v něm ukazuje souhrn organických kliknutí z Přehledu od AI a režimu AI. Experimenty v Search Labs přehled vynechává."
+  - q: "Přidává Google parametr googsrc=ai-uk i při kliknutí z Česka?"
+    a: "Google tuto značku dokumentuje pro kliknutí uživatelů ve Spojeném království. Nerozhoduje sídlo ani doména cílového webu. Označený odkaz se ale dá sdílet, takže samotná značka u konkrétní návštěvy neprokazuje, kde se návštěvník právě nachází."
+  - q: "Znamená prázdná hlavička Referer přímou návštěvu?"
+    a: "Z prázdné nebo chybějící hlavičky Referer zdroj návštěvy neurčíte. Hlavička může chybět kvůli nastavení prohlížeče, ochraně soukromí nebo způsobu otevření odkazu. Zařazení relace v GA4 závisí také na pravidlech analytiky a dalších údajích, které má k dispozici."
+  - q: "Proč se liší počty kliknutí v Search Console a relací v GA4?"
+    a: "Search Console počítá kliknutí na odkaz a GA4 relace zaznamenané na webu. K rozdílu může přispět blokované měření, přesměrování nebo odlišný rozsah placené a organické návštěvnosti. Porovnávejte stejné období a odpovídající skupiny stránek a zdrojů."
+---
+
+import Figure from "../../components/blocks/Figure.astro";
+import Insight from "../../components/blocks/Insight.astro";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+V serverovém záznamu požadavku na produktovou stránku vidíte v hlavičce `Referer` hodnotu `https://www.google.com/`. Doména napoví, odkud požadavek přišel. Konkrétní funkci Googlu z ní nepoznáte. Další stopu hledejte v parametrech vstupní adresy.
+
+## <span class="hl">Hlavička Referer</span> dává <strong>vodítko ke zdroji návštěvy</strong>
+
+<Figure
+  src="/blog/google-referer/jak-cist-signaly.webp"
+  alt="Doména v hlavičce ukazuje na Google. Typ výsledku z ní nepoznáte. Parametr googsrc=ai-uk přidává Google při organických kliknutích z funkcí AI ve Vyhledávání a feedu Objevit, pokud uživatel klikne ve Spojeném království. Značka může zůstat i ve sdíleném odkazu. Když chybí hlavička i parametr, z těchto údajů zdroj neurčíte."
+  caption="Doménu hledejte v hlavičce Referer. Značku googsrc=ai-uk hledejte ve vstupní adrese. Pokud se v ní přenesla sdílením, k potvrzení zdroje potřebujete další údaj."
+  width={1360}
+  height={1152}
+/>
+
+Podle [dokumentace Googlu](https://developers.google.com/search/docs/monitor-debug/identify-google-search-traffic) může hlavička z webového Vyhledávání obsahovat například `https://www.google.com/` nebo obdobnou adresu s místní doménou. Cestu k výsledkům ani dotaz uživatele v tomto případě neobsahuje. Stejný původ se může objevit u odkazu z feedu Objevit, Obrázků i reklamy. U aplikace Google pro Android může při otevření odkazu v kartě prohlížeče začínat hlavička schématem `android-app:`.
+
+## Kdy Google přidává <span class="hl">googsrc=ai-uk</span> ve <strong>Spojeném království</strong>
+
+Google [1. prosince 2026 doplnil do dokumentace](https://developers.google.com/search/updates#december-2026) parametr `googsrc=ai-uk`. Přidává ho do adresy, když uživatel ve Spojeném království klikne na organický odkaz v Přehledu od AI, režimu AI nebo generativní funkci ve feedu Objevit. Značku nepřidává do odkazů Google Ads. Může se objevit i v adrese českého webu.
+
+<Insight tone="warn" label="Značka může zůstat ve sdíleném odkazu">
+Když někdo přepošle celou vstupní adresu, přepošle i její parametry. [Takové odkazy se už objevily ve veřejných příspěvcích](https://www.searchenginejournal.com/google-uk-ai-click-tag-shared-links/600178/). U označených návštěv si zapište také dostupný zdroj. Když vidíte sociální síť, mohla se značka přenést sdílením. Pokud údaj o zdroji chybí, uveďte původ jako neurčený.
+</Insight>
+
+Značka je u všech tří funkcí stejná. Návštěva uživatele v Česku může přijít z funkce AI ve Vyhledávání Google i bez ní.
+
+## Na <span class="hl">vlastním webu</span> ověřte, <strong>kde značka zůstane</strong>
+
+Použijte prostředí, které odesílá měření do samostatné testovací služby GA4. Na testovacím zařízení [zapněte režim ladění](https://support.google.com/analytics/answer/7201382?hl=cs), například přes Google Tag Assistant. Jako první stránku nové relace otevřete zkušební adresu, která se přesměruje, třeba `/stary-produkt/?googsrc=ai-uk`. Ručně přidaná značka slouží ke zkoušce průchodu parametru.
+
+<Figure
+  src="/blog/google-referer/cesta-parametru.webp"
+  alt="Tři místa kontroly. U prvního požadavku na server ověřte vstupní adresu, po přesměrování ověřte cílovou adresu a v GA4 ověřte parametr u prvního zaznamenaného zobrazení stránky v relaci."
+  caption="Značka může zůstat po přesměrování v adrese. Samostatně ověřte, zda ji zaznamenalo i měření."
+  width={1360}
+  height={920}
+/>
+
+V serverových záznamech vybírejte požadavky na vstupní stránky. Započtením požadavků na obrázky, styly a skripty byste nadhodnotili počet příchodů. Pro samotný test můžete celý řetězec přesměrování zkontrolovat i v [záznamu síťových požadavků prohlížeče](https://developer.chrome.com/docs/devtools/network/reference/#preserve-log).
+
+V DebugView otevřete první zaznamenané zobrazení stránky v relaci (`page_view`) z testovacího zařízení. V adrese `page_location` hledejte `googsrc=ai-uk`. Toto zobrazení určuje [vstupní stránku včetně parametrů](https://support.google.com/analytics/answer/12931766?hl=en). Pokud se událost neobjeví, zkontrolujte režim ladění, cíl měření a souhlas s měřením. Pokud je značka jen v cílové adrese, ověřte, zda ji [GA4 při sběru neodstraňuje](https://support.google.com/analytics/answer/13544947?hl=en).
+
+V běžném vyhodnocení si vedle vstupní adresy zobrazte i zdroj a médium relace. Jejich hodnota závisí na údajích, které [GA4 získala při zpracování návštěvy](https://support.google.com/analytics/answer/11242841?hl=en). Z domény Google v hlavičce samotné placený a organický výsledek nerozlišíte.
+
+## <span class="hl">Search Console</span> počítá kliknutí, <strong>GA4 měří relace</strong>
+
+Pokud je pro váš web dostupný [přehled generativní AI ve Vyhledávání](https://support.google.com/webmasters/answer/16984139?hl=cs), najdete v něm organická kliknutí z Přehledu od AI a režimu AI společně. Experimenty v Search Labs ani aplikaci Gemini přehled nezahrnuje. Pro generativní funkce ve feedu Objevit má Google [samostatný přehled](https://support.google.com/webmasters/answer/16983858?hl=cs). Podle nápovědy mohou oba přehledy chybět při malém počtu zobrazení nebo vyloučení webu z funkcí AI. [Jak číst kliknutí a CTR ve Vyhledávání](/blog/kliky-ai-search-console/) rozebíráme zvlášť.
+
+Když člověk klikne a stránku zavře před spuštěním měření, [Search Console může započítat kliknutí a GA4 nezaznamenat relaci](https://developers.google.com/search/docs/monitor-debug/google-analytics-search-console). Po propojení služeb a zveřejnění kolekce Search Console v GA4 nabízí [přehled generativní AI](https://support.google.com/analytics/answer/19061024?hl=en) kliknutí z Přehledu od AI a režimu AI. Tato kliknutí pocházejí ze Search Console.
+
+Pro britský vzorek vyberte v GA4 relace ze Spojeného království se značkou ve vstupní adrese. V dostupných přehledech Search Console vyberte stejnou zemi a kliknutí z Vyhledávání a feedu Objevit uvádějte zvlášť. Vstupní adresy přiřaďte ke kanonickým adresám v Search Console a sjednoťte období. U denních dat zohledněte časová pásma. Rozdíl mezi kliknutími a relacemi neukazuje počet chybějících návštěv z AI.
+
+## Jak do <span class="hl">vyhodnocení</span> zapsat <strong>zdroj návštěvy</strong>
+
+<Stepper steps={[
+  { title: "Vyberte konkrétní vstupní stránku", desc: "Ze serverového záznamu si opište zvlášť hlavičku Referer a parametry vstupní adresy." },
+  { title: "Zkontrolujte parametr po přesměrování", desc: "Ověřte značku v cílové adrese a v prvním zaznamenaném zobrazení stránky v relaci." },
+  { title: "Zapište požadavky, relace a kliknutí odděleně", desc: "Požadavky se značkou vezměte ze serverových záznamů, relace se značkou ve vstupní adrese z GA4 a kliknutí z příslušných přehledů v Search Console. U nejasných případů uveďte zdroj jako neurčený." },
+]} />
+
+Pokud po kontrole měření upravujete i hlavní stránku, v [návodu zdarma](/navod-zdarma/) najdete vzor rozvržení s poznámkami k hlavnímu nadpisu, krátké odpovědi a otázkám zákazníků.
+
+*Stav dokumentace ověřen 14. prosince 2026. Schémata jsou ilustrační a nevycházejí ze záznamů návštěvníků.*

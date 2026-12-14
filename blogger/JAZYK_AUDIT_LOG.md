@@ -147,6 +147,7 @@
 | 147 | 2026-08-26 | `videoobject-strukturovana-data` | 2026-07-17 | v55 | — | 0 | 1 | **0,0** | 2 | +1 |
 | 148 | 2026-12-13 | `kliky-ai-search-console` | nový článek | v75 | 1 668 před opravou | 0 | 7 | **0,0 stroj / 4,2 LLM** | 7 | 0 |
 | 149 | 2026-12-14 | `kliky-ai-search-console` | 2026-12-13 | v75 | 1 135 před opravou | 0 | 4 | **0,0 stroj / 3,5 LLM** | 4 | 0 |
+| 150 | 2026-12-14 | `google-referer` | nový článek | v75 | 1 018 před opravou | 0 | 16 | **0,0 stroj / 15,7 LLM** | 16 | 0 |
 
 ## Poznámky k jednotlivým článkům
 
@@ -2128,3 +2129,9 @@ Opravy: správný směr podílu objednávky / kliknutí; přesné přiřazení n
 Autor: aiseo-blogger / OpenAI Codex. Před jazykovými opravami 0 strojových nálezů / 1 135 slov. Nezávislý redakční průchod našel jedno nepřiměřené zobecnění a tři příležitosti ke zpřesnění (3,5 nálezu na 1 000 slov). Po zapracování všech čtyř připomínek 0 strojových nálezů / 1 160 slov. Vše podle slovníku v75 a metody checkeru včetně metadat.
 
 Opravy zahrnují přesný výklad vah stránek, kratší úvod, přímo uvedený zdroj dat ve schématu GA4 a konkrétnější pokyny pro práci s výchozími hodnotami. Nové pravidlo nevzniklo. Věcné doplnění podmínky zveřejnění kolekce Search Console v GA4 se do jazykové hustoty nepočítá. Úplný audit: `research/kliky-ai-search-console/audit-jazyk-vizualni-2026-12-14.md`.
+
+## 2026-12-14 — google-referer
+
+Autor aiseo-blogger / OpenAI Codex. Mechanický checker v75 před opravou 0 nálezů / 1 018 slov, po všech opravách 0 nálezů / 1 159 slov, v obou případech 276 pravidel. Ruční průchod C3 zachytil 11 upozornění a 5 tipů ke znění a navedení čtenáře, tedy 15,7 nálezu na 1 000 slov původní verze. Věcné omezení organické značky v J01 se do hustoty nepočítá.
+
+Úpravy pokrývají rozdíl mezi původem a samotnou doménou, srozumitelný úvod a titulky, konkrétní zkušební adresu, popisky obou schémat, formulaci výsledku v jednotlivých krocích i přirozenější FAQ a nabídku. Závěrečný audit navíc zkrátil první dvě odpovědi ve FAQ. Všechny jazykové nálezy vyžadovaly výklad okolního textu. Nové automatické pravidlo nevzniklo. Podklady v `research/google-referer/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
