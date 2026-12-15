@@ -2142,3 +2142,9 @@ Autor aiseo-blogger / OpenAI Codex. Mechanický checker v75 před opravou 0 nál
 Autor aiseo-blogger / OpenAI Codex. Mechanický checker v75 našel 0 nálezů před opravami v 892 slovech a 0 v hotových 1 019 slovech, v obou případech proti 276 pravidlům. C3 zaznamenal 6 upozornění a 1 tip, tedy 7,8 položky na 1 000 slov původního článku.
 
 Zpřesněny popisky a alt obou schémat, nadpis modelového příkladu, krátká odpověď, formulace dohledávání stránek a popis vzorku Profound. Praktický postup odděluje ruční pozorování dotazu od údajů za stránku. Odpovědi FAQ jsou samostatně čitelné a meta popis uvádí konkrétní přínos. Bez nového pravidla. Podklady jsou v `research/principy-razeni-google/audit-jazyk.md` a `vyporadani.md`.
+
+## 2026-12-15 — zmeny-razeni-google
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 našel 1 výskyt v 902 slovech před opravou a 0 v hotových 1 074 slovech, obojí proti 276 pravidlům. Jediný výskyt byl anglický citovaný popisek tlačítka. V návodu je nyní český název doložený veřejnou nápovědou. C3 zaznamenal pět upozornění a šest tipů, tedy 12,2 nálezu na 1 000 slov původního návrhu.
+
+Zpřesněny popisky a alt obou schémat, výběr celých týdnů v Search Console, zadání podkladů k hlášení a podmínka převzetí hashtagu. Výklad vyžaduje kontext, nové pravidlo ve slovníku nevzniklo. Podklady v `research/zmeny-razeni-google/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.

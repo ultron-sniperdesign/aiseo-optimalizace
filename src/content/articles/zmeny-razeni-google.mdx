@@ -1,0 +1,89 @@
+---
+title: "Jak zjistit, kdy proběhla aktualizace řazení Googlu, a nahlásit problém"
+seoTitle: "Aktualizace řazení Googlu: ověření a hlášení problémů"
+description: "Zjistěte, kde Google oznamuje změny řazení, které týdny po jádrové aktualizaci porovnat v Search Console a co uvést v hlášení."
+answer: "Google Search Status Dashboard je oficiální přehled oznámených změn řazení. V Search Console srovnejte celý týden po dokončení jádrové aktualizace s týdnem před spuštěním. Ověřený vlastník k hlášení dokončené významné změny v Search Console připojí hashtag ze zprávy o dokončení. Pro případ, že ve zprávě chybí, Google další postup nepopisuje."
+slug: "zmeny-razeni-google"
+category: "tutorial"
+tags:
+  - "mereni"
+  - "strategie"
+published: "2026-12-15"
+updated: "2026-12-15"
+keywords:
+  - "aktualizace řazení Googlu"
+  - "google core update"
+  - "google ranking update"
+  - "google search status dashboard"
+  - "aktualizace algoritmu Google"
+  - "zpětná vazba Search Console"
+variant: "rich"
+faq:
+  - q: "Kde zjistím, jestli Google spustil core update?"
+    a: "V historii řazení v Google Search Status Dashboard otevřete záznam aktualizace a hledejte zprávu o jejím spuštění. Datum samotné položky může patřit předběžnému oznámení. Po dokončení Google do stejného záznamu přidává zprávu o konci nasazování."
+  - q: "Které dny mám v Search Console porovnat po jádrové aktualizaci?"
+    a: "Počkejte, až budou v Search Console dostupná data za celý týden po dokončení jádrové aktualizace. Srovnejte ho s týdnem před spuštěním. V obou obdobích použijte stejný typ vyhledávání a stejné filtry."
+  - q: "Kde získám hashtag pro zpětnou vazbu k aktualizaci?"
+    a: "V detailu aktualizace v Google Search Status Dashboard vyhledejte zprávu o dokončení. Hashtag z této zprávy zkopírujte do pole pro zpětnou vazbu v Search Console. Pro případ, že hashtag chybí, Google další postup nepopisuje."
+  - q: "Vrátí mi zpětná vazba dřívější pozici ve Vyhledávání?"
+    a: "Google vyhodnocuje zpětnou vazbu souhrnně, aby našel problémy společné více případům. Hlášení nevede k ruční úpravě pozice konkrétní adresy. Pokud Search Console ukazuje ruční zásah, opravte všechny problémy na dotčených stránkách a ověřte, že k nim má Google přístup. Pak požádejte o kontrolu v přehledu Ručně provedené zásahy."
+---
+
+import Figure from "../../components/blocks/Figure.astro";
+import Insight from "../../components/blocks/Insight.astro";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+Pokud vám ubylo kliknutí z výsledků Googlu, otevřete v historii řazení záznam příslušné aktualizace. Datum v seznamu může označovat předběžné oznámení. Správná data nasazování použijete ke srovnání výkonu a výsledky můžete přiložit ke zpětné vazbě.
+
+## V <span class="hl">historii řazení</span> hledejte <strong>začátek a konec nasazování</strong>
+
+V [historii řazení (Ranking)](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) otevřete konkrétní záznam a přečtěte jeho zprávy. Například 24. listopadu 2026 Google [oznámil prosincovou jádrovou aktualizaci](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X). Ve zprávě uvedl, že ji teprve plánuje na prosinec. Ve stejný den ale [dokončil listopadovou aktualizaci](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc). Stejné datum tu označuje dvě různé události. [Prosincová aktualizace proti spamu](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z) má vlastní záznam a proběhla od 8. do 9. prosince. Po změně pozic při takové aktualizaci Google doporučuje [prověřit dodržování pravidel proti spamu](https://developers.google.com/search/docs/ranking/spam-updates).
+
+<Figure
+  src="/blog/zmeny-razeni-google/ktere-dny-srovnat.webp"
+  width={1360}
+  height={1230}
+  alt="Listopadová jádrová aktualizace Googlu 2026. Týden A je 3.–9. listopadu, týden B 25. listopadu až 1. prosince. Dny nasazování od 10. do 24. listopadu vynechte. Až budou v Search Console úplná data za oba týdny, porovnejte je při stejných filtrech."
+  caption="Po listopadové jádrové aktualizaci porovnejte týden od 3. do 9. listopadu s týdnem od 25. listopadu do 1. prosince 2026. Dny nasazování vynechte."
+  credit="Zdroj dat o nasazování: Google Search Status Dashboard."
+/>
+
+Google v [návodu k jádrovým aktualizacím](https://developers.google.com/search/docs/ranking/core-updates) doporučuje s rozborem počkat alespoň celý týden od dokončení. Panel i denní údaje Search Console používají [pacifický čas](https://support.google.com/webmasters/answer/17011259?hl=cs). Pro další oznámení si můžete přidat [kanál Atom](https://status.search.google.com/en/feed.atom) do RSS čtečky. [Google Search Central](https://developers.google.com/search/docs/ranking/stay-informed) uvádí jako další zdroje svůj blog a přehled změn dokumentace.
+
+Jak Google vybírá různé typy výsledků včetně Přehledu od AI, popisují [principy řazení Googlu](/blog/principy-razeni-google/).
+
+## V <span class="hl">Search Console</span> srovnejte <strong>výkon stejných stránek a dotazů</strong>
+
+Při [porovnávání v přehledu výkonu](https://support.google.com/webmasters/answer/17011165?hl=cs) si připravte termíny a vyberte typ vyhledávání.
+
+<Stepper steps={[
+  { title: "Vyberte dvě vlastní období", desc: "Po dokončení jádrové aktualizace počkejte na úplná data za týden. V přehledu Výkon vyberte typ vyhledávání Web: textové. Ve filtru Datum zvolte Porovnat a vyberte sedm dní před spuštěním a sedm dní po dokončení. Ponechte stejné filtry, například Česko a mobil." },
+  { title: "Zjistěte, které stránky přišly o kliknutí", desc: "Na kartě Stránky najděte adresy s největším úbytkem kliknutí. Kliknutím na řádek vyfiltrujte jednu adresu a přepněte na kartu Dotazy. Zapněte průměrnou pozici. U zobrazených dotazů zkontrolujte, zda vedle kliknutí ubyla i zobrazení nebo se zhoršila pozice." },
+  { title: "Uložte srovnání a použité filtry", desc: "Uložte srovnání, období a použité filtry. Jiné typy vyhledávání, třeba Obrázky, porovnejte samostatně. U multimodálního vyhledávání můžete porovnat stránky. Údaje po dotazech tam Google neuvádí." },
+]} />
+
+<Insight tone="warn" label="Další příčiny poklesu">
+Prověřte také změny na vlastním webu, poptávku a [oznámené chyby v datech](https://support.google.com/webmasters/answer/6211453?hl=cs). Například chyba v záznamu zobrazení z 9.–11. listopadu 2026 zasáhla poslední den týdne A v samostatném přehledu výkonu generativní AI. Příklad výše používá běžný přehled výsledků Vyhledávání. Shoda termínů sama příčinu poklesu neukáže.
+</Insight>
+
+U výrazného a trvalého propadu postupujte podle [návodu Googlu k poklesu návštěvnosti](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops). Ukáže, jak podle průběhu hledat technické potíže, sezónnost nebo změny řazení. Menší posun pozice u jinak dobře fungující stránky podle Googlu zpravidla nevyžaduje zásadní přepis obsahu.
+
+## Jak v <span class="hl">Search Console</span> <strong>nahlásit problém s řazením</strong>
+
+<Figure
+  src="/blog/zmeny-razeni-google/kam-s-problemem.webp"
+  width={1360}
+  height={1310}
+  alt="Tři cesty v Search Console. Ověřený vlastník může k dokončené významné změně řazení oznámené Googlem poslat zpětnou vazbu s hashtagem ze zprávy o dokončení. U ručního zásahu opravte všechny problémy na dotčených stránkách a požádejte o kontrolu. U stránky z vybrané služby prověřte stav v indexu v Kontrole adresy URL."
+  caption="Zpětná vazba k aktualizaci pomáhá Googlu hledat opakující se problémy v hlášeních od více webů."
+/>
+
+Jako ověřený vlastník webu můžete [podle pokynů Googlu](https://developers.google.com/search/docs/ranking/submit-feedback) poslat připomínku k ohlášené a dokončené významné změně řazení nebo změně pravidel, která od vás vyžaduje konkrétní kroky. Česká nápověda v navigaci Search Console uvádí volbu [Odeslat zpětnou vazbu](https://support.google.com/webmasters/answer/10272665?hl=cs#giving-feedback). Do textu vložte hashtag ze zprávy o dokončení. U listopadové aktualizace 2026 ve zprávě hashtag při ověření chyběl. Google pro takový případ další postup nepopisuje.
+
+**Přiložte snímek přehledu výkonu** a uveďte přesný dotaz, zemi a jazyk. Přidejte adresu dotčené stránky a případně adresu výsledku, na kterém je problém vidět. Napište, odkdy změnu pozorujete, jak se změnila průměrná pozice nebo počet zobrazení a co novým výsledkům schází pro daný dotaz.
+
+Hlášení k aktualizaci nevede k ruční úpravě pozice konkrétní stránky. Pokud vám Google [oznámil ruční zásah](https://support.google.com/webmasters/answer/9044175?hl=cs), opravte všechny problémy na dotčených stránkách a ověřte, že k nim má Google přístup. Pak v přehledu Ručně provedené zásahy zvolte **Požádat o kontrolu**. Pokud stránka zmizela z výsledků, vyberte v Search Console službu, do které patří. V [Kontrole adresy URL](https://support.google.com/webmasters/answer/9012289?hl=cs) ověřte, zda ji Google eviduje v indexu.
+
+Pokud rozbor ukáže, že lidem na stránce chybí odpovědi nebo důležité informace, v sadě [AI SEO Wireframe Pack](/pack/) najdete návrhy, jak je uspořádat v článcích, kategoriích a na produktových stránkách.
+
+*Postup vychází z veřejné nápovědy Googlu a ze záznamů ve stavovém přehledu ověřených 15. prosince 2026.*
