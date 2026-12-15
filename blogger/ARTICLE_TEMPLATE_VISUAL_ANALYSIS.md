@@ -1,54 +1,47 @@
 # Šablona článku Vizuální analýza
 
-Použij ji, když čtenář potřebuje přečíst data, pochopit vztah mezi dvěma jevy nebo se na základě srovnání rozhodnout. Vezmi frontmatter z [obecné šablony](ARTICLE_TEMPLATE.md) a použij `variant: "rich"`. Zařazení do kategorie odpovídá účelu článku, u rozboru dat typicky `analysis`.
+Použij ji, když čtenář potřebuje přečíst data, pochopit vztah nebo se rozhodnout. Vezmi frontmatter z [obecné šablony](ARTICLE_TEMPLATE.md) a použij `variant: "rich"`. Kategorie odpovídá účelu článku.
 
-| Část | Co čtenář dostane | Jak ji vysázet |
+| Část | Co čtenář dostane | Provedení |
 |---|---|---|
-| Krátká odpověď a úvod | Co platí a proč má smysl číst dál | `answer` ve frontmatteru. V úvodu jedna situace, ve které čtenář výsledek využije. |
-| Hlavní pointa | Odpověď na první otázku v první třetině článku | H2 s výsledkem, jeden graf nebo schéma a krátký závěr. Popisky nesou jednotky, období a zdroj, u smyšlených dat příznak modelu. |
-| Jak na vlastní případ | Výpočet, srovnání nebo vlastní použití | Druhý vizuál pouze pro jinou otázku. Pro výpočet ukaž vstupy i výsledek. Pro přesné dohledávání hodnot použij tabulku. |
-| Rozsah a meze | Odkud jsou data, kdy tvrzení platí a jak předejít chybné interpretaci | Krátké odrážky nebo `Insight`, případně schéma dvou zdrojů dat. Podmínky patří k tvrzení, které vymezují. |
-| Další krok | Co udělat s vlastním webem nebo daty | Použitelný `Stepper`, obvykle výchozí stav, jedna změna, vyhodnocení. FAQ zůstává ve frontmatteru. |
+| Krátká odpověď | Výsledek a podmínku, za které platí. | `answer` ve frontmatteru. Tělo naváže konkrétní situací. |
+| Hlavní vizuál | Jeden vztah, který je patrný na první pohled. | Časová osa, graf, výpočet nebo větvení. Vlož ho k první otázce, kterou řeší. Pod ním stačí důsledek nebo společná podmínka. |
+| Praktický postup | Jak výsledek použít na vlastním webu. | Krátké kroky, přímé odkazy nebo rozhodovací rozcestník. Každý krok začni činností. |
+| Podrobnosti | Výjimky, metoda a zdroje potřebné pro důkladné ověření. | Důležitou podmínku uveď rovnou u tvrzení. Delší vedlejší podrobnosti mohou být v nativním `details` s výstižným `summary`. FAQ zůstává ve frontmatteru. |
 
-V osnově pojmenuj jednu otázku a odpověď pro každý vizuál. Škrtni odstavce, které by po vložení jen opakovaly čísla. Uchovej v HTML stručný popisek, důležité hodnoty a podmínky. `alt` popisuje to, co obrázek sděluje. Obrázek může mít vlastní popisky, pokud jsou čitelné i na mobilu. Digitální graf sázej z konkrétních hodnot, aby měřítko, popisky a zaokrouhlení šly zkontrolovat proti podkladu.
+## Jak vybrat a navrhnout vizuál
 
-### Kostra těla MDX
+- **Graf pro množství.** Délka nebo poloha ukazuje hodnotu, společná stupnice dovolí porovnání. Použij `DataBars` nebo `DataColumns`. Pojmenuj metriku, jednotku a období přímo u grafu.
+- **Osa pro čas.** Ukaž, co se stalo před, během a po události. Pokud délka úseků vyjadřuje počet dní, drž společné měřítko. Na ose stačí data a krátké popisky. Vysvětlení zůstane vedle ní.
+- **Rozcestník pro rozhodnutí.** Zkrať každou větev na podmínku a akci. Když existuje další krok, dej mu skutečný odkaz. Podrobnost patří k cíli odkazu.
+- **Tabulka pro přesné údaje.** Použij ji, když se čtenář vrací k jednotlivým hodnotám nebo výjimkám. Malý přehled sázej v šířce textu.
+- **Obrázek pro zobrazení skutečné věci.** Snímek rozhraní ořízni na relevantní výřez. Popiš krok a zdroj v HTML. Fotka nebo ilustrace může ukázat prostředí, výsledek nebo konkrétní část postupu.
+
+Klíčová čísla, názvy, závěry a podmínky sázej jako viditelný text ve vykresleném HTML. Popisky grafu navážou na stejná data. Textové karty, seznamy instrukcí a odstavce se do obrázků nerasterizují. `alt` popisuje funkci skutečného obrázku. Data a vztahy zůstanou srozumitelné i při vypnutých obrázcích a JavaScriptu.
+
+Při návrhu si zapiš otázku, vztah, který má být vidět, a pasáž, kterou vizuál převezme. Opakování po vložení škrtni. Když má čtenář jen projít kroky v pořadí, použij stručný `Stepper` nebo číslovaný seznam. Grafika má smysl tam, kde pomáhá orientaci, srovnání nebo rozhodnutí.
+
+## Příklad s grafem v MDX
 
 ```mdx
-import Figure from "../../components/blocks/Figure.astro";
-import Stepper from "../../components/blocks/Stepper.astro";
+import DataBars from "../../components/blocks/DataBars.astro";
 
-Krátká situace čtenáře a otázka, kterou vyřeší první vizuál.
-
-## Co ukáže <span class="hl">hlavní metrika</span> v <strong>konkrétní situaci</strong>
-
-<Figure
-  src="/blog/slug-clanku/hlavni-srovnani.webp"
-  width={1360}
-  height={1000}
-  alt="Doplň pozorovaný rozdíl v grafu."
-  caption="Doplň základní hodnoty, jednotky a potřebnou podmínku."
+<DataBars
+  caption="Míra prokliku před změnou titulku a po ní (modelový příklad)"
+  unit="%"
+  rows={[
+    { label: "Před změnou", value: 2, display: "2 %" },
+    { label: "Po změně", value: 3, display: "3 %", emphasized: true },
+  ]}
 />
 
-Jedna věta, jaký závěr si čtenář odnese. Podmínka nebo další krok, pokud ji vizuál nepokrývá.
-
-## Jak použít <span class="hl">stejný postup</span> na <strong>vlastní data</strong>
-
-Výpočet, tabulka nebo schéma k další otázce. Stručný návod, jak si připravit stejné vstupy.
-
-## Kde má <span class="hl">výklad</span> své <strong>hranice</strong>
-
-Podmínky, důkaz a nejpravděpodobnější omyl čtenáře.
-
-## Jak vybrat <span class="hl">další krok</span> a <strong>ověřit výsledek</strong>
-
-<Stepper steps={[
-  { title: "Zaznamenejte výchozí stav", desc: "Doplň vstupy, srovnatelné období a filtry." },
-  { title: "Změňte jednu věc", desc: "Doplň konkrétní test a očekávaný výsledek." },
-  { title: "Porovnejte výsledek", desc: "Doplň, jak má čtenář výsledek přečíst." },
-]} />
+Při stejných filtrech vzrostla míra prokliku o jeden procentní bod.
 ```
 
-Soubor obrázku ulož do `public/blog/<slug>/`, v ukázce doplň skutečnou cestu a rozměry. V auditu posuď text a grafiku společně. V hotové stránce ověř načtení, pořadí a čitelnost na 375 px. U přepracování publikovaného článku zachovej slug a ověř dosavadní odkazy na nadpisy.
+Skutečnou časovou osu a odkazy z jednotlivých situací na odpovídající postup najdeš v [návodu k aktualizacím řazení Googlu](../src/content/articles/zmeny-razeni-google.mdx). Pruhy na ose mají poměr 7 : 15 : 7 podle počtu celých kalendářních dní. Datum, popis období i odkazy jsou přímo v HTML.
 
-První příklad v praxi je [analýza kliknutí z AI v Search Console](../src/content/articles/kliky-ai-search-console.mdx). Má graf s opačným vývojem dvou metrik, obrázek výpočtu souhrnného CTR, schéma hranice Search Console a GA4 a závěrečný `Stepper` měření.
+## Kontrola v hotové stránce
+
+- Na **1366 × 768** a **375 × 667** ověř celý hlavní vizuál včetně popisků a zdroje najednou v prostoru pod přilepenou navigací. Změř skutečnou výšku bloku. U krátkého schématu nebo grafu míř přibližně na 160 až 260 px. Delší výklad rozlož na několik samostatných otázek s vlastní grafikou či textem.
+- Na šířce **320 px** ověř přirozené zalomení bez vodorovného přesahu. Čísla a popisky musí jít přečíst v běžné velikosti stránky.
+- V hotovém HTML ověř data, popisky, pořadí čtení, přímé odkazy a zdroje. Obrázky případně zkontroluj i bez načtení. U úpravy publikovaného článku ověř dřívější URL a kotvy.

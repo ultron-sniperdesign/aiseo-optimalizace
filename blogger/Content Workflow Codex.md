@@ -457,7 +457,7 @@ python3 blogger/jazyk-check.py src/content/articles/<slug>.mdx --slovnik blogger
 
 - **D1 — Vizuální výklad v těle článku** (připrav v C1, před audity).
   - U běžného článku počítej alespoň s jednou vysvětlující infografikou v těle, ideálně v první třetině. U delšího článku přidej další vizuál k jiné otázce čtenáře, třeba srovnávací graf, schéma nebo vlastní snímek postupu. Pokud je krátký text sám nejrychlejší cestou k odpovědi, zaznamenej důvod v `research.md`.
-  - Každý vizuál nese jednu pointu a přebírá část výkladu. Zachovej krátké textové shrnutí a potřebná čísla či podmínky jako přístupný text. Hlavní obrázek pro kartu a hero má vlastní úlohu v D2.
+  - Každý vizuál nese jednu pointu a přebírá část výkladu. Grafy a schémata sázej v HTML/CSS s viditelnými daty, popisky a podmínkami. Pro skutečný snímek, fotku nebo ilustraci použij obrázek. Textové bloky zůstávají v HTML. Rozměry a kontrolu viewportu určuje [šablona Vizuální analýza](ARTICLE_TEMPLATE_VISUAL_ANALYSIS.md). Hlavní obrázek pro kartu a hero popisuje D2.
   - Podle `docs/section-page-standard.md` střídej odstavce s vhodnými bloky jako `CompareTable`, `Stepper`, `DoDont`, `Figure` a `Insight`. Po zhruba 200–300 slovech prózy dej čtenáři nový bod, o který se může při čtení opřít. Pro soubory v těle použij `public/blog/<slug>/` a `Figure` s `alt`, rozměry a popiskem. Detail k výběru formátu a přístupnosti je v `_kontext/vizualni-vyklad-clanku.md`.
   - Článek je proto **`.mdx`** + `variant: "rich"` ve frontmatteru.
   - Importy v hlavičce MDX za frontmatterem: `import X from "../../components/blocks/X.astro";`
@@ -527,7 +527,7 @@ python3 blogger/jazyk-check.py src/content/articles/<slug>.mdx --slovnik blogger
   posoudit: čitelnost, ořez obrázků, zalomení nadpisů, pořadí prvků.
   **Celostránkový zmenšený snímek ani šířka dokumentu vizuální kontrolu nenahrazují.**
 
-  U každé plánované infografiky a snímku potvrď, že produkční HTML vykreslilo `Figure` a obrázek se načetl. Při 375 px přečti klíčovou pointu i popisky při běžné velikosti stránky. Zkontroluj shodu s textem a zdrojem. Když je kresba na mobilu příliš jemná, zjednoduš ji nebo rozlož na čitelné části.
+  U každé infografiky v produkčním HTML zkontroluj viditelné hodnoty, popisky a zdroj. U snímku zkontroluj také načtení `Figure` a alternativní popis. Změř výšku celého vizuálu a ověř, že se při 1366 × 768 a 375 × 667 vejde včetně popisků pod navigaci. Na 320 px zkontroluj zalomení. Pokud se blok nevejde nebo ho nelze přečíst v běžné velikosti, zkrať ho nebo rozděl podle otázek čtenáře.
 
   Do reportu piš **jen skutečně provedené kontroly**. Po dokončení vrať viewport zpět.
 
