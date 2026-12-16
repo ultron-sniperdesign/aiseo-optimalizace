@@ -2148,3 +2148,9 @@ Zpřesněny popisky a alt obou schémat, nadpis modelového příkladu, krátká
 Autor aiseo-blogger / OpenAI Codex. Checker v75 našel 1 výskyt v 902 slovech před opravou a 0 v hotových 1 074 slovech, obojí proti 276 pravidlům. Jediný výskyt byl anglický citovaný popisek tlačítka. V návodu je nyní český název doložený veřejnou nápovědou. C3 zaznamenal pět upozornění a šest tipů, tedy 12,2 nálezu na 1 000 slov původního návrhu.
 
 Zpřesněny popisky a alt obou schémat, výběr celých týdnů v Search Console, zadání podkladů k hlášení a podmínka převzetí hashtagu. Výklad vyžaduje kontext, nové pravidlo ve slovníku nevzniklo. Podklady v `research/zmeny-razeni-google/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.
+
+## 2026-12-16 — search-console-bigquery
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly našel jeden výskyt v 1 358 slovech, tedy 0,7 na 1 000 slov. Zápis 74% byl uvnitř CSS pro šrafování, kde by mezera mezi číslem a jednotkou rozbila hodnotu. Barva nyní vychází přímo z proměnné šablony. Konečný stav 0 z 1 581 slov.
+
+C3 zaznamenal šest upozornění a dva tipy, tedy 5,9 na 1 000 slov prvního návrhu. Upřesněny výběr řádků, čtení kruhů, den údajů v API, umístění účtu, datum v ExportLog, přepínač objemu, otázka o oprávněních a stažení tabulky. C5 doplnil výběr cílové tabulky, nastavení platnosti, titulek, úvod, samostatnost odpovědí a sazbu H3. Formulace závisejí na kontextu, bez nového pravidla. Viz `research/search-console-bigquery/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.
