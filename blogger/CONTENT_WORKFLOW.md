@@ -496,6 +496,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
 ## BLOK D — Design, featured image, publikace, uzávěr
 
 - **D1 — Design optimalizace** — **dělá se už v C1, před audity** (změna z 15. 9. 2026). Tady zůstává jen referenční popis a kontrola, že je hotová. Podle `docs/section-page-standard.md` rozbij „wall of text" komponentami z `src/components/blocks/` (`DoDont`, `Stepper`, `Insight`, `Mistake`/`MistakeGrid`, `Persona`/`PersonaGrid`, `CompareTable`, `SourceCard`, `PromptList`…). Vizuální oporu vlož k otázce, kterou vysvětluje. Pro grafy a schémata platí [šablona Vizuální analýza](ARTICLE_TEMPLATE_VISUAL_ANALYSIS.md). Vyžaduje viditelný HTML text, vztah vyjádřený grafikou a ověření skutečné výšky bloku na mobilu i desktopu.
+  - Při volbě **Vizuální analýzy** použij v MDX import z [šablony](ARTICLE_TEMPLATE_VISUAL_ANALYSIS.md) a obaly `va-story`. Rozvrhni celý článek od titulní ilustrace po poslední krok. Ukaž vysvětlení vedle grafiky, širší srovnání nebo ilustrovanou volbu podle tématu. V D3 ověř v prohlížeči celou kompozici, pořadí na mobilu a funkčnost ovládání. Samotné zkrácení textu a několik samostatných bloků nestačí.
   - Článek je proto **`.mdx`** (kvůli importu komponent) + `variant: "rich"` ve frontmatteru.
   - Importy v hlavičce MDX za frontmatterem: `import X from "../../components/blocks/X.astro";`
 - **D2 — Featured / OG image** (POVINNÁ — bez ní 404 na kartě i heru). Plný postup: `blogger/IMAGE_GUIDE.md`. V kostce:

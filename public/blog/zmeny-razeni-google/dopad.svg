@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 360" fill="none">
+  <title>Průzkum změny výkonu během aktualizace</title>
+  <defs>
+    <linearGradient id="depth" x2=".2" y2="1">
+      <stop stop-color="#fafcff"/><stop offset="1" stop-color="#e0eaff"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".9" y2=".6">
+      <stop stop-color="#577cff"/><stop offset="1" stop-color="#2342c6"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".85" y2=".9">
+      <stop stop-color="#d5fdff"/><stop offset="1" stop-color="#89e0de"/>
+    </linearGradient>
+    <linearGradient id="fade" x2="0" y2="1">
+      <stop stop-color="#708cf7" stop-opacity=".5"/><stop offset="1" stop-color="#708cf7" stop-opacity=".04"/>
+    </linearGradient>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#a2b9ee"/></pattern>
+    <pattern id="cells" width="26" height="25" patternUnits="userSpaceOnUse" x="21" y="58"><rect x="0" y="0" width="18" height="17" rx="4" fill="#b9ccff"/></pattern>
+    <filter id="shadow" x="-35%" y="-35%" width="180%" height="190%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#243b96" flood-opacity=".14"/>
+    </filter>
+  </defs>
+  <path d="M37 200C16 105 165 17 314 40S531 161 476 256C433 332 276 346 144 309Q56 286 37 200" fill="#e7eeff"/>
+  <path d="M89 291C-101 250 123 126 316 97S616 147 411 237" stroke="#90aafc" stroke-dasharray="5 6" stroke-width="1.5"/>
+  <path d="M20 89h135v112H20zM365 188h143v100H365z" fill="url(#grid)"/>
+  <g stroke="#172b61" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="translate(305 26) rotate(10 95 73)" filter="url(#shadow)">
+      <rect y="6" width="189" height="148" rx="17" fill="#9eaef7"/>
+      <rect width="189" height="148" rx="17" fill="white"/>
+      <path d="M0 43V17Q0 0 17 0H172Q189 0 189 17V43Z" fill="url(#blue)"/>
+      <path d="M23 18H165" stroke="#7899ff" stroke-width="2"/>
+      <g fill="#fff"><rect x="29" y="-11" width="13" height="35" rx="6"/><rect x="147" y="-11" width="13" height="35" rx="6"/></g>
+      <rect x="21" y="58" width="148" height="68" fill="url(#cells)" stroke="none"/>
+      <rect x="125" y="83" width="18" height="17" rx="3" stroke="none" fill="#3354dc"/>
+      <circle cx="134" cy="92" r="17" stroke="#ef951b"/>
+    </g>
+    <g transform="translate(56 84) rotate(-7 158 109)" filter="url(#shadow)">
+      <rect x="-4" y="7" width="315" height="208" rx="19" fill="#9fb4fc"/>
+      <rect width="315" height="207" rx="19" fill="url(#depth)"/>
+      <path d="M0 40V19Q0 0 19 0H296Q315 0 315 19V40Z" fill="#fff"/>
+      <g stroke="none"><circle cx="21" cy="20" r="5" fill="#3556da"/><circle cx="38" cy="20" r="5" fill="#8da6ff"/><circle cx="55" cy="20" r="5" fill="#becfff"/></g>
+      <rect x="210" y="14" width="84" height="12" rx="6" fill="#d9e3ff" stroke="none"/>
+      <path d="M25 69H290M25 105H290M25 141H290M25 177H290" stroke="#c3d2ee" stroke-width="1.5"/>
+      <path d="M25 137 70 95 108 112 157 68 200 113 238 95 290 160V177H25Z" fill="url(#fade)" stroke="none"/>
+      <path d="M25 137 70 95 108 112 157 68 200 113 238 95 290 160" stroke="#3158df" stroke-width="7"/>
+      <circle cx="157" cy="68" r="7" stroke="#3158df" fill="white"/>
+      <path d="M25 177H290" stroke-width="2"/>
+    </g>
+    <g filter="url(#shadow)">
+      <path d="m374 262 35 31 16-18-37-29Z" fill="#96a9dc"/>
+      <path d="M394 286Q387 280 394 272L406 258Q412 251 421 258L480 306Q495 319 481 334L479 336Q468 347 455 336Z" fill="url(#blue)"/>
+      <path d="m415 268 59 48" stroke="#84a6ff" stroke-width="5"/>
+      <circle cx="333" cy="204" r="80" fill="#e89721"/>
+      <circle cx="335" cy="198" r="80" fill="#ffcc57"/>
+      <circle cx="335" cy="198" r="65" fill="url(#glass)"/>
+      <path d="m281 189 30-22 60 65" stroke="#243fae" stroke-width="9"/>
+      <path d="m369 207 3 26-26-4" stroke="#243fae" stroke-width="9"/>
+      <circle cx="311" cy="167" r="7" fill="#fff" stroke="#243fae"/>
+      <path d="M322 146Q358 138 380 175" stroke="#fff" stroke-width="6"/>
+      <path d="M280 219Q285 235 299 243" stroke="#f6ffff" stroke-width="4"/>
+    </g>
+    <path d="M69 51h20m-10-10v20M477 203h16m-8-8v16M162 325h14m-7-7v14" stroke="#4360d5" stroke-width="4"/>
+    <circle cx="240" cy="46" r="6" fill="#ffcc57" stroke="none"/>
+    <circle cx="46" cy="287" r="6" fill="#22a195" stroke="none"/>
+  </g>
+</svg>

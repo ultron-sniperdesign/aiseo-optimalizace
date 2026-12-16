@@ -2,12 +2,23 @@
 
 Použij ji, když čtenář potřebuje přečíst data, pochopit vztah nebo se rozhodnout. Vezmi frontmatter z [obecné šablony](ARTICLE_TEMPLATE.md) a použij `variant: "rich"`. Kategorie odpovídá účelu článku.
 
-| Část | Co čtenář dostane | Provedení |
+## Sazba celého článku
+
+Připoj [visual-analysis.css](visual-analysis.css) jediným importem v MDX. Třída `va-story` v těle aktivuje sazbu jen u příslušného článku. Příklad od titulku po poslední krok najdeš v [návodu k aktualizacím řazení Googlu](../src/content/articles/zmeny-razeni-google.mdx). Rozložení se skládá podle otázek čtenáře.
+
+| Část | Na počítači | Na telefonu |
 |---|---|---|
-| Krátká odpověď | Výsledek a podmínku, za které platí. | `answer` ve frontmatteru. Tělo naváže konkrétní situací. |
-| Hlavní vizuál | Jeden vztah, který je patrný na první pohled. | Časová osa, graf, výpočet nebo větvení. Vlož ho k první otázce, kterou řeší. Pod ním stačí důsledek nebo společná podmínka. |
-| Praktický postup | Jak výsledek použít na vlastním webu. | Krátké kroky, přímé odkazy nebo rozhodovací rozcestník. Každý krok začni činností. |
-| Podrobnosti | Výjimky, metoda a zdroje potřebné pro důkladné ověření. | Důležitou podmínku uveď rovnou u tvrzení. Delší vedlejší podrobnosti mohou být v nativním `details` s výstižným `summary`. FAQ zůstává ve frontmatteru. |
+| Úvod | Titulek a perex vedle ilustrace. Pod nimi stručná odpověď z `answer` a vodorovný obsah s odkazy. | Obrázek mezi perexem a podpisem. Odkazy v obsahu pod sebou. |
+| Co vybrat | `va-pair` umístí vedle sebe grafiku a její výklad. | První prvek z MDX se čte první. Dej sem grafiku, pokud už ji vysvětluje nadpis a legenda. |
+| Jak číst výsledek | `va-band` spojí hlavní údaj s grafem přes šířku sazby. `va-storyline` nese závěr, `va-plot` vlastní srovnání, `va-reading` důsledek. | Po titulku následuje graf a teprve pak výklad. Obal `va-panel` drží pohromadě nadpis a graf, navazující výklad `va-reading` je jeho sourozenec. Týdenní graf přejde ze svislých sloupců na vodorovné pruhy. |
+| Co udělat | `va-steps` pro pořadí, `va-routes` pro volbu cesty podle situace, `va-proof` pro odškrtávání podkladů. | Volby tvoří řádky s ilustrací vedle odkazu. Odškrtávání je místní, nic se neodesílá. |
+
+Osnovu začni náčrtem celé stránky. V každé kapitole určuj, co čtenář uvidí jako první a co z grafiky zjistí. Navrhni různé kompozice podle obsahu. Zvol třeba obrázek s výkladem vedle sebe, srovnání přes celou šířku a ilustrované volby. Zachovej praktické podrobnosti. Zkrácení odstavců ani přidání samotných ikon nesplní zadání.
+
+- H2 zapisuj na nejvyšší úrovni jako Markdown. Každý H2 dostane kotvu a číslo. Pod něj vlož obal `<div class="va-story">` s věcně souvisejícím obsahem. Pro dřívější kotvu změněného H2 použij před nadpisem `<div class="va-origin" id="puvodni-kotva"></div>`. U nových kapitol stačí odstup přes `va-origin` bez id. H3 v sazbě uváděj jako HTML s vlastním id.
+- Každá nová ilustrace odpovídá tématu. `va-ranking` patří výhradně k článku o řazení Googlu. Výchozí úvod používá obrázek daného článku z D2. U jeho kreslené alternativy zachovej OG pro sdílení a výpis. Piktogramy přiřaď k akcím, skutečné údaje a názvy nech v HTML.
+- V kalendáři nastav `--va-start` podle dne v týdnu (pondělí je 1). V grafu měř obě období na společné stupnici od nuly, titulky, hodnoty i součty odvoď ze stejných dat. Zvýrazni jen konkrétní místo, jehož význam v textu vysvětlíš. Modelová data označ přímo u grafu.
+- Krátkou odpověď a FAQ nadále vykresluje web z údajů ve frontmatteru. V `details` s výstižným `summary` nech jen vedlejší podrobnosti.
 
 ## Jak vybrat a navrhnout vizuál
 
@@ -21,27 +32,41 @@ Klíčová čísla, názvy, závěry a podmínky sázej jako viditelný text ve 
 
 Při návrhu si zapiš otázku, vztah, který má být vidět, a pasáž, kterou vizuál převezme. Opakování po vložení škrtni. Když má čtenář jen projít kroky v pořadí, použij stručný `Stepper` nebo číslovaný seznam. Grafika má smysl tam, kde pomáhá orientaci, srovnání nebo rozhodnutí.
 
-## Příklad s grafem v MDX
+## Základ sazby v MDX
 
 ```mdx
+import "../../../blogger/visual-analysis.css";
 import DataBars from "../../components/blocks/DataBars.astro";
 
-<DataBars
-  caption="Míra prokliku před změnou titulku a po ní (modelový příklad)"
-  unit="%"
-  rows={[
-    { label: "Před změnou", value: 2, display: "2 %" },
-    { label: "Po změně", value: 3, display: "3 %", emphasized: true },
-  ]}
-/>
+<div class="va-origin"></div>
 
-Při stejných filtrech vzrostla míra prokliku o jeden procentní bod.
+## Jak se změnila <span class="hl">míra prokliku</span> po <strong>úpravě titulku</strong>?
+
+<div class="va-story">
+<div class="va-pair">
+  <DataBars
+    caption="Míra prokliku ve dvou týdnech (modelový příklad)"
+    unit="%"
+    rows={[
+      { label: "Před změnou", value: 2, display: "2 %" },
+      { label: "Po změně", value: 3, display: "3 %", emphasized: true },
+    ]}
+  />
+  <div class="va-copy">
+
+Při 1 000 zobrazeních týdně přibylo **10 kliknutí**. Ověřte ještě, jestli se stránka zobrazovala na stejné dotazy a na podobné pozici.
+
+  </div>
+</div>
+</div>
 ```
 
-Skutečnou časovou osu a odkazy z jednotlivých situací na odpovídající postup najdeš v [návodu k aktualizacím řazení Googlu](../src/content/articles/zmeny-razeni-google.mdx). Pruhy na ose mají poměr 7 : 15 : 7 podle počtu celých kalendářních dní. Datum, popis období i odkazy jsou přímo v HTML.
+Ukázka je jedna kapitola. V dalších částech použij podle tématu další způsoby sazby z tabulky. Odkazy v obsahu bere šablona přímo z H2.
 
 ## Kontrola v hotové stránce
 
-- Na **1366 × 768** a **375 × 667** ověř celý hlavní vizuál včetně popisků a zdroje najednou v prostoru pod přilepenou navigací. Změř skutečnou výšku bloku. U krátkého schématu nebo grafu míř přibližně na 160 až 260 px. Delší výklad rozlož na několik samostatných otázek s vlastní grafikou či textem.
+- Ulož náhled celé sazby i čitelné výřezy. Zkontroluj titulní dvojici, umístění grafiky v každé kapitole, zarovnání okrajů, velikost mezer a pořadí na telefonu. Na široké obrazovce má být výklad vedle grafiky a jiná část článku má využít šířku stránky pro srovnání či volbu.
+- Ověř v produkčním buildu načtení stylů, zobrazení všech popisků a součty i po přepnutí metriky. Projdi odkazy a ovládací prvky taky klávesnicí. Bez JavaScriptu zůstává čitelný výklad i data.
+- Na **1366 × 768** a **375 × 667** ověř celý hlavní vizuál včetně popisků a zdroje najednou v prostoru pod přilepenou navigací. Změř skutečnou výšku bloku. Výšku přizpůsob otázce, počtu dat a čitelnosti. Delší výklad rozlož na několik samostatných otázek s vlastní grafikou či textem.
 - Na šířce **320 px** ověř přirozené zalomení bez vodorovného přesahu. Čísla a popisky musí jít přečíst v běžné velikosti stránky.
 - V hotovém HTML ověř data, popisky, pořadí čtení, přímé odkazy a zdroje. Obrázky případně zkontroluj i bez načtení. U úpravy publikovaného článku ověř dřívější URL a kotvy.

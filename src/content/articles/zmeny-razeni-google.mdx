@@ -1,8 +1,8 @@
 ---
-title: "Jak zjistit, kdy proběhla aktualizace řazení Googlu, a nahlásit problém"
+title: "Jak ověřit dopad aktualizace řazení Googlu a nahlásit problém"
 seoTitle: "Aktualizace řazení Googlu: ověření a hlášení problémů"
 description: "Zjistěte, kde Google oznamuje změny řazení, které týdny po jádrové aktualizaci porovnat v Search Console a co uvést v hlášení."
-answer: "Google Search Status Dashboard je oficiální přehled oznámených změn řazení. V Search Console srovnejte celý týden po dokončení jádrové aktualizace s týdnem před spuštěním. Ověřený vlastník k hlášení dokončené významné změny v Search Console připojí hashtag ze zprávy o dokončení. Pro případ, že ve zprávě chybí, Google další postup nepopisuje."
+answer: "V přehledu **Google Search Status Dashboard** najděte začátek a konec jádrové aktualizace. V Search Console porovnejte **týden před spuštěním s týdnem po dokončení**. Dny nasazování vynechte. Pokud pokles trvá, ověřte, na kterých stránkách a u kterých dotazů jste přišli o kliknutí."
 slug: "zmeny-razeni-google"
 category: "tutorial"
 tags:
@@ -29,96 +29,188 @@ faq:
     a: "Google vyhodnocuje zpětnou vazbu souhrnně, aby našel problémy společné více případům. Hlášení nevede k ruční úpravě pozice konkrétní adresy. Pokud Search Console ukazuje ruční zásah, opravte všechny problémy na dotčených stránkách a ověřte, že k nim má Google přístup. Pak požádejte o kontrolu v přehledu Ručně provedené zásahy."
 ---
 
-import Insight from "../../components/blocks/Insight.astro";
-import Stepper from "../../components/blocks/Stepper.astro";
+import "../../../blogger/visual-analysis.css";
 
-Pokud vám ubylo kliknutí z výsledků Googlu, začněte ověřením termínu aktualizace.
+<div class="va-origin" id="v-historii-razeni-hledejte-zacatek-a-konec-nasazovani"></div>
 
-## V <span class="hl">historii řazení</span> hledejte <strong>začátek a konec nasazování</strong>
+## Které <span class="hl">týdny</span> <strong>porovnat</strong>?
 
-<figure id="srovnavaci-obdobi" class="my-5 rounded-xl border border-rule bg-paper px-3 py-4 sm:px-5" aria-labelledby="popis-srovnavacich-obdobi">
-  <figcaption id="popis-srovnavacich-obdobi" class="mb-3 text-sm font-semibold">Listopadová jádrová aktualizace 2026</figcaption>
-  <dl class="grid grid-cols-[7fr_15fr_7fr] gap-1 text-center text-sm leading-tight">
-    <div class="min-w-0 bg-seo-tint">
-      <dt class="border-t-8 border-seo px-0.5 pt-2 pb-1 font-semibold">Před</dt>
-      <dd class="px-0.5 pb-2 tabular-nums"><time dateTime="2026-11-03">3.</time>–<time dateTime="2026-11-09">9. 11.</time></dd>
-    </div>
-    <div class="min-w-0 bg-aeo-tint">
-      <dt class="border-t-8 border-dashed border-aeo px-0.5 pt-2 pb-1 font-semibold">Nasazování</dt>
-      <dd class="px-0.5 pb-2 tabular-nums"><time dateTime="2026-11-10">10.</time>–<time dateTime="2026-11-24">24. 11.</time></dd>
-    </div>
-    <div class="min-w-0 bg-seo-tint">
-      <dt class="border-t-8 border-seo px-0.5 pt-2 pb-1 font-semibold">Po</dt>
-      <dd class="px-0.5 pb-2 tabular-nums"><span class="whitespace-nowrap"><time dateTime="2026-11-25">25. 11.</time>–</span><wbr /><time class="whitespace-nowrap" dateTime="2026-12-01">1. 12.</time></dd>
-    </div>
+<div class="va-story va-ranking">
+
+<div class="va-pair va-periods">
+<figure id="srovnavaci-obdobi" class="va-calendar" aria-labelledby="popis-srovnavacich-obdobi">
+  <figcaption id="popis-srovnavacich-obdobi">Listopadová jádrová aktualizace 2026</figcaption>
+  <div class="va-month" style={{"--va-start":7}} aria-hidden="true">
+    {["Po","Út","St","Čt","Pá","So","Ne"].map(d => <b>{d}</b>)}
+    {Array.from({length:31},(_,i) => <span class={i<2 ? "" : i<9 ? "va-before" : i<24 ? "va-skip" : "va-after"}>{i===30 ? "1. 12." : i+1}</span>)}
+  </div>
+  <dl class="va-key">
+    <div><dt><i class="va-before"></i>Před spuštěním</dt><dd><time dateTime="2026-11-03">3.</time>–<time dateTime="2026-11-09">9. 11.</time></dd></div>
+    <div><dt><i class="va-skip"></i>Vynechat</dt><dd><time dateTime="2026-11-10">10.</time>–<time dateTime="2026-11-24">24. 11.</time></dd></div>
+    <div><dt><i class="va-after"></i>Po dokončení</dt><dd><time dateTime="2026-11-25">25. 11.</time> – <time dateTime="2026-12-01">1. 12.</time></dd></div>
   </dl>
-  <div class="mt-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm leading-snug text-ink-muted">
-    <span>Srovnejte oba týdny. Dny nasazování vynechte.</span>
-    <a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc">Záznam Googlu</a>
-  </div>
+  <div class="va-source">Termíny nasazování uvádí <a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc">záznam Googlu</a>.</div>
 </figure>
+<div class="va-copy">
 
-V [historii řazení (Ranking)](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) otevřete zprávy v detailu aktualizace. Datum v seznamu může patřit předběžnému oznámení. Google 24. listopadu 2026 [dokončil listopadovou aktualizaci](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc) a toho dne také [předem oznámil prosincovou](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X).
+V [historii řazení Googlu](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history) otevřete konkrétní aktualizaci. Ve zprávách hledejte **datum spuštění a datum dokončení**. První datum v seznamu může patřit předběžnému oznámení.
 
-S rozborem [počkejte alespoň celý týden od dokončení](https://developers.google.com/search/docs/ranking/core-updates). Stavový panel i denní údaje Search Console používají [pacifický čas](https://support.google.com/webmasters/answer/17011259?hl=cs).
+Listopadovou aktualizaci Google spustil 10. listopadu 2026 a dokončil ji 24. listopadu. V den dokončení také [ohlásil prosincovou](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X). Záznam o prosincové aktualizaci proto začíná už v listopadu.
 
-<details class="my-4 rounded-lg border border-rule px-3 py-2 text-sm leading-relaxed">
-  <summary class="cursor-pointer font-semibold">Aktualizace proti spamu a odběr oznámení</summary>
-  <div class="mt-2 grid gap-2 text-ink-muted">
-    <div>Prosincová aktualizace proti spamu proběhla od <a href="https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z">8. do 9. prosince</a>. Po změně pozic Google doporučuje <a href="https://developers.google.com/search/docs/ranking/spam-updates">prověřit dodržování pravidel proti spamu</a>.</div>
-    <div>Oznámení můžete sledovat v <a href="https://status.search.google.com/en/feed.atom">kanálu Atom</a>. Další zdroje uvádí <a href="https://developers.google.com/search/docs/ranking/stay-informed">Google Search Central</a>.</div>
-    <div>Jak Google vybírá výsledky, vysvětlují <a href="/blog/principy-razeni-google/">principy řazení Googlu</a>.</div>
-  </div>
+<div class="va-note">Po dokončení <a href="https://developers.google.com/search/docs/ranking/core-updates">počkejte alespoň celý týden</a>. Zkontrolujte, že máte data za všech sedm dní. Google uvádí denní údaje i termíny aktualizací v <a href="https://support.google.com/webmasters/answer/17011259?hl=cs">pacifickém čase</a>.</div>
+
+</div>
+</div>
+
+<details>
+  <summary>Aktualizace proti spamu a odběr oznámení</summary>
+
+Prosincová aktualizace proti spamu proběhla od [8. do 9. prosince](https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z). Pokud se vám v té době změnily pozice, [prověřte dodržování pravidel proti spamu](https://developers.google.com/search/docs/ranking/spam-updates).
+
+Oznámení můžete sledovat v [kanálu Atom](https://status.search.google.com/en/feed.atom). Další zdroje uvádí [Google Search Central](https://developers.google.com/search/docs/ranking/stay-informed). Jak Google vybírá výsledky, vysvětlují [principy řazení Googlu](/blog/principy-razeni-google/).
+
 </details>
+</div>
 
-## V <span class="hl">Search Console</span> srovnejte <strong>výkon stejných stránek a dotazů</strong>
+<div class="va-origin" id="v-search-console-srovnejte-vykon-stejnych-stranek-a-dotazu"></div>
 
-V [přehledu výkonu](https://support.google.com/webmasters/answer/17011165?hl=cs) začněte typem vyhledávání **Web: textové**.
+## Kde v <span class="hl">Search Console</span> <strong>hledat pokles</strong>?
 
-<Stepper steps={[
-  { title: "Zadejte srovnávací období", desc: "Až budete mít úplná data, ve filtru Datum zvolte Porovnat. Zadejte oba týdny a ponechte stejné filtry země a zařízení." },
-  { title: "Najděte zasažené dotazy", desc: "Na kartě Stránky klikněte na adresu, která přišla o kliknutí. Na kartě Dotazy zkontrolujte kliknutí, zobrazení a průměrnou pozici." },
-  { title: "Uložte výsledek", desc: "Uložte období, filtry a srovnání. Jiné typy vyhledávání porovnejte samostatně. U multimodálního vyhledávání Google údaje po dotazech neuvádí." },
-]} />
+<div class="va-story">
 
-<Insight tone="warn" label="Prověřte i jiné příčiny">
-Prověřte změny na vlastním webu, poptávku a [chyby v datech](https://support.google.com/webmasters/answer/6211453?hl=cs). Například 9.–11. listopadu 2026 Google evidoval chybu zobrazení v samostatném přehledu generativní AI. Srovnání na časové ose používá běžný přehled výsledků Vyhledávání. Shoda termínů sama příčinu neukáže.
-</Insight>
+<div class="va-band">
+<div class="va-panel">
+<div class="va-storyline">
+  <span class="va-label">Modelový příklad</span>
+  <h3 id="pokles-kliknuti"><span class="va-stat">−30 %</span> kliknutí při stejném počtu zobrazení</h3>
+</div>
+<fieldset class="va-plot">
+  <legend class="sr-only">Porovnat týdny podle metriky</legend>
+  <input id="va-click" name="va-metric" type="radio" aria-controls="kliknuti" checked />
+  <label for="va-click">Kliknutí</label>
+  <input id="va-view" name="va-metric" type="radio" aria-controls="zobrazeni" />
+  <label for="va-view">Zobrazení</label>
+  <div class="va-legend"><span>Týden před</span><span>Týden po</span></div>
+  {[
+    {id:"kliknuti", unit:"kliknutí", max:20, days:[[14,11],[12,9],[16,10],[19,7],[17,15],[12,10],[10,8]]},
+    {id:"zobrazeni", unit:"zobrazení", max:400, days:[[280,270],[240,250],[320,300],[380,380],[340,360],[240,220],[200,220]]}
+  ].map(({id,unit,max,days}) => (
+    <figure id={id} aria-label={"Počet " + unit + " podle dne v týdnu před aktualizací a po ní"}>
+      <div class="va-bars">
+        {days.map((pair,i) => (
+          <div class={i===3 ? "va-day va-mark" : "va-day"}>
+            <span>{["Po","Út","St","Čt","Pá","So","Ne"][i]}</span>
+            {pair.map((value,index) => (
+              <div style={{"--va-bar":value*100/max+"%"}}>
+                <b><span class="sr-only">{index===0 ? "Před " : "Po "}</span>{value}</b>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <figcaption>Za týden <strong>{[0,1].map(n => days.reduce((sum,pair) => sum+pair[n],0).toLocaleString("cs-CZ")).join(" → ")} {unit}</strong></figcaption>
+    </figure>
+  ))}
+</fieldset>
+</div>
+<div class="va-reading">
 
-U výrazného a trvalého propadu postupujte podle [návodu Googlu k poklesu návštěvnosti](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops). Ukáže, jak podle průběhu hledat technické potíže, sezónnost nebo změny řazení. Menší posun pozice u jinak dobře fungující stránky podle Googlu zpravidla nevyžaduje zásadní přepis obsahu.
+Na stejnou stránku lidé klikli **100krát před aktualizací a 70krát po ní**. Při 2 000 zobrazeních týdně klesla míra prokliku z 5 % na 3,5 %.
 
-## Jak v <span class="hl">Search Console</span> <strong>nahlásit problém s řazením</strong>
+**Proč je zvýrazněný čtvrtek?** Z celkového úbytku 30 kliknutí připadá 12 právě na tento den. Přepněte graf na zobrazení. U obou čtvrtků uvidíte stejnou hodnotu 380.
 
-<dl id="vyber-postupu" class="my-4 divide-y divide-rule rounded-xl border border-rule bg-paper text-sm leading-snug">
-  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-2 px-3 py-2.5 sm:px-4">
-    <dt class="font-medium">Dokončená významná změna</dt>
-    <dd class="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-2"><span class="text-center text-seo" aria-hidden="true">→</span><a class="inline-flex min-h-8 items-center font-semibold" href="#zpetna-vazba-k-aktualizaci">Zpětná vazba s hashtagem</a></dd>
-  </div>
-  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-2 px-3 py-2.5 sm:px-4">
-    <dt class="font-medium">Oznámený ruční zásah</dt>
-    <dd class="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-2"><span class="text-center text-seo" aria-hidden="true">→</span><a class="inline-flex min-h-8 items-center font-semibold" href="#rucni-zasah-a-indexace">Požádat o kontrolu po opravě</a></dd>
-  </div>
-  <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] items-center gap-2 px-3 py-2.5 sm:px-4">
-    <dt class="font-medium">Stránka zmizela z výsledků</dt>
-    <dd class="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-2"><span class="text-center text-seo" aria-hidden="true">→</span><a class="inline-flex min-h-8 items-center font-semibold" href="https://support.google.com/webmasters/answer/9012289?hl=cs">Kontrola adresy URL</a></dd>
-  </div>
-</dl>
+</div>
+</div>
 
-<h3 id="zpetna-vazba-k-aktualizaci">Co přiložit ke zpětné vazbě</h3>
+<h3 id="vlastni-web">Jak to ověříte u sebe</h3>
+<ol class="va-steps">
+  <li><strong>Zadejte oba týdny</strong>V <a href="https://support.google.com/webmasters/answer/17011165?hl=cs">přehledu výkonu</a> vyberte typ <b>Web: textové</b>. Ve filtru <b>Datum</b> zvolte <b>Porovnat</b>. Ponechte stejnou zemi i zařízení.</li>
+  <li><strong>Najděte konkrétní stránku</strong>Na kartě <b>Stránky</b> klikněte na adresu, která přišla o kliknutí. Na kartě <b>Dotazy</b> porovnejte kliknutí, zobrazení a průměrnou pozici u stejných dotazů.</li>
+  <li><strong>Uložte srovnání</strong>Poznamenejte si období a filtry. Jiné typy vyhledávání porovnejte zvlášť. U multimodálního vyhledávání Google údaje po dotazech neuvádí.</li>
+</ol>
 
-[Pokyny Googlu](https://developers.google.com/search/docs/ranking/submit-feedback) popisují hlášení pro ověřené vlastníky webu po dokončení ohlášené významné změny řazení nebo změny pravidel vyžadující konkrétní kroky. V Search Console zvolte [Odeslat zpětnou vazbu](https://support.google.com/webmasters/answer/10272665?hl=cs#giving-feedback) a vložte hashtag ze zprávy o dokončení.
+<div class="va-note"><strong>Shoda termínů sama příčinu neukáže.</strong> Zkontrolujte změny na webu, poptávku i <a href="https://support.google.com/webmasters/answer/6211453?hl=cs">chyby v datech</a>. Například chyba záznamu zobrazení z 9.–11. listopadu 2026 se týkala samostatného přehledu generativní AI. Zde porovnáváme běžné výsledky Vyhledávání.</div>
 
-- **Kde se problém projevil.** Přesný dotaz, země, jazyk a dotčená adresa.
-- **Co se změnilo.** Snímek přehledu výkonu, datum a změna zobrazení nebo průměrné pozice.
-- **Co ve výsledcích schází.** Popis problému a případně adresa výsledku, na kterém je vidět.
+<details>
+  <summary>Kdy má smysl upravit obsah stránky?</summary>
 
-U listopadové aktualizace ve zprávě hashtag při ověření chyběl. Google pro tento případ postup nepopisuje. Zpětnou vazbu vyhodnocuje souhrnně. Hlášení nevede k ruční úpravě pozice konkrétní stránky.
+Menší posun pozice u jinak dobře fungující stránky podle Googlu zpravidla nevyžaduje zásadní přepis obsahu. U výrazného a trvalého propadu postupujte podle [návodu Googlu k poklesu návštěvnosti](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops). Podle průběhu poklesu můžete hledat technické potíže, sezónní výkyvy nebo změny řazení.
 
-<h3 id="rucni-zasah-a-indexace">Ruční zásah a chybějící stránka</h3>
+Pokud lidem na stránce chybí odpovědi nebo důležité informace, v sadě [AI SEO Wireframe Pack](/pack/) najdete návrhy, jak je uspořádat v článcích, kategoriích a na produktových stránkách.
 
-- **[Ručně provedené zásahy](https://support.google.com/webmasters/answer/9044175?hl=cs).** Nejdřív opravte všechny problémy na dotčených stránkách a ověřte, že k nim má Google přístup. Pak zvolte **Požádat o kontrolu**.
-- **Kontrola adresy URL.** Přepněte na službu, do které stránka patří, a ověřte stav stránky v indexu.
+</details>
+</div>
 
-Pokud rozbor ukáže, že lidem na stránce chybí odpovědi nebo důležité informace, v sadě [AI SEO Wireframe Pack](/pack/) najdete návrhy, jak je uspořádat v článcích, kategoriích a na produktových stránkách.
+<div class="va-origin" id="jak-v-search-console-nahlasit-problem-s-razenim"></div>
 
-*Postup vychází z veřejné nápovědy Googlu a ze záznamů ve stavovém přehledu ověřených 15. prosince 2026.*
+## Kam <span class="hl">problém</span> <strong>nahlásit</strong>?
+
+<div class="va-story">
+
+<nav id="vyber-postupu" class="va-routes" aria-label="Vyberte situaci podle toho, co jste zjistili">
+  <a href="#zpetna-vazba-k-aktualizaci">
+    <svg viewBox="0 0 128 90" aria-hidden="true">
+      <path d="M56 29h51q8 0 8 8v29q0 8-8 8h-7v11L82 74H56a8 8 0 0 1-8-8V37a8 8 0 0 1 8-8Z" fill="var(--va-tone)" />
+      <path d="M23 10h60q9 0 9 9v32q0 9-9 9H49L29 75V60h-6q-9 0-9-9V19q0-9 9-9Z" fill="white" />
+      <path d="M48 22 42 48m20-26-6 26M37 30h32M35 40h32" stroke="var(--va-tone)" stroke-width="5" />
+      <path d="M108 6v11m-5-5h10M7 68v7m-4-3h8" />
+    </svg>
+    <span>Google dokončil významnou změnu řazení</span><strong>Zpětná vazba s hashtagem</strong>
+  </a>
+  <a href="#rucni-zasah-a-indexace">
+    <svg viewBox="0 0 128 90" aria-hidden="true">
+      <g transform="rotate(-9 64 45)"><rect x="28" y="9" width="62" height="70" rx="6" fill="white"/><path d="M41 25h36M41 35h26M41 45h11"/><path d="M48 5h20v10H48z" fill="var(--va-tone)"/></g>
+      <path d="M81 28q4-6 8 0l26 44q4 8-5 8H60q-9 0-5-8Z" fill="var(--va-tone)"/>
+      <path d="M85 46v13m0 9v1" stroke-width="5"/><path d="M106 12v10m-5-5h10M8 45h7"/>
+    </svg>
+    <span>Google oznámil ruční zásah</span><strong>Požádat o kontrolu po opravě</strong>
+  </a>
+  <a href="#chybejici-stranka">
+    <svg viewBox="0 0 128 90" aria-hidden="true">
+      <rect x="12" y="10" width="86" height="59" rx="8" fill="white"/>
+      <path d="M12 25h86M22 18h1m6 0h1m6 0h1M25 39h18M25 48h11" />
+      <path d="m93 61 24 20" stroke-width="12"/><path d="m93 61 24 20" stroke="var(--va-tone)" stroke-width="7"/>
+      <circle cx="77" cy="50" r="23" fill="var(--va-tone)"/><path d="M69 50h16" stroke="white" stroke-width="5"/><path d="M112 13v10m-5-5h10M18 79h10"/>
+    </svg>
+    <span>Stránka zmizela z výsledků</span><strong>Kontrola adresy URL</strong>
+  </a>
+</nav>
+
+<div class="va-pair va-report">
+<div class="va-copy">
+<h3 id="zpetna-vazba-k-aktualizaci">Jak poslat zpětnou vazbu</h3>
+
+[Pokyny Googlu](https://developers.google.com/search/docs/ranking/submit-feedback) platí pro ověřené vlastníky webu po dokončení oznámené významné změny řazení nebo změny pravidel vyžadující konkrétní kroky.
+
+V Search Console zvolte [Odeslat zpětnou vazbu](https://support.google.com/webmasters/answer/10272665?hl=cs#giving-feedback). Do textu vložte **hashtag ze zprávy o dokončení**. U listopadové aktualizace při ověření chyběl. Google pro takový případ postup nepopisuje.
+
+Google hlášení vyhodnocuje souhrnně. Zpětná vazba nevede k ruční úpravě pozice konkrétní stránky.
+
+</div>
+<fieldset class="va-proof">
+  <legend>Co už máte pro hlášení?</legend>
+  <label><input type="checkbox" />Přesný dotaz, zemi a jazyk</label>
+  <label><input type="checkbox" />Adresu dotčené stránky</label>
+  <label><input type="checkbox" />Snímek z přehledu výkonu</label>
+  <label><input type="checkbox" />Datum a změnu počtu zobrazení nebo průměrné pozice</label>
+  <label><input type="checkbox" />Popis toho, co ve výsledcích chybí, případně adresu výsledku s chybou</label>
+</fieldset>
+</div>
+
+<div class="va-pair va-other">
+<div>
+<h3 id="rucni-zasah-a-indexace">Ruční zásah</h3>
+
+Opravte všechny problémy na dotčených stránkách a ověřte, že k nim má Google přístup. Pak v přehledu [Ručně provedené zásahy](https://support.google.com/webmasters/answer/9044175?hl=cs) zvolte **Požádat o kontrolu**.
+
+</div>
+<div>
+<h3 id="chybejici-stranka">Chybějící stránka</h3>
+
+V Search Console přepněte na službu, do které stránka patří. V [Kontrole adresy URL](https://support.google.com/webmasters/answer/9012289?hl=cs) ověřte, zda Google stránku eviduje v indexu.
+
+</div>
+</div>
+
+<div class="va-source">Postup vychází z veřejné nápovědy Googlu a ze záznamů ve stavovém přehledu ověřených 15. prosince 2026. Údaje o výkonu stránky jsou modelové.</div>
+</div>

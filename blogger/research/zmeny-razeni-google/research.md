@@ -43,6 +43,16 @@ Otevřené výstupy SERP mají především průběžné přehledy změn, např.
 
 ## Vizuální analýza
 
+Aktuální sazba k 16. 12. 2026 (aiseo-blogger / OpenAI Codex)
+
+- Kalendář ukazuje začátek i konec aktualizace z [panelu Googlu](https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc). První listopad je neděle. Modrý týden 3.–9. 11. a zelený týden 25. 11.–1. 12. dělí patnáct vynechaných dní 10.–24. 11. Zvolená období jsou odvozená z termínů podle doporučení Googlu.
+- Přepínací graf ukazuje na **modelových datech jediné stránky**, jak dohledat konkrétní den se změnou. Dvojice hodnot od pondělí do neděle jsou v MDX. Týdenní součty jsou 100 a 70 kliknutí při 2 000 zobrazeních v obou týdnech. Relativní změna kliknutí je −30 %, míra prokliku klesla z 5 % na 3,5 %. Čtvrteční rozdíl 19 − 7 = 12 kliknutí je největší, obě hodnoty zobrazení jsou 380. Jde o výukový výpočet. Souvislost poklesu s aktualizací z něj určit nelze.
+- Ilustrované volby vedou k pokynům pro zpětnou vazbu, ruční zásah a kontrolu adresy URL. Podklady pro hlášení jsou v místním odškrtávacím seznamu.
+
+### Původní provedení z 15. 12. 2026
+
+Následující obrázky zůstávají na dřívějších adresách. Tělo článku už je nepoužívá.
+
 - `ktere-dny-srovnat.webp` — která období vybrat. Data nasazování 10.–24. 11. 2026 z panelu. Dva sedmidenní úseky 3.–9. 11. a 25. 11.–1. 12. jsou výpočet podle doporučení vynechat nasazování a zahrnout celé okolní dny. Vertikální schéma v první třetině článku přebírá text o volbě mezí a souvislém týdnu. Výšky karet jsou prezentační a neznázorňují trvání.
 - `kam-s-problemem.webp` — co otevřít podle toho, co se stalo. Podle dokumentace Googlu odděluje zpětnou vazbu k významné ohlášené změně, revizi ručního zásahu po opravě a kontrolu indexace. Nahrazuje odstavcový rozcestník. V textu zůstává způsob vyplnění a podmínka ke zdroji hashtagu.
 
