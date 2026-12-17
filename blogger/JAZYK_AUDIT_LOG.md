@@ -2154,3 +2154,9 @@ Zpřesněny popisky a alt obou schémat, výběr celých týdnů v Search Consol
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly našel jeden výskyt v 1 358 slovech, tedy 0,7 na 1 000 slov. Zápis 74% byl uvnitř CSS pro šrafování, kde by mezera mezi číslem a jednotkou rozbila hodnotu. Barva nyní vychází přímo z proměnné šablony. Konečný stav 0 z 1 581 slov.
 
 C3 zaznamenal šest upozornění a dva tipy, tedy 5,9 na 1 000 slov prvního návrhu. Upřesněny výběr řádků, čtení kruhů, den údajů v API, umístění účtu, datum v ExportLog, přepínač objemu, otázka o oprávněních a stažení tabulky. C5 doplnil výběr cílové tabulky, nastavení platnosti, titulek, úvod, samostatnost odpovědí a sazbu H3. Formulace závisejí na kontextu, bez nového pravidla. Viz `research/search-console-bigquery/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.
+
+## 2026-12-17 — openai-pixel-souhlas
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly našel pět technických shod v prvních 1 328 slovech, tedy 3,8 na 1 000 slov. Všechny označily správné deklarace CSS. Po úpravě diagramu měl návrh k auditu nula z 1 326 slov, hotový článek nula z 1 767 slov.
+
+Jazykový audit zaznamenal 18 nálezů, tedy 13,6 na 1 000 slov. Rozlišeny událost o nákupu, její přijetí a přiřazení ke kampani. Upřesněny popisky stavů, postup s uloženou volbou a způsob potvrzení jednotlivých výsledků v prohlížeči a na serveru. Nové pravidlo nevzniklo, změny vyžadují znalost kontextu. Podklady v `research/openai-pixel-souhlas/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.

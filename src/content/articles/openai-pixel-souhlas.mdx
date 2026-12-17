@@ -1,0 +1,211 @@
+---
+title: "Jak nastavit OpenAI Pixel na e-shopu a zkontrolovat souhlas"
+seoTitle: "OpenAI Pixel na e-shopu – jak ověřit měření se souhlasem"
+description: "Nastavte měření konverzí z reklam v ChatGPT. Ověřte, kdy Pixel odešle událost o nákupu a co se stane po odmítnutí nebo odvolání souhlasu."
+answer: "OpenAI Pixel je měřicí skript, který předává události z e-shopu do reklamního účtu ChatGPT Ads. Propojte Pixel s cookie lištou a povolte měření až po souhlasu s reklamním měřením. Zkuste vyvolat tutéž událost bez souhlasu, po jeho udělení a po odvolání. Přijetí události se souhlasem ověřte u webového zdroje ve správci reklam."
+slug: "openai-pixel-souhlas"
+category: "tutorial"
+tags:
+  - "mereni"
+  - "eshopy"
+published: "2026-12-17"
+updated: "2026-12-17"
+variant: "rich"
+keywords:
+  - "OpenAI Pixel"
+  - "OpenAI Pixel nastavení"
+  - "ChatGPT Ads Pixel"
+  - "měření konverzí"
+  - "reklama v ChatGPT"
+  - "cookie lišta"
+  - "UTM parametry"
+faq:
+  - q: "Kde získám Pixel ID pro měření konverzí v ChatGPT Ads?"
+    a: "Ve správci reklam ChatGPT Ads založte podle návodu OpenAI webový zdroj dat pro měření konverzí. Z něj získáte Pixel ID, které použijete v instalačním kódu pro vlastní web."
+  - q: "Odešle Pixel po udělení souhlasu událost o dřívějším nákupu?"
+    a: "Po udělení souhlasu OpenAI Pixel podle dokumentace měří až další události. Události, které před souhlasem zablokoval, dodatečně neodešle."
+  - q: "Stačí pro měření objednávek z reklam v ChatGPT parametry UTM?"
+    a: "Parametry UTM popisují zdroj návštěvy. Pomáhají v analytice webu zjistit, ze které kampaně návštěva přišla. Pro sběr nákupních událostí do webového zdroje ChatGPT Ads nastavte OpenAI Pixel nebo Conversions API. Správnou konverzní událost připojte ke kampani dřív, než z ní začnou chodit návštěvy."
+  - q: "Co se stane s cookies Pixelu po odvolání souhlasu?"
+    a: 'Když cookie lišta při odvolání souhlasu zavolá `oaiq("consent", false)`, Pixel podle dokumentace odstraní cookies `__oppref` a `__obref` a přestane z prohlížeče odesílat měřicí události.'
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+.px-flow { text-align: center; }
+.px-flow .px-entry { display: inline-block; margin: 1rem 0 0; border-radius: .55rem; background: var(--color-ink); color: var(--color-paper); padding: .58rem .85rem; font-weight: 650; }
+.px-flow .px-rails { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: 1.4rem auto 1.15rem auto; column-gap: .55rem; position: relative; }
+.px-flow .px-fork-line { position: absolute; inset: .65rem 25% auto; height: 1px; background: var(--va-a); }
+.px-flow .px-fork-stem { position: absolute; top: 0; justify-self: center; width: 1px; height: .65rem; background: var(--va-a); }
+.px-flow .px-lane { display: grid; grid-template-rows: subgrid; grid-row: 1 / 5; min-width: 0; }
+.px-flow .px-lane > i:first-child { margin-top: .65rem; }
+.px-flow .px-lane > i { align-self: stretch; justify-self: center; width: 1px; background: var(--va-a); }
+.px-flow .px-lane > b,.px-flow .px-lane > span { display: grid; place-items: center; border-radius: .45rem; padding: .45rem .25rem; line-height: 1.28; }
+.px-flow .px-lane > b { background: var(--color-paper); color: var(--color-ink); font-size: .94rem; }
+.px-flow .px-lane > span { background: var(--va-a); color: var(--color-paper); font-size: .93rem; font-weight: 650; }
+.px-flow .px-lane:last-child > span { background: var(--va-b); }
+.px-flow .va-source { margin-top: .8rem; text-align: left; }
+#model-souhlasu .px-switch { grid-template-columns: repeat(3,minmax(0,1fr)); }
+#model-souhlasu .px-switch label { text-align: center; padding: .38rem .12rem; font-size: clamp(.78rem, 3.5vw, .98rem); line-height: 1.18; }
+#model-souhlasu .px-switch label:nth-of-type(2) { border-inline: 0; }
+#model-souhlasu .px-switch > .px-state { display: none; }
+#px-no:checked ~ #px-blocked, #px-yes:checked ~ #px-allowed, #px-stop:checked ~ #px-revoked { display: block; }
+.px-state { margin: .9rem 0 0; }
+.px-state > div { background: var(--color-ink); border-radius: .55rem; padding: .72rem .8rem; }
+.px-state strong { display: block; margin-bottom: .28rem; font-size: 1.04rem; }
+.px-state[data-active] strong { color: var(--va-second); }
+.px-state p { margin: 0; font-size: .94rem; line-height: 1.42; }
+.px-state figcaption { margin-top: .68rem; }
+#model-souhlasu .px-source { grid-column: 1/-1; margin: .8rem 0 0; font-size: .875rem; }
+#model-souhlasu .px-source a { color: inherit; text-decoration: underline; }
+#priklad-souhlasu pre.astro-code, #priklad-souhlasu pre.astro-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+#px-utm code { overflow-wrap: anywhere; white-space: normal; }
+`}</style>
+
+<div class="va-origin" id="utm-a-pixel"></div>
+
+## K čemu slouží <span class="hl">UTM a OpenAI Pixel</span> a <strong>kde data najdete</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure class="va-calendar px-flow" id="dve-cesty">
+  <figcaption>Kde ověříte původ návštěvy a přijetí nákupní události?</figcaption>
+  <div class="px-entry">Proklik z reklamy</div>
+  <div class="px-rails">
+    <i class="px-fork-line" aria-hidden="true"></i>
+    <i class="px-fork-stem" aria-hidden="true"></i>
+    <div class="px-lane"><i aria-hidden="true"></i><b>UTM v adrese</b><i aria-hidden="true"></i><span>Zdroj návštěvy v GA4</span></div>
+    <div class="px-lane"><i aria-hidden="true"></i><b>Pixel se souhlasem k měření</b><i aria-hidden="true"></i><span>Událost v Ads Manageru</span></div>
+  </div>
+  <p class="va-source">Schéma zjednodušuje měření po prokliku. GA4 také potřebuje vlastní funkční sběr dat. [Měření ChatGPT Ads](https://help.openai.com/en/articles/20001409-measuring-conversions-for-chatgpt-ads) · [Parametry GA4](https://support.google.com/analytics/answer/10917952?hl=cs)</p>
+</figure>
+<div>
+
+**Jeden proklik může mít dva různé záznamy.** Do cílové adresy reklamy přidejte vlastní UTM, abyste v GA4 mohli dohledat původ návštěvy. Pro spárování nákupu s reklamou přidává OpenAI do adresy identifikátor prokliku `oppref`. Pixel ho po povolení měření může uložit do cookie `__oppref` a použít při pozdější objednávce.
+
+Před spuštěním kampaně k ní připojte správnou konverzní událost. Při opravě nastavení kontrolujte až nové návštěvy. Starší události z chybně nastavené kampaně se podle OpenAI zpětně nedoplní. [Přehled výkonu v Ads Manageru](https://help.openai.com/en/articles/20001214-measuring-campaign-performance-in-ads-manager)
+
+Přijetí události ověříte u zdroje dat. Pro započtení konverze po prokliku musí událost dorazit ze zdroje propojeného s reklamním účtem, odpovídat konverzi nastavené u kampaně a OpenAI ji musí v příslušném časovém okně spojit podle dostupných signálů se způsobilým proklikem. [Pravidla měření](https://help.openai.com/en/articles/20001409-measuring-conversions-for-chatgpt-ads)
+
+</div>
+</div>
+
+<details id="px-utm">
+<summary>Příklad parametrů pro jednu reklamu</summary>
+
+K cílové adrese reklamy připojte například `?utm_source=chatgpt&utm_medium=cpc&utm_campaign=test-eshop`. Pokud už adresa obsahuje parametry, začněte nové UTM znakem `&` místo `?`. Po přesměrování zkontrolujte, že adresa zachovala UTM i případný parametr `oppref` přidaný OpenAI. V GA4 pak ověřte, kam relaci zařadil. Podrobnější rozlišení placených návštěv a neplacených odkazů popisuje přehled [reklamy v AI odpovědích](/blog/reklama-v-ai-odpovedich/).
+
+</details>
+</div>
+
+<div class="va-origin" id="nastaveni-souhlasu"></div>
+
+## Jak propojit <span class="hl">Pixel s cookie lištou</span> a <strong>kdy povolit měření</strong>?
+
+<div class="va-story">
+<div class="va-band" id="model-souhlasu">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="kdy-pixel-odesle-udalost">Kdy Pixel odešle událost o nákupu?</h3>
+</div>
+<fieldset class="va-plot px-switch">
+  <legend class="sr-only">Model tří stavů souhlasu s reklamním měřením</legend>
+  <input id="px-no" name="px-consent" type="radio" aria-controls="px-blocked" checked />
+  <label for="px-no">Bez souhlasu</label>
+  <input id="px-yes" name="px-consent" type="radio" aria-controls="px-allowed" />
+  <label for="px-yes">Se souhlasem</label>
+  <input id="px-stop" name="px-consent" type="radio" aria-controls="px-revoked" />
+  <label for="px-stop">Po odvolání</label>
+  <figure class="px-state" id="px-blocked">
+    <div><strong>Pixel událost o nákupu neodešle</strong><p>Platí před volbou i po odmítnutí souhlasu.</p></div>
+    <figcaption>Měření zůstává vypnuté.</figcaption>
+  </figure>
+  <figure class="px-state" id="px-allowed" data-active="true">
+    <div><strong>Pixel může odeslat událost o novém nákupu</strong><p>E-shop musí událost vyvolat až po udělení souhlasu.</p></div>
+    <figcaption>Dříve zablokované události Pixel znovu neodešle.</figcaption>
+  </figure>
+  <figure class="px-state" id="px-revoked">
+    <div><strong>Pixel přestane odesílat události</strong><p>Po předání odvolání z lišty Pixel odstraní své měřicí cookies.</p></div>
+    <figcaption>Po obnovení stránky musí měření zůstat vypnuté.</figcaption>
+  </figure>
+  <p class="px-source"><a href="https://developers.openai.com/ads/measurement-pixel#control-measurement-consent">Dokumentace souhlasu v Pixelu</a></p>
+</fieldset>
+</div>
+<div class="va-reading">
+
+Přepněte stav v ukázce. Model předpokládá, že lišta správně předává volbu Pixelu a e-shop spouští událost až po dokončení objednávky.
+
+</div>
+</div>
+
+Ve vlastním nasazení můžete načíst Pixel až po udělení souhlasu. Pokud ho inicializujete už před volbou, nastavte před příkazem `init` souhlas na `false`. Podle OpenAI jinak Pixel při inicializaci používá `true`, pokud nenajde dříve uložené odmítnutí. Při hodnotě `false` Pixel neodesílá měřicí požadavky. Načtení knihovny a odeslání události kontrolujte zvlášť. [Návod k OpenAI Pixelu](https://developers.openai.com/ads/measurement-pixel)
+
+<details id="priklad-souhlasu">
+<summary>Jak cookie lišta předá volbu Pixelu?</summary>
+
+V [instalačním kódu OpenAI](https://developers.openai.com/ads/measurement-pixel#install-the-measurement-pixel) ponechte část, která vytvoří `oaiq` a načte knihovnu. Původní volání `init` nahraďte dvojicí níže. `VASE-PIXEL-ID` nahraďte ID svého webového zdroje ze správce reklam. Ukázka platí pro neznámou nebo odmítnutou volbu.
+
+```js
+oaiq("consent", false);
+oaiq("init", { pixelId: "VASE-PIXEL-ID" });
+```
+
+Na každé stránce předejte před `init` stav podle volby z lišty. Pokud už máte platný souhlas, použijte `true`. Při udělení nebo odvolání na otevřené stránce aktualizujte jen stav voláním `oaiq("consent", true)` nebo `oaiq("consent", false)`.
+
+Při vlastní instalaci vyvolejte `oaiq("measure", "order_created", { type: "contents" })` po dokončení objednávky se souhlasem. Pokud předáváte i její hodnotu, použijte `amount` jako celé číslo v nejmenší jednotce měny a připojte `currency`. [Formát událostí OpenAI](https://developers.openai.com/ads/supported-events)
+
+</details>
+
+<p class="va-note"><strong>Používáte Upgates?</strong> Verze 37 přidala podporu OpenAI Pixelu. Doplněk vyžaduje účet ChatGPT Ads s přístupem k použitým funkcím. Veřejný popis neupřesňuje reakci na volby v liště. Proto ověřte měření při odmítnutí, udělení a odvolání souhlasu včetně případného přenosu ze serveru. Před přidáním instalačního kódu zkontrolujte, zda měření už zajišťuje doplněk. [Aktualizace Upgates](https://www.upgates.cz/a/aktualizace-systemu-verze-37) · [Doplněk OpenAI Ads](https://doplnky.upgates.cz/detail/openai-gpt-ads)</p>
+</div>
+
+<div class="va-origin" id="test-pixelu"></div>
+
+## Jak ověřit, že se <span class="hl">událost o nákupu</span> <strong>odešle se souhlasem</strong>?
+
+<div class="va-story">
+<p>V testovacím prostředí vyvolejte při každém stavu stejnou akci, například dokončete samostatné zkušební objednávky. Událost musí být při souhlasu skutečně vidět. V panelu Síť hledejte u přímé instalace měřicí požadavky na <code>bzr.openai.com</code>. Z <code>bzrcdn.openai.com</code> se načítá knihovna nebo její konfigurace. <a href="https://developers.openai.com/ads/measurement-pixel#configure-a-content-security-policy">Síťové cíle Pixelu</a> · <a href="https://developer.chrome.com/docs/devtools/network/reference">Panel Síť v Chromu</a></p>
+
+Je-li u webového Pixelu dostupná volba `Test`, spusťte ji [podle návodu OpenAI](https://developers.openai.com/ads/measurement-pixel#test-your-pixel-in-ads-manager) před zkušebním nákupem. Testovací nákup dokončete v kartě otevřené ze správce reklam. Označení platí nejvýše 30 minut pro vybraný Pixel a stejný protokol, hostitele i port.
+
+<div class="va-pair va-report">
+<Stepper steps={[
+  {title:"Vyzkoušejte první návštěvu a odmítnutí",desc:"Před otevřením e-shopu v čistém profilu spusťte záznam v panelu Síť a nastavte, aby se zachoval i při přechodu na další stránku. Před volbou i po odmítnutí vyvolejte stejnou zkušební akci. Ověřte, že Pixel neodeslal událost a ani jedna z cookies __oppref a __obref nevznikla."},
+  {title:"Povolte měření a dokončete zkušební nákup",desc:"Povolte reklamní měření a dokončete další zkušební objednávku. Ověřte událost order_created v síťovém požadavku i u webového zdroje s vaším Pixel ID. Pokud posíláte částku, porovnejte hodnotu a měnu s objednávkou."},
+  {title:"Odvolejte souhlas a zopakujte kontrolu",desc:"Vyberte akci, například přidání do košíku, která prokazatelně posílá událost na otevřené stránce. Odvolejte souhlas a bez obnovení ji zopakujte. Další událost nemá odejít a cookies Pixelu mají zmizet, pokud se uložily. Zopakujte kontrolu po obnovení stránky."}
+]} />
+<fieldset class="va-proof" style="min-width:0">
+  <legend>Výsledek testu měření</legend>
+  <label><input type="checkbox"/><span>Před volbou ani po odmítnutí Pixel neposlal událost a nevytvořil měřicí cookies.</span></label>
+  <label><input type="checkbox"/><span>Po souhlasu správce reklam přijal událost o zkušebním nákupu.</span></label>
+  <label><input type="checkbox"/><span>Po odvolání cookies zmizely a akce neodeslala událost před obnovou stránky ani po ní.</span></label>
+  <label><input type="checkbox"/><span>Při použití Conversions API prošel i test serveru a fronty.</span></label>
+</fieldset>
+</div>
+
+Jestli všechny měřené akce otevírají další stránku, okamžité zastavení přenosu při odvolání tímto testem neověříte. Třetí bod zaškrtněte až po zkoušce měřené akce na otevřené stránce.
+
+<details id="udalost-chybi">
+<summary>Co ověřit, když událost v přehledu chybí</summary>
+
+Otevře-li se pokladna na jiné subdoméně nebo volba `Test` chybí, ověřte požadavek v panelu Síť a přijetí u webového zdroje podle času a názvu události. Při společném měření prohlížečem a serverem si u přijaté události ověřte kanál `pixel_sdk`, pokud ho přehled ukazuje. Testovací události vstupují do běžné analytiky reklam. Při zpoždění nebo vzorkování počkejte na potvrzení příjmu. [Řešení problémů s testem](https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads) · [Kanály přijatých událostí](https://developers.openai.com/ads/conversion-tracking#monitoring-events) · [Kontrola cookies v Chromu](https://developer.chrome.com/docs/devtools/application/cookies)
+
+</details>
+<details id="co-pixel-posila">
+<summary>Jaké údaje může Pixel přidat k události</summary>
+
+Používejte smyšlené kontaktní údaje. Při automatickém rozšířeném párování může Pixel k události přidat hashované údaje z rozpoznaných formulářů. Podle OpenAI je tato funkce u webových Pixelů mimo Japonsko výchozí. V informacích pro návštěvníky popište, jaké údaje předáváte a k čemu měření slouží. [Jak OpenAI páruje události](https://help.openai.com/en/articles/20001409-measuring-conversions-for-chatgpt-ads)
+
+</details>
+<details id="test-conversions-api">
+<summary>Jak ověřit i odesílání ze serveru</summary>
+
+<p>Pokud měříte i přes Conversions API, dohledávejte zkušební objednávky podle času a ID v záznamech serveru i odesílací frontě. Před volbou, po odmítnutí a po odvolání ověřte, že neodešel žádný měřicí požadavek ani opakovaný pokus. U objednávky se souhlasem ověřte odpověď služby. Aktuální volbu zkontrolujte znovu před odloženým odesláním. Pro stejnou objednávku použijte stejné Pixel ID a název <code>order_created</code>. Hodnotu <code>event_id</code> z Pixelu pošlete jako <code>id</code> z API. OpenAI podle této trojice ponechá první přijatou událost. [Dokumentace Conversions API](https://developers.openai.com/ads/conversions-api)</p>
+
+</details>
+
+Pokud reklama vede na produktový detail, při zkušebním nákupu zkontrolujte i to, zda stránka ukazuje parametry produktu, dostupnost a podmínky nákupu. Návrh uspořádání produktového detailu najdete v sadě [AI SEO Wireframe Pack](/pack/).
+
+</div>

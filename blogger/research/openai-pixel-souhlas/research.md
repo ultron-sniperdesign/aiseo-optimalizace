@@ -1,0 +1,38 @@
+# OpenAI Pixel a souhlas · 17. 12. 2026
+
+| Druh dokladu | Ověření a mez |
+|---|---|
+| Dokumentace | OpenAI Developers, OpenAI Help Center, Google Analytics, Chrome DevTools a Upgates. Odkazy ověřené 17. 12. 2026. |
+| Rozhraní | Bez přímého ověření. Názvy menu i pořadí vycházejí z návodu výrobce. Bez přístupu do účtu ChatGPT Ads nebo správy e-shopu. |
+| Měření | Marketing Miner pro češtinu, Google Trends a Suggest pro Česko 17. 12. 2026. Simulace souhlasu je výuková pomůcka. |
+| Nelze ověřit | Veřejné materiály Upgates potvrzují integraci, ale ne její konkrétní napojení na typ souhlasu, zpracování odvolání nebo podobu pole pro ID. Kód nebyl zapojen do reálné kampaně. Rozsah návodu je technický. |
+
+## Výběr a překryv
+
+A0, HEAD a origin/main 695e188. První otevřené řádky 290 a 291 čekají na konec roku a zpřístupnění firemních API, 293 na doložené ovládání po stránkách. U řádku 301 o CTR podle pozice auto-review zablokoval dva měsíční dotazy s neveřejnými dotazy a URL MEGA DETAIL až do 25 000 řádků na období. Denní součty neposkytují rozložení podle pozice. Řádek zůstal otevřený, bez obcházení rozhodnutí jinou cestou. Vybrán řádek 302 pro nový návod.
+
+Prohledáno 206 článků, 8 sekcí a pilíř podle názvů, metadat, nadpisů i zmínek OpenAI Pixel, oppref a ChatGPT Ads. Nejbližší [reklama v AI odpovědích](https://aiseo-optimalizace.cz/blog/reklama-v-ai-odpovedich/) řeší dostupnost a UTM, neposkytuje návod k Pixelu ani ověření souhlasu. [Agentní nakupování](https://aiseo-optimalizace.cz/blog/agentni-nakupovani-zbozi-cz/) uvádí verzi 37 jako kontext, hlavním tématem je nákup na Zboží.cz. Přednost teď mají nastavení přenosu a jeho kontrola. Poznámku v plánu o výchozí hodnotě ověřuje primární dokumentace přímo pro OpenAI Pixel. Podpora Upgates sama nedokládá stejné chování doplňku.
+
+## Hledání a otázky
+
+- Marketing Miner, 15 výrazů v jedné dávce za 45 kreditů. Tři vrácené hodnoty průměrné měsíční hledanosti: cookie lišta 150, UTM parametry 130, měření konverzí 10. U 12 výrazů včetně OpenAI Pixel a ChatGPT Ads chybí údaje. Trend popularity z nich nevyvozujeme.
+- Trends pro pět výrazů, CZ, pět let. K tématu prošel rostoucí související výraz chatgpt ads manager. Obecné google ads vynecháno. Záznam průměru nula u krátkých odborných výrazů není důkaz nulového zájmu. Suggest pro OpenAI Pixel nabídl mimo jiné pixel ID, dokumentaci, tracking a pixel helper. Nabídky pixel art a odpovědi nesouvisející s konverzemi vynechány.
+- Otázka na Pixel ID navazuje na Suggest a Ads Manager v Trends. Opakování událostí a odstranění cookies vycházejí z praktických stavů výslovně popsaných v dokumentaci. Otázka na samotné parametry UTM navazuje na doporučení OpenAI k odkazům a českou hledanost obecného spojení.
+- Konkurenční pokrytí v orientačním vyhledávání se dělí na instalaci reklamního zdroje, produktový katalog a odstavce o souhlasu. Návod spojuje kontrolu prohlížeče, zdroje událostí a tří stavů. Analytikou neposuzuje dostupnost reklamy ani modelované výsledky.
+
+## Podmínky a výjimky
+
+| Tvrzení | Podmínky | Konzistence | Výjimky | Primární zdroj |
+|---|---|---|---|---|
+| UTM popíší relaci a Pixel předá událost k vyhodnocení | Statické parametry na cílové adrese reklamy, analytika sbírá relace. Webový zdroj propojen s reklamním účtem, konverzní událost nastavena v kampani před začátkem návštěvnosti. Po opravě konfigurace se starší nesprávně nastavené události nedopočítají, ověřují se nové návštěvy. [Měření výkonu](https://help.openai.com/en/articles/20001214-measuring-campaign-performance-in-ads-manager) | Po přesměrování zkontrolovat zachování UTM. Stejný zdroj ve správci reklam i na webu. | Příjem události neznamená započítání konverze. Záleží na události, nastaveném okně a dostupných signálech. Schéma ukazuje pouze proklik. Dokumentace Pixelu popisuje samostatnou metriku po zobrazení mimo Conversions, zatímco [nápověda pro inzerenty](https://help.openai.com/en/articles/20001214-measuring-campaign-performance-in-ads-manager) popisuje zahrnutí způsobilých konverzí při povoleném jednodenním okně. Výklad Conversions po zobrazení proto není součástí tohoto návodu. | [Přehled ChatGPT Ads](https://help.openai.com/en/articles/20001207-chatgpt-ads-overview-for-advertisers), [UTM](https://support.google.com/analytics/answer/10917952?hl=cs), [měření konverzí](https://help.openai.com/en/articles/20001409-measuring-conversions-for-chatgpt-ads) |
+| Výchozí stav Pixelu, blokace a odvolání | Při inicializaci true, pokud není předem false nebo uložené odmítnutí. Výslovný false blokuje měřicí události, maže __oppref a __obref. | Stav cookie lišty platí i po obnovení. Pokud je připojen serverový sběr, ověřit ho zvlášť. | Povolení platí pro budoucí události. Stažení knihovny či konfigurace je jiný typ požadavku. Doby cookies nelze zaměňovat za okno přiřazení. | [Measurement Pixel](https://developers.openai.com/ads/measurement-pixel) |
+| Test nákupu | Konfigurace zdroje pro web, dokončený nákup, název order_created. Pokud je testovací režim dostupný, spustit před zkouškou. Stejný protokol, hostitel a port, vybraný Pixel a otevřená karta nejvýše 30 minut. [Kanály](https://developers.openai.com/ads/conversion-tracking#monitoring-events) rozlišují pixel_sdk a server_to_server. | Shoda zdroje, události a případné měny a hodnoty. U částky celé číslo v nejmenší jednotce měny. | Testovací události stále vstupují do analytiky, mohou být vzorkované nebo opožděné. Kód v textu je ukázka pořadí, bez aktivního SDK. | [Pixel a test](https://developers.openai.com/ads/measurement-pixel#test-your-pixel-in-ads-manager), [události](https://developers.openai.com/ads/supported-events), [Síť v Chromu](https://developer.chrome.com/docs/devtools/network/reference), [cookies v Chromu](https://developer.chrome.com/docs/devtools/application/cookies) |
+| Upgates podporuje Pixel | Verze 37 a doplněk OpenAI Ads, reklamní účet musí mít přístup k využitým funkcím. | Ověřit, zda doplněk už událost posílá, a zda respektuje volby návštěvníka. | Popis integrace nepotvrzuje konkrétní zapojení lišty ani dostupnost funkcí pro každý účet. | [Aktualizace 37](https://www.upgates.cz/a/aktualizace-systemu-verze-37), [doplněk](https://doplnky.upgates.cz/detail/openai-gpt-ads) |
+| Dvojí odeslání jedné konverze | Pixel v prohlížeči a Conversions API na serveru. | Stejný Pixel ID, název události, Pixel event_id se rovná API id. U vlastních událostí stejný vlastní název. | První přijatý záznam vyhrává. Měření na serveru vyžaduje kontrolu pro všechny stavy podle záznamů, požadavků a odesílací fronty, včetně ověření aktuální volby před odloženým a opakovaným pokusem. [Řešení problémů](https://help.openai.com/en/articles/20001604-troubleshooting-conversion-tracking-for-chatgpt-ads) | [Conversions API](https://developers.openai.com/ads/conversions-api) |
+
+## Sazba a navazující téma
+
+1. Dvě viditelné cesty z jednoho prokliku nahrazují výčet datových kanálů. Vedle obrázku jsou jen podmínky, které schéma neumí vyjádřit bez přetížení.
+2. Přepínač tří stavů v plné šíři nahrazuje tři odstavce o životním cyklu souhlasu. Pravidla zůstávají v HTML a přepínač funguje bez JavaScriptu. Ukázka volání je rozbalovací detail.
+3. Prohlížeč, správce reklam a odvolání mají konkrétní ověření. Kroky doplní oddělený místní kontrolní seznam.
+4. A5 navazuje kontrolou duplicit mezi Pixelem a serverem. Aktuální článek pouze upozorňuje na shodu identifikátoru, další návod má řešit jeho tvorbu a zachování při pokusu o opakované odeslání i pořadí přijatých událostí. V plánu se přesná trojice nevyskytovala mimo související řádek o souhlasu. Pack zmíněn pro obsah produktové stránky podle data modulu, bez příslibu nastavení měření.
