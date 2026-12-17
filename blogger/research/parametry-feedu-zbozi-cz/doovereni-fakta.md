@@ -1,0 +1,14 @@
+# C5b — F1 a F2 uzavřeny
+
+Doověřeno 18. 12. 2026 proti [auditu C2](audit-fakta.md) pro `tmp/parametry-feedu-zbozi-cz/draft.mdx`, SHA-256 `50756b41217ad7ef3f1afc28f7515c1f6007bd0ac6be5bd0090a1e8d63508dfb`. Obě zásadní opravy obstály. Ověření vychází z textu článku a veřejné nápovědy, bez přihlášení do Centra prodejce nebo testu importu.
+
+## F1 — Ověřená oprava
+
+- Krátká odpověď na ř. 5 váže kontrolu XML na danou provozovnu a následnou diagnostiku na tutéž nabídku po zpracování feedu. FAQ k Shoptetu na ř. 27 popisuje kontrolu přenosu do XML. FAQ na ř. 29 odkazuje na zdroj dat provozovny a diagnostiku. [Sklik — XML feed a zdroj dat](https://napoveda.sklik.cz/reklamy/xml-feed/).
+- Úvod postupu na ř. 138 vyžaduje ověřit skutečné zařazení nabídky na Zboží.cz. Kontrola úplné cesty `CATEGORYTEXT` je podmíněná tím, že e-shop posílá kategorii ve feedu. Druhý krok na ř. 143 výslovně určuje XML z URL přiřazené dané provozovně v Centru prodejce a pracuje se správnou variantou. Třetí krok a kontrolní seznam na ř. 144 a 148–150 drží stejnou nabídku, správné zařazení i výsledek po zpracování. [Sklik — zařazení do kategorie](https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/kategorie/), [specifikace `CATEGORYTEXT`](https://napoveda.sklik.cz/reklamy/xml-feed/specifikace/#categorytext).
+- Část pro platformy na ř. 157–159 rozlišuje vznik exportu od následného načtení Seznamem a výslovně přenáší podmínku URL používané provozovnou na Shoptet i Upgates. Poznámka na ř. 163 odděluje kontrolu struktury pomocí validátoru od ověření rozpoznané hodnoty. Veřejná kontrola filtru na ř. 165 platí pro dostupnou nabídku a směřuje ke konkrétnímu prodejci. [Shoptet — XML feed](https://podpora.shoptet.cz/seznam-nakupy-zbozicz/), [Upgates — export pro Zboží.cz](https://www.upgates.cz/a/export-produktu-do-zbozi-cz), [Sklik — validátor](https://napoveda.sklik.cz/reklamy/xml-feed/validator/).
+
+## F2 — Ověřená oprava
+
+- FAQ na ř. 25 i první krok na ř. 142 podmiňují práci s CSV tím, že Diagnostika chybějící údaje hlásí. Export připisují nápovědě Skliku. Krátká odpověď na ř. 5 říká po zpracování zkontrolovat, zda údaj stále chybí u stejné nabídky. Výsledek importu ponechává jako předmět kontroly. [Sklik — report chybějících parametrů](https://napoveda.sklik.cz/reklamy/xml-feed/nejcastejsi-chyby-v-diagnostice-xml-feedu/#chybi-parametry).
+- Třetí krok na ř. 144 odkazuje na postup podle nápovědy a žádá ověřit, **zda** Seznam hodnotu rozpoznal. Na ř. 150 je rozpoznaná hodnota podmínkou pro odškrtnutí kontroly. Ř. 163 vede přímo na dokumentaci k exportu i k rozpoznaným hodnotám. Část pro platformy na ř. 157–159 vede k ověření po načtení Seznamem. Tato znění nepředpokládají aktuální podobu přihlášeného rozhraní ani úspěšný výsledek. [Sklik — Parametry na Zboží.cz](https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/parametry/).

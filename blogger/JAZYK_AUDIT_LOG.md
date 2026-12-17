@@ -2160,3 +2160,9 @@ C3 zaznamenal šest upozornění a dva tipy, tedy 5,9 na 1 000 slov prvního ná
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly našel pět technických shod v prvních 1 328 slovech, tedy 3,8 na 1 000 slov. Všechny označily správné deklarace CSS. Po úpravě diagramu měl návrh k auditu nula z 1 326 slov, hotový článek nula z 1 767 slov.
 
 Jazykový audit zaznamenal 18 nálezů, tedy 13,6 na 1 000 slov. Rozlišeny událost o nákupu, její přijetí a přiřazení ke kampani. Upřesněny popisky stavů, postup s uloženou volbou a způsob potvrzení jednotlivých výsledků v prohlížeči a na serveru. Nové pravidlo nevzniklo, změny vyžadují znalost kontextu. Podklady v `research/openai-pixel-souhlas/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.
+
+## 2026-12-18 — parametry-feedu-zbozi-cz
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly měl v původním návrhu 0 nálezů při 1 068 slovech a ve vydávané verzi 0 při 1 161 slovech. Mezikrok zachytil jeden spojovník v citovaném názvu vlastního pole. Text nyní popisuje funkci pole a odkazuje na jeho označení od Upgates.
+
+C3 zaznamenal 3 významová upřesnění a 8 drobných připomínek. Upřesněny výběr priorit v dané kategorii, oba stavy modelu a omezení celočíselného údaje na šířku. Zpřesněny legenda, počet v popisu, text FAQ, názvy kroků, kontrolní seznam a popis veřejné kontroly. Závěrečný audit sjednotil výsledek kontroly hodnoty v úvodu a postupu a doplnil prodlevu exportu Shoptetu, řazení z CSV a vlastní pole Upgates. Úpravy závisí na kontextu, bez nového automatického pravidla. Podklady v `research/parametry-feedu-zbozi-cz/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.

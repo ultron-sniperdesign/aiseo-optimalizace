@@ -1,0 +1,170 @@
+---
+title: "Které parametry ve feedu pro Zboží.cz vyplnit jako první"
+seoTitle: "Parametry pro Zboží.cz – co vyplnit jako první"
+description: "Seřaďte nabídky podle počtu chybějících kritických parametrů. Příklad pneumatiky ukazuje zápis PARAM do XML i kontrolu po načtení feedu."
+answer: "Parametry ve feedu pro Zboží.cz popisují vlastnosti nabídky, například šířku pneumatiky. Seznam je podle kategorie dělí na kritické, důležité a doplňkové. Nejdřív doplňte hodnoty kritických parametrů dané kategorie. Opravenou hodnotu ověřte v XML feedu dané provozovny. Po zpracování feedu podle nápovědy Skliku ověřte, zda se hodnota u stejné nabídky objevila mezi rozpoznanými parametry v Centru prodejce."
+slug: "parametry-feedu-zbozi-cz"
+category: "tutorial"
+tags:
+  - "eshopy"
+  - "technicke-zaklady"
+published: "2026-12-18"
+updated: "2026-12-18"
+variant: "rich"
+keywords:
+  - "parametry Zboží.cz"
+  - "XML feed Zboží.cz"
+  - "kritické parametry"
+  - "Centrum prodejce"
+  - "chybí parametry PARAM"
+  - "validátor XML feedu"
+faq:
+  - q: "Je značka PARAM ve feedu pro Zboží.cz povinná?"
+    a: "Ve většině kategorií je značka PARAM doporučená. V kategoriích zbraní a střeliva ji Zboží.cz vyžaduje. Každý blok PARAM musí obsahovat značky PARAM_NAME a VAL. Značka UNIT je nepovinná."
+  - q: "Kde najdu chybějící parametry nabídek pro Zboží.cz?"
+    a: "Pokud Diagnostika Centra prodejce hlásí událost „Chybí parametry (PARAM)“, nápověda Skliku k ní popisuje export dotčených nabídek do CSV. Podle nápovědy mají položky v reportu uvedenou důležitost. Nabídky seřaďte podle počtu chybějících kritických parametrů."
+  - q: "Kde se v Shoptetu zapíná export parametrů pro Zboží.cz?"
+    a: "Podle nápovědy Shoptetu otevřete „Propojení“ → „Seznam“. Na záložce „Seznam Nákupy“ najdete v sekci „XML feed“ volby pro popisné i filtrační parametry. Počkejte, až se změna objeví v XML. Podle Shoptetu to může trvat až dvě hodiny. Pak ověřte údaje u konkrétní nabídky ve feedu. Seznam může novou verzi načíst později."
+  - q: "Kde se po opravě feedu sleduje výkon inzerce?"
+    a: "Podle oznámení Seznamu jsou od 9. října 2026 statistiky inzerce Seznam Nákupy ve Skliku. V Centru prodejce najdete diagnostiku nabídek a zdroj dat provozovny."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#zb-priority .zb-bar { display: grid; grid-template-columns: 4fr 8fr 2fr; min-height: 2.8rem; overflow: hidden; border-radius: .55rem; margin-block: 1rem; text-align: center; }
+.zb-bar span { display: grid; place-items: center; font-weight: 720; font-variant-numeric: tabular-nums; background: var(--color-ink); color: var(--color-paper); }
+.zb-bar span:nth-child(2) { background: var(--va-a); }
+.zb-bar span:nth-child(3) { background: var(--va-b); }
+#zb-priority .va-key { margin-bottom: 1rem; }
+#zb-priority .va-key dd { text-align: right; }
+#zb-priority .va-key i { flex: 0 0 .95rem; }
+.zb-filter { margin-top: 1rem; }
+.zb-filter .zb-result { margin-block: .6rem; padding: .8rem; border-radius: .55rem; background: var(--color-ink); }
+.zb-result strong { display: block; font-size: 1.07rem; }
+.zb-result .zb-status { display: inline-block; font-size: .9rem; margin-bottom: .28rem; color: var(--color-aeo-soft); }
+.zb-filter[data-match] .zb-status { color: var(--va-second); }
+#zb-model .va-panel { margin-bottom: .65rem; }
+#zb-model .zb-source { grid-column: 1/-1; margin: .6rem 0 0; font-size: .875rem; }
+#zb-model .zb-source a { color: inherit; text-decoration: underline; }
+#zapis-param pre.astro-code, #zapis-param pre.astro-code code { white-space: pre-wrap; overflow-wrap: anywhere; }
+`}</style>
+
+<div class="va-origin" id="priority"></div>
+
+## Které <span class="hl">parametry</span> mají <strong>přednost při opravě</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure class="va-calendar" id="zb-priority">
+  <figcaption>14 parametrů v kategorii Letní osobní pneu</figcaption>
+  <div class="zb-bar" aria-hidden="true"><span>4</span><span>8</span><span>2</span></div>
+  <dl class="va-key">
+    <div><dt><i style="background:var(--color-ink)" aria-hidden="true"></i>Kritické</dt><dd>4, např. šířka pneu</dd></div>
+    <div><dt><i style="background:var(--va-a)" aria-hidden="true"></i>Důležité</dt><dd>8, např. přilnavost na mokru</dd></div>
+    <div><dt><i style="background:var(--va-b)" aria-hidden="true"></i>Doplňkové</dt><dd>2, např. použití duše</dd></div>
+  </dl>
+  <p class="va-source">Stav k 18. 12. 2026. [Seznam parametrů podle kategorií (JSON)](https://www.zbozi.cz/static/parametry_kategorii.json)</p>
+</figure>
+<div>
+
+**Začněte kritickými parametry dané kategorie.** U letních pneumatik mezi ně patří šířka. Když Seznam údaj o šířce nezná, nabídka podmínku pro zvolenou šířku nesplní. Důležité údaje pomáhají nabídky zařadit a porovnat. Doplňkové přidávají informace v detailu produktu. Graf počítá parametry v katalogu jedné kategorie. Chybějící hodnoty vlastního e-shopu hledejte v diagnostice. [Nápověda Skliku k parametrům](https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/parametry/)
+
+Priorita stejného parametru se může podle kategorie lišit. Frekvence procesoru je v katalogu Seznamu kritická u notebooků a doplňková u mobilních telefonů, přestože se v obou případech uvádí v GHz. Veřejný seznam CSV nebo JSON uvádí povolené parametry a formáty hodnot podle kategorie. CSV z diagnostiky zaznamenává chybějící údaje u vlastních nabídek. [Specifikace značky PARAM](https://napoveda.sklik.cz/reklamy/xml-feed/specifikace/)
+
+</div>
+</div>
+</div>
+
+<div class="va-origin" id="filtr-pneu"></div>
+
+## Jak <span class="hl">šířka pneumatiky</span> rozhoduje o <strong>shodě s filtrem</strong>?
+
+<div class="va-story">
+<div class="va-band" id="zb-model">
+<div class="va-panel">
+<div class="va-storyline">
+  <span class="va-label">Model jedné nabídky</span>
+  <h3 id="vyber-sirky">Zákazník ve filtru zvolí 205 mm</h3>
+</div>
+<fieldset class="va-plot">
+  <legend class="sr-only">Rozpoznaná šířka pneumatiky u nabídky</legend>
+  <input id="zb-chybi" name="zb-sirka" type="radio" aria-controls="zb-bez-sirky" checked />
+  <label for="zb-chybi">Šířka neznámá</label>
+  <input id="zb-shoda" name="zb-sirka" type="radio" aria-controls="zb-se-sirkou" />
+  <label for="zb-shoda">Rozpoznáno 205 mm</label>
+  <figure id="zb-bez-sirky" class="zb-filter">
+    <div class="zb-result"><span class="zb-status"><span aria-hidden="true">× </span>Podmínka šířky nesplněna</span><strong>Seznam šířku nabídky nezná</strong></div>
+    <figcaption>Nabídka při výběru této šířky vypadne.</figcaption>
+  </figure>
+  <figure id="zb-se-sirkou" class="zb-filter" data-match="true">
+    <div class="zb-result"><span class="zb-status"><span aria-hidden="true">✓ </span>Podmínka šířky splněna</span><strong>Rozpoznaná šířka je 205 mm</strong></div>
+    <figcaption>Zobrazení nabídky závisí i na dalších podmínkách.</figcaption>
+  </figure>
+  <p class="zb-source"><a href="https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/parametry/">Jak Seznam pracuje s parametry</a></p>
+</fieldset>
+</div>
+<div class="va-reading">
+
+Přepínač ukazuje vliv jedné vlastnosti. Neznámá šířka nabídku z tohoto výběru vyřadí. Rozpoznaná hodnota 205 mm splní podmínku šířky.
+
+</div>
+</div>
+
+<details id="zapis-param">
+<summary>Jak zapsat šířku 205 mm do XML</summary>
+
+Ukázka patří do `SHOPITEM` nabídky z kategorie **Letní osobní pneu**. Pro šířku zapište do `VAL` celé číslo a do `UNIT` zvlášť jednotku `mm`.
+
+```xml
+<PARAM>
+  <PARAM_NAME>šířka pneu</PARAM_NAME>
+  <VAL>205</VAL>
+  <UNIT>mm</UNIT>
+</PARAM>
+```
+
+Každý další parametr zapište do vlastního bloku `PARAM`. Pro každý parametr ověřte název, formát hodnoty a případnou jednotku v katalogu kategorie. Na Zboží.cz si můžete otevřít [veřejný filtr 205 mm](https://www.zbozi.cz/auto-moto/pneumatiky/osobni-pneu/letni-osobni-pneu/?sirka-pneu=205mm).
+
+</details>
+</div>
+
+<div class="va-origin" id="kontrola-feedu"></div>
+
+## Jak opravit <span class="hl">XML feed</span> a <strong>ověřit výsledek</strong>?
+
+<div class="va-story">
+
+Nejdřív projděte celý postup u jedné nabídky. Podle [nápovědy ke kategoriím](https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/kategorie/) ověřte její zařazení na Zboží.cz. Pokud kategorii posíláte ve feedu, porovnejte úplnou hodnotu `CATEGORYTEXT` s [číselníkem podle specifikace](https://napoveda.sklik.cz/reklamy/xml-feed/specifikace/#categorytext).
+
+<div class="va-pair va-report">
+<Stepper steps={[
+  {title:"Najděte nabídky s chybějícími údaji",desc:"Pokud diagnostika hlásí chybějící parametry, stáhněte CSV podle nápovědy Skliku. Nabídky seřaďte sestupně podle počtu chybějících kritických parametrů a začněte první."},
+  {title:"Opravte údaj ve zdroji exportu",desc:"Upravte parametr u správné varianty nebo v pravidle exportu. Otevřete XML z adresy přiřazené dané provozovně v Centru prodejce. Nabídku vyhledejte podle ITEM_ID, pokud ho posíláte. V bloku PARAM ověřte název, hodnotu a případnou jednotku."},
+  {title:"Vraťte se k nabídce po načtení feedu",desc:"Po zpracování nové verze feedu najděte stejnou nabídku. Nápověda Skliku uvádí rozpoznané hodnoty u značky PARAM v záložce „Nabídky“. Ověřte konkrétní hodnotu. Pokud chybí, prověřte její zápis a kategorii."}
+]} />
+<fieldset class="va-proof" style="min-width:0">
+  <legend>Kontrola jedné nabídky</legend>
+  <label><input type="checkbox"/><span>Stejná varianta je na Zboží.cz ve správné kategorii.</span></label>
+  <label><input type="checkbox"/><span>V PARAM sedí název, hodnota i případná jednotka.</span></label>
+  <label><input type="checkbox"/><span>Po načtení feedu je hodnota mezi rozpoznanými.</span></label>
+</fieldset>
+</div>
+
+<details id="feed-platformy">
+<summary>Kde ověřit export v Shoptetu a Upgates</summary>
+
+**Shoptet.** Podle nápovědy v nastavení XML feedu pro Seznam Nákupy zkontrolujte volby pro zahrnutí popisných a filtračních parametrů. Změna se podle nápovědy do XML může propsat až za dvě hodiny. Diagnostiku zkontrolujte po dalším načtení feedu Seznamem. [Nápověda Shoptetu](https://podpora.shoptet.cz/seznam-nakupy-zbozicz/)
+
+**Upgates.** Ověřte údaj u produktu nebo jeho varianty. Pro doplnění hodnoty přímo do exportu Upgates dokumentuje vlastní pole pro parametry Zboží.cz. Příklad zápisu je `šířka pneu:205:mm`. Po vygenerování nové verze ověřte blok `PARAM` ve feedu přiřazeném provozovně. [Popis vlastního pole](https://www.upgates.cz/a/aktualizace-systemu-verze-35#vlastni-pole) · [Export pro Zboží.cz](https://www.upgates.cz/a/export-produktu-do-zbozi-cz)
+
+</details>
+
+<p class="va-note">Strukturu XML můžete zkontrolovat ve [validátoru Seznamu](https://www.zbozi.cz/validace-feedu/). Postup pro export i kontrolu rozpoznané hodnoty popisuje [nápověda Skliku k parametrům](https://napoveda.sklik.cz/inzerce-nakupy/parovani-nabidek/parametry/).</p>
+
+Pokud je nabídka na Zboží.cz dostupná, vyzkoušejte příslušný filtr. Ve výsledcích hledejte vlastní nabídku. Pokud výpis vede na produktovou kartu, otevřete seznam obchodů. Veřejný filtr ukáže viditelnost nabídky ve výpisu. Zpracovanou hodnotu zkontrolujte zvlášť v Centru prodejce.
+
+Pokud stejný údaj zákazník hledá i u vás na e-shopu, dejte ho do přehledu parametrů na produktové stránce. Návrh uspořádání detailu najdete v sadě [AI SEO Wireframe Pack](/pack/). Registraci, nastavení feedu a párování nabídek popisuje [návod k Zboží.cz](/blog/zbozi-cz-pro-ai/).
+
+</div>
