@@ -1,0 +1,197 @@
+---
+title: "Jak označit produktové fotky a texty z AI pro Merchant Center"
+seoTitle: "Google Merchant Center a označení fotek i textů z AI"
+description: "Zjistěte, kam zapsat původ fotky z AI, jak značku ověřit ve staženém souboru a kam ve feedu vložit vygenerovaný název a popis."
+answer: "Google Merchant Center vyžaduje údaj o původu obrázků z generativní AI včetně kompozitů s prvky z AI. V souboru z feedu ověřte DigitalSourceType, u plně vygenerovaného obrázku s hodnotou končící na trainedAlgorithmicMedia. Název z AI uveďte ve structured_title, popis ve structured_description. V obou polích nastavte digital_source_type na trained_algorithmic_media. Odpovídající běžná pole vynechte."
+slug: "ai-fotky-merchant-center"
+category: "analysis"
+tags:
+  - "eshopy"
+  - "technicke-zaklady"
+published: "2026-12-18"
+updated: "2026-12-18"
+variant: "rich"
+keywords:
+  - "Google Merchant Center"
+  - "produktové fotky z AI"
+  - "IPTC DigitalSourceType"
+  - "structured_title"
+  - "structured_description"
+faq:
+  - q: "Musím zachovat označení obrázku z generativní AI v Product Studiu?"
+    a: "U generovaného obrázku z Product Studia zachovejte vloženou značku původu. Platí to i pro snímek s vygenerovaným pozadím. Pokud obrázek dál posíláte ve feedu, ověřte značku v souboru staženém z jeho adresy."
+  - q: "Zůstane značka původu po převodu do WebP?"
+    a: "WebP může ukládat metadata ve formátu XMP. V našem testu v knihovně sharp výchozí převod značku odstranil. S volbou keepXmp() zůstala. Stáhněte WebP z adresy ve feedu a ověřte značku DigitalSourceType."
+  - q: "Co se stane, když feed obsahuje obě varianty názvu nebo popisu?"
+    a: "Podle podrobné specifikace Merchant Center má při souběhu přednost pole title před structured_title a description před structured_description. Vygenerovaný název nebo popis odešlete v příslušném strukturovaném poli s typem zdroje trained_algorithmic_media. Odpovídající běžné pole vynechte."
+  - q: "Stačí, že se obrázek z feedu otevře v prohlížeči?"
+    a: "V prohlížeči uvidíte, jestli se obrázek z uvedené adresy otevře. Značku původu ověřte v metadatech staženého souboru. V Merchant Center pak zkontrolujte, jestli Google obrázek načetl a jestli u něj hlásí nějaký problém."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#mc-flow .mc-pipeline { margin-block: 1rem; }
+.mc-node, .mc-lane { display: grid; gap: .22rem; padding: .65rem .75rem; border-radius: .55rem; background: var(--color-paper); }
+.mc-node { text-align: center; }
+.mc-node span, .mc-lane span { font-size: .85rem; }
+.mc-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+.mc-lane { box-shadow: inset 0 3px var(--color-aeo); }
+.mc-lane[data-kept] { box-shadow: inset 0 3px var(--color-geo); }
+.mc-lane b { font-size: .9rem; }
+.mc-fork { display: grid; grid-template: repeat(2, 1fr) / repeat(4, 1fr); height: 1.15rem; }
+.mc-fork span { background: var(--color-seo); }
+.mc-fork span:first-child { grid-row: 1; grid-column: 2; justify-self: end; width: 1px; }
+.mc-fork span:last-child { grid-row: 2; grid-column: 2/4; height: 1px; }
+#mc-fields .va-panel { margin-bottom: .65rem; }
+#mc-fields .mc-value { margin-block: .4rem; padding: .55rem .65rem; border-radius: .55rem; background: var(--color-ink); }
+#mc-fields .va-plot label { text-align: center; }
+@media (max-width: 22rem) {
+  #mc-fields .va-panel { margin-bottom: .35rem; }
+  #mc-fields .mc-value { margin-block: .15rem; }
+  #mc-fields .mc-value span { margin-top: .2rem; }
+  #mc-fields .mc-value code { font-size: .84rem; }
+  #mc-fields .va-plot .mc-ref { margin-top: 0; }
+  #mc-fields .va-reading p { margin-block: 0; }
+}
+.mc-value span, .mc-value strong { display: block; }
+.mc-value span { margin-top: .35rem; font-size: .85rem; color: var(--va-second); }
+.mc-value code { overflow-wrap: anywhere; }
+#mc-fields .mc-ref { grid-column: 1/-1; margin: .4rem 0 0; font-size: .875rem; }
+#mc-fields :is(.mc-ref,figcaption) a { color: inherit; text-decoration: underline; }
+#mc-formats code, #mc-fields code, #mc-xml p code, .mc-wrap { overflow-wrap: anywhere; white-space: normal; }
+#mc-command pre.astro-code, #mc-xml pre.astro-code { white-space: pre-wrap; overflow-wrap: anywhere; }
+`}</style>
+
+<div class="va-origin"></div>
+
+## Přežijí <span class="hl">metadata fotky</span> <strong>převod do WebP</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure class="va-calendar" id="mc-flow">
+  <figcaption>Jedna ilustrace, dva převody do WebP</figcaption>
+  <div class="mc-pipeline">
+    <div class="mc-node"><strong>Zdrojový JPEG</strong><span>Značka původu v souboru</span></div>
+    <div class="mc-fork" aria-hidden="true"><span></span><span></span></div>
+    <div class="mc-branches">
+      <div class="mc-lane"><strong>Výchozí převod</strong><span>WebP · HTTP 200</span><b><span aria-hidden="true">× </span>Značka původu chybí</b></div>
+      <div class="mc-lane" data-kept="true"><strong>Zachované XMP</strong><span>WebP · HTTP 200</span><b><span aria-hidden="true">✓ </span>Značka původu zůstala</b></div>
+    </div>
+  </div>
+  <p class="va-source">Místní HTTP test, sharp 0.34.5, 18. 12. 2026. Obě verze WebP měly shodné pixely.</p>
+</figure>
+<div id="mc-formats">
+
+**Stáhněte obrázek z adresy ve feedu.** Obě verze v testu šly stáhnout. Údaj o původu byl jen ve verzi se zachovaným XMP. U plně vygenerované fotky má být v souboru značka IPTC `DigitalSourceType` s hodnotou `http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia`. U fotky s vygenerovanými prvky zachovejte odpovídající vloženou značku. Google v nápovědě u kompozitů uvádí kód CompositeSynthetic. Další případy úprav rozlišuje [příručka IPTC](https://www.iptc.org/std/photometadata/documentation/userguide/). [Nápověda Merchant Center](https://support.google.com/merchants/answer/14743464?hl=cs) · [Doporučení IPTC](https://iptc.org/news/iptc-publishes-metadata-guidance-for-ai-generated-synthetic-media/)
+
+Kontrola platí pro obrázky z AI v `image_link`, `additional_image_link` i `lifestyle_image_link` pro snímky produktu při používání. Při přesměrování zkontrolujte soubor z cílové adresy. Google vyžaduje, aby obrázek mohli stáhnout roboti Googlebot a Googlebot-Image. [Pravidla přístupu k obrázku](https://support.google.com/merchants/answer/6324350?hl=cs)
+
+</div>
+</div>
+
+<details id="mc-command">
+<summary>Příkazy ke kontrole a doplnění značky</summary>
+
+V prvním příkazu nahraďte ukázkovou adresu tou z feedu. Pro soubor v jiném formátu než WebP upravte příponu v příkazech podle skutečného formátu. ExifTool vypíše formát a případnou značku.
+
+```bash
+curl -fsSL 'https://example.com/obrazky/lampa.webp' -o lampa.webp &&
+exiftool -s -G1 -FileType -XMP-iptcExt:DigitalSourceType lampa.webp
+```
+
+ExifTool vypsal značku u WebP se zachovaným XMP. Pokud značka při převodu zmizela, použijte zdrojový soubor a vytvořte export, který ji zachová. Jestli údaj chybí i ve zdroji, zjistěte způsob vzniku a použijte označení odpovídající původu. Tento příkaz vytvoří označenou kopii plně vygenerované fotky.
+
+```bash
+exiftool -o lampa-oznacena.webp \
+  '-XMP-iptcExt:DigitalSourceType=http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia' \
+  lampa.webp
+```
+
+Po nasazení znovu zkontrolujte soubor z adresy ve feedu. Výchozí převod i převod s `keepXmp()` běžely v knihovně sharp 0.34.5 na titulní ilustraci článku. Nastavení převodu podrobně rozebírá [test metadat obrázků](/blog/metadata-obrazku-pri-publikaci/).
+
+</details>
+</div>
+
+<div class="va-origin"></div>
+
+## Kam se zapisuje <span class="hl">původ obrázku</span> a kam <strong>původ textu</strong>?
+
+<div class="va-story">
+<div class="va-band" id="mc-fields">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="mc-carrier">Dvě místa, kde Google očekává označení</h3>
+</div>
+<fieldset class="va-plot">
+  <legend class="sr-only">Vyberte, co chcete označit</legend>
+  <input id="mc-picture" name="mc-typ" type="radio" aria-controls="mc-picture-result" checked />
+  <label for="mc-picture">Obrázek</label>
+  <input id="mc-text" name="mc-typ" type="radio" aria-controls="mc-text-result" />
+  <label for="mc-text">Název a popis</label>
+  <figure id="mc-picture-result">
+    <div class="mc-value"><strong>V souboru obrázku</strong><span>Značka IPTC v XMP</span><code>DigitalSourceType</code><span>Konec hodnoty pro plně vygenerovaný obrázek</span><code>trainedAlgorithmicMedia</code></div>
+    <figcaption><a href="#mc-command">Úplná hodnota a příkazy ke kontrole</a></figcaption>
+  </figure>
+  <figure id="mc-text-result">
+    <div class="mc-value"><strong>V produktových datech</strong><span>Pole pro název a popis</span><code>structured_title</code><br/><code>structured_description</code><span>Hodnota digital_source_type</span><code>trained_algorithmic_media</code></div>
+    <figcaption>Každé pole nese i výsledný text.</figcaption>
+  </figure>
+  <p class="mc-ref"><a href="https://support.google.com/merchants/answer/14743464?hl=cs">Pravidla Merchant Center pro obsah z AI</a></p>
+</fieldset>
+</div>
+<div class="va-reading">
+
+Původ obrázku ověřte v souboru. Typ zdroje a znění textu ověřte ve feedu.
+
+</div>
+</div>
+
+Podle podrobné dokumentace Google použije běžné pole `title` nebo `description`, pokud ho odešlete současně s odpovídajícím strukturovaným polem. U vygenerovaného názvu použijte `structured_title` a vynechte `title`. U popisu z AI použijte `structured_description` a vynechte `description`. Výsledný text uložte do podatributu `content`. [Specifikace názvu](https://support.google.com/merchants/answer/6324415?hl=cs) · [Specifikace popisu](https://support.google.com/merchants/answer/6324468?hl=cs)
+
+<details id="mc-xml">
+<summary>Ukázka polí názvu a popisu v XML</summary>
+
+Ukázku vložte do prvku `item` v existujícím feedu RSS 2.0. U kořenového prvku `rss` ověřte deklaraci `xmlns:g="http://base.google.com/ns/1.0"`. [Specifikace RSS 2.0 pro Merchant Center](https://support.google.com/merchants/answer/14987622?hl=en)
+
+```xml
+<g:structured_title>
+  <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+  <g:content>Modrá stolní lampa s kloubem</g:content>
+</g:structured_title>
+<g:structured_description>
+  <g:digital_source_type>trained_algorithmic_media</g:digital_source_type>
+  <g:content>Stolní lampa s otočným ramenem a modrým stínidlem.</g:content>
+</g:structured_description>
+```
+
+</details>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak ověřit <span class="hl">opravu</span> na <strong>jednom produktu</strong>?
+
+<div class="va-story">
+<div class="va-pair va-report">
+<Stepper steps={[
+  {title:"Najděte správnou variantu v exportu",desc:"Otevřete feed, který načítá Merchant Center. Vyhledejte ID nabídky a zapište si skutečné adresy hlavního i dalších obrázků, které chcete ověřit."},
+  {title:"Zkontrolujte soubor a text ve feedu",desc:"Stáhněte obrázek z adresy ve feedu. Ověřte formát souboru, údaj IPTC podle skutečného původu a přístup pro Googlebot i Googlebot-Image. U textů z AI zkontrolujte odpovídající strukturované pole, hodnotu trained_algorithmic_media a znění textu. Porovnejte obrázek i text s prodávanou variantou."},
+  {title:"Ověřte stav po zpracování",desc:"Až Google nový obrázek stáhne, podle nápovědy zkontrolujte jeho stav a případné chyby u stejné nabídky."}
+]} />
+<fieldset class="va-proof" style="min-width:0">
+  <legend>Kontrola jedné nabídky</legend>
+  <label><input type="checkbox"/><span>U všech stažených obrázků je ověřená značka původu.</span></label>
+  <label><input type="checkbox"/><span>Text ve strukturovaném poli má typ zdroje <code class="mc-wrap">trained_algorithmic_media</code>.</span></label>
+  <label><input type="checkbox"/><span>Stav obrázku je po zpracování zkontrolovaný.</span></label>
+</fieldset>
+</div>
+
+<p class="va-note">Při výměně souboru Google doporučuje použít ve feedu pro nový obrázek novou jedinečnou adresu. Pro nezměněné obrázky používejte při každém exportu stejné adresy. [Stav produktových obrázků](https://support.google.com/merchants/answer/18353079?hl=en) · [Pravidla pro image_link](https://support.google.com/merchants/answer/6324350?hl=cs)</p>
+
+Před hromadným exportem zkontrolujte, že obrázek věrně ukazuje prodávanou variantu a že text uvádí skutečné vlastnosti. Pravidla Merchant Center se týkají produktových dat. Pro publikaci na webu Google zvlášť upozorňuje na generování mnoha stránek bez přidané hodnoty, které může porušit jeho pravidla proti spamu. [Pokyny Google pro obsah z AI](https://developers.google.com/search/docs/fundamentals/using-gen-ai-content)
+
+Pokud stejné údaje upravujete i na produktové stránce, v sadě [AI SEO Wireframe Pack](/pack/) najdete vzor titulku, produktových strukturovaných dat a častých dotazů.
+
+</div>

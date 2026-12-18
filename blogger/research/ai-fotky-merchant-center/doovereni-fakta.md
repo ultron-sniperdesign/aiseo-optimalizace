@@ -1,0 +1,8 @@
+# VERDIKT — PUBLIKOVAT
+
+Cílené doověření C5b z 18. 12. 2026. Posuzovaná verze `tmp/ai-fotky-merchant-center/c4.mdx` má ověřený SHA-256 `70079b6c805d2e081bb7ad62c4e1a1223077f7b25fa7d72550768a741bc0a44b`.
+
+- **F1 — opraveno.** Krátká odpověď na ř. 5 vztahuje požadavek na produktové obrázky z generativní AI a říká, že se odpovídající značka zachovává i u snímku s prvky z AI. FAQ na ř. 22 uvádí konkrétní případ vygenerovaného pozadí v Product Studiu. První výklad na ř. 84 rozlišuje celé URI pro plně vygenerovaný snímek od zachování odpovídající značky u snímku s generovanými prvky. `CompositeSynthetic` uvádí jako kód z nápovědy Googlu pro kompozity. Přepínač na ř. 131 omezuje ukázkovou hodnotu `trainedAlgorithmicMedia` výslovně na plně vygenerovaný snímek. Krok na ř. 177 a seznam na ř. 182 vyžadují značku podle skutečného původu. Obrazový příklad je v těchto místech konzistentní. [Pravidla Merchant Center pro obrázky z AI](https://support.google.com/merchants/answer/14743464?hl=cs) · [Product Studio, generování scény](https://support.google.com/merchants/answer/13708167?hl=en) · [IPTC, doporučené URI](https://iptc.org/news/iptc-publishes-metadata-guidance-for-ai-generated-synthetic-media/)
+- **F2 — opraveno.** CTA na ř. 192 odkazuje na `/pack/` a uvádí vzor titulku, produktových strukturovaných dat a častých dotazů. V kanonických podkladech `../src/content/pages/pack.ts` je vzor titulku na ř. 308–309, časté dotazy na ř. 318–319 a strukturovaná data Product v JSON-LD na ř. 323–324. Původní nedoložený příslib ohledně umístění fotografií byl odstraněn. [AI SEO Wireframe Pack, ukázka produktové stránky](https://aiseo-optimalizace.cz/pack/)
+
+aiseo-blogger / OpenAI Codex

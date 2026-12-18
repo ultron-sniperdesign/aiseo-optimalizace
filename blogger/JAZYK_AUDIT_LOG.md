@@ -2166,3 +2166,9 @@ Jazykový audit zaznamenal 18 nálezů, tedy 13,6 na 1 000 slov. Rozlišeny udá
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly měl v původním návrhu 0 nálezů při 1 068 slovech a ve vydávané verzi 0 při 1 161 slovech. Mezikrok zachytil jeden spojovník v citovaném názvu vlastního pole. Text nyní popisuje funkci pole a odkazuje na jeho označení od Upgates.
 
 C3 zaznamenal 3 významová upřesnění a 8 drobných připomínek. Upřesněny výběr priorit v dané kategorii, oba stavy modelu a omezení celočíselného údaje na šířku. Zpřesněny legenda, počet v popisu, text FAQ, názvy kroků, kontrolní seznam a popis veřejné kontroly. Závěrečný audit sjednotil výsledek kontroly hodnoty v úvodu a postupu a doplnil prodlevu exportu Shoptetu, řazení z CSV a vlastní pole Upgates. Úpravy závisí na kontextu, bez nového automatického pravidla. Podklady v `research/parametry-feedu-zbozi-cz/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-18 — ai-fotky-merchant-center
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly měl v první pracovní verzi 11 shod ve stylech, názvech formuláře a názvu podatributu. Revize pro audit měla 0 nálezů při 1 134 slovech a hotový článek 0 při 1 244 slovech. Mezikrok zachytil identifikátor content v krátké odpovědi. Přesný název je v podrobném návodu a ukázce XML.
+
+C3 zaznamenal 3 významová upřesnění a 9 drobných připomínek. Zpřesněny meze testu, úplná hodnota IPTC, podpole feedu, souběh polí, popisky, použití Product Studia, postup s přesměrováním a pokyny pro XML a kontrolní seznam. C5 doplnil postup pro chybějící označení kompozitu, ověření skutečného formátu a pravidlo nové adresy při změně obrázku. Bez nového pravidla slovníku. Podrobnosti jsou v `research/ai-fotky-merchant-center/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
