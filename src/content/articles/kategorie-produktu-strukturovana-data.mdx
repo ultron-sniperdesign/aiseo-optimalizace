@@ -1,0 +1,208 @@
+---
+title: "Kategorie produktu ve strukturovaných datech"
+seoTitle: "Kategorie produktu ve strukturovaných datech"
+description: "Jak zapsat vlastní kategorii e-shopu i kategorii Googlu do Product.category a ověřit oba údaje ve feedu pro Merchant Center."
+answer: "Kategorie produktu ve strukturovaných datech popisuje zařazení výrobku. V Product.category můžete podle Googlu uvést vlastní kategorii e-shopu jako text i kategorii z číselníku Googlu jako objekt CategoryCode. Ve feedu pro Merchant Center patří vlastní kategorie do product_type a kategorie Googlu do google_product_category. U stejného výrobku ověřte stránku i feed."
+slug: "kategorie-produktu-strukturovana-data"
+category: "tutorial"
+variant: "rich"
+tags:
+  - "eshopy"
+  - "strukturovana-data"
+published: "2026-12-19"
+updated: "2026-12-19"
+keywords:
+  - "kategorie produktu ve strukturovaných datech"
+  - "google product category"
+  - "google_product_category"
+  - "product_type"
+  - "Product.category"
+faq:
+  - q: "Mohu u produktu zapsat vlastní kategorii i kategorii Googlu?"
+    a: "Ano. V Product.category můžete společně uvést vlastní kategorii e-shopu jako text a kategorii z číselníku Googlu jako objekt CategoryCode. Ve feedu pro Merchant Center patří vlastní kategorie do product_type a kategorie Googlu do google_product_category."
+  - q: "Kde najdu ID kategorie pro Google Nákupy?"
+    a: "V českém seznamu kategorií Googlu vyhledejte název kategorie, například Šaty. U každé položky je ID a úplná cesta v hierarchii. Šaty mají ID 2271. Do google_product_category ve feedu zadejte buď ID, nebo celou cestu ze seznamu."
+  - q: "Musím u každého výrobku uvést kategorii Googlu?"
+    a: "U nabídek obchodníků Google vlastnost Product.category doporučuje. V Merchant Center Google kategorii obvykle přiřazuje automaticky a atribut google_product_category je obecně volitelný. U některých výrobků Google vyžaduje konkrétní kategorii. Pro dárkové karty použijte kategorii s ID 53."
+  - q: "Projeví se nastavení kategorie pro Google Nákupy i na produktové stránce?"
+    a: "Shoptet i Upgates popisují v nápovědě nastavení kategorií ve feedu pro Google Nákupy. Na produktové stránce ověřte samostatně, jakou hodnotu obsahuje Product.category. U stejného výrobku ověřte ve feedu product_type pro vlastní členění a google_product_category pro kategorii z číselníku Googlu."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#pc-map, #pc-sample { min-width: 0; }
+.pc-product { margin-top: .75rem; padding: .5rem; border-radius: .6rem; text-align: center; color: var(--color-paper); background: var(--color-seo); font-weight: 650; }
+.pc-branches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.pc-branches div { position: relative; margin-top: 1.2rem; padding: .62rem; border-radius: .55rem; background: var(--color-paper); font-size: .95rem; line-height: 1.4; }
+.pc-branches .pc-branch { position: absolute; inset: -1.2rem 0 auto; margin-inline: auto; width: 2px; height: 1.2rem; background: var(--color-seo); }
+.pc-branches strong { display: block; margin-bottom: .28rem; }
+#pc-map .va-source { margin: .55rem 0 0; }
+#pc-outlet .va-panel { margin-bottom: .6rem; }
+#pc-outlet .va-storyline { align-self: center; grid-row: 1 / 3; }
+#pc-outlet .va-storyline p { margin: .55rem 0 0; font-size: .96rem; }
+#pc-outlet .va-plot label { padding: .2rem; text-align: center; }
+#pc-outlet .pc-mapping { display: grid; gap: .5rem; margin-block: .65rem; }
+#pc-outlet .pc-mapping > div { display: grid; grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); align-items: center; gap: .45rem; padding: .56rem; border-radius: .5rem; background: var(--color-ink); line-height: 1.38; }
+#pc-outlet .pc-mapping dt { overflow-wrap: anywhere; font-size: .9rem; }
+#pc-outlet .pc-kind { display: block; opacity: .84; font-size: .82rem; }
+#pc-outlet .pc-mapping dd { font-weight: 630; font-size: .94rem; }
+.pc-cases { display: grid; gap: .58rem; margin: .65rem 0 .45rem; }
+.pc-cases > div { display: grid; grid-template-columns: .85fr 1fr 1fr; align-items: center; gap: .38rem; }
+.pc-cases span { display: grid; place-items: center; min-height: 3rem; padding: .38rem .3rem; border-radius: .45rem; background: var(--color-paper); text-align: center; font-size: .9rem; line-height: 1.25; }
+.pc-case-labels { font-size: .79rem; color: var(--color-ink-muted); }
+.pc-case-labels strong:not(:first-child) { text-align: center; }
+.pc-cases .pc-found { background: var(--color-geo-tint); }
+#pc-sample .va-source { margin: .5rem 0 0; }
+#pc-json pre, #pc-xml pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 22rem) {
+  #pc-outlet .va-panel { margin-bottom: .4rem; }
+  #pc-outlet .pc-mapping > div { padding: .45rem; }
+  .pc-branches div { padding: .52rem; }
+}
+`}</style>
+
+Na produktové stránce hledejte vlastnost `Product.category`. Potom u stejného výrobku ověřte vlastní členění v `product_type` a kategorii z číselníku Googlu v `google_product_category`.
+
+<div class="va-origin"></div>
+
+## Jak spolu souvisí <span class="hl">kategorie e-shopu</span> a <strong>kategorie Googlu</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure class="va-calendar" id="pc-map">
+  <figcaption>Dvě kategorie pro jeden výrobek</figcaption>
+  <div class="pc-product">Lněné šaty</div>
+  <div class="pc-branches">
+    <div><span class="pc-branch" aria-hidden="true"></span><strong>Kategorie e-shopu</strong><span>Dámská móda &gt; Letní šaty</span></div>
+    <div><span class="pc-branch" aria-hidden="true"></span><strong>Kategorie Googlu</strong><span>2271 · Šaty</span></div>
+  </div>
+  <p class="va-source">Ukázka pro modelový výrobek. <a href="https://www.google.com/basepages/producttype/taxonomy-with-ids.cs-CZ.txt">Český seznam kategorií Googlu</a></p>
+</figure>
+<div>
+
+Vlastní kategorii zapište od nejširšího členění k nejpřesnějšímu. Z číselníku Googlu vyberte kategorii, která nejlépe odpovídá výrobku. Na stránce patří oba údaje k objektu `Product`.
+
+Google 7. července 2026 doplnil do dokumentace pro nabídky obchodníků popis hodnot `category`. Vlastnost doporučuje a popisuje zápis pomocí textu i objektu `CategoryCode`. [Přehled aktualizací](https://developers.google.com/search/updates#july-2026) · [Dokumentace nabídek obchodníků](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)
+
+</div>
+</div>
+</div>
+
+<div class="va-origin"></div>
+
+## Kam <span class="hl">kategorii produktu</span> zapsat na <strong>stránce a ve feedu</strong>?
+
+<div class="va-story">
+<div class="va-band" id="pc-outlet">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="pc-outlet-title">Kam zapsat obě kategorie</h3>
+  <p>Přepněte mezi produktovou stránkou a XML feedem pro Merchant Center.</p>
+</div>
+<fieldset class="va-plot">
+  <legend class="sr-only">Zápis vlastního členění a kategorie Googlu</legend>
+  <input id="pc-web" name="pc-out" type="radio" aria-controls="pc-web-result" checked />
+  <label for="pc-web">Stránka</label>
+  <input id="pc-feed" name="pc-out" type="radio" aria-controls="pc-feed-result" />
+  <label for="pc-feed">XML feed</label>
+  <figure id="pc-web-result">
+    <dl class="pc-mapping"><div><dt>Kategorie e-shopu<span class="pc-kind">Text</span></dt><dd>Dámská móda &gt; Letní šaty</dd></div><div><dt>Kategorie Googlu<span class="pc-kind">CategoryCode</span></dt><dd>2271</dd></div></dl>
+    <figcaption>Obě položky v jednom poli Product.category.</figcaption>
+  </figure>
+  <figure id="pc-feed-result">
+    <dl class="pc-mapping"><div><dt>Kategorie e-shopu<span class="pc-kind">product_type</span></dt><dd>Dámská móda &gt; Letní šaty</dd></div><div><dt>Kategorie Googlu<span class="pc-kind">google_product_<wbr />category</span></dt><dd>2271</dd></div></dl>
+    <figcaption>Dva samostatné atributy ve feedu.</figcaption>
+  </figure>
+</fieldset>
+</div>
+</div>
+
+<div class="va-pair">
+<div>
+
+Pro vlastní kategorii v `Product.category` použijte text. Google doporučuje méně než 750 znaků na textovou hodnotu. Pro kategorii Googlu použijte `CategoryCode`, do `inCodeSet` uveďte adresu číselníku a do `codeValue` ID nebo celou cestu kategorie. Pokud do `codeValue` zapisujete cestu z číselníku Googlu, oddělujte její části znakem `>`. Každá část musí obsahovat alespoň jedno písmeno. Na stránce můžete v poli míchat textové hodnoty a objekty `CategoryCode`. [Popis Product.category](https://developers.google.com/search/docs/appearance/structured-data/merchant-listing)
+
+</div>
+<div>
+
+Do `product_type` zapište vlastní kategorii e-shopu o délce nejvýše 750 znaků. Do `google_product_category` zadejte buď jedno ID, nebo celou cestu z číselníku. Google výrobky běžně zařazuje automaticky. Kategorii z feedu použije například tehdy, když automatické zařazení vyžaduje údaje, které se k výrobku nehodí. Pro některé výrobky platí zvláštní požadavky na zařazení. [Vlastní typ produktu](https://support.google.com/merchants/answer/6324406?hl=cs) · [Kategorie produktu Google](https://support.google.com/merchants/answer/6324436?hl=cs) · [Specifikace produktových dat](https://support.google.com/merchants/answer/7052112?hl=cs)
+
+</div>
+</div>
+
+<details id="pc-json">
+<summary>Obě kategorie v JSON-LD</summary>
+
+Upravte vlastnost `category` ve stávajícím objektu `Product`. Ukázka obsahuje název a kategorie výrobku. Pro nabídku obchodníka doplňte také povinné údaje `image` a `offers` podle dokumentace Googlu.
+
+```json
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Lněné šaty",
+  "category": [
+    "Dámská móda > Letní šaty",
+    {
+      "@type": "CategoryCode",
+      "inCodeSet": "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
+      "codeValue": "2271"
+    }
+  ]
+}
+```
+
+</details>
+
+<details id="pc-xml">
+<summary>Obě kategorie v XML feedu</summary>
+
+Zápis `&gt;` představuje v textu hodnoty znak `>`. Kategorii Googlu v ukázce určuje ID 2271. Úplná položka feedu obsahuje také identifikátor, odkaz a další údaje o výrobku.
+
+```xml
+<item xmlns:g="http://base.google.com/ns/1.0">
+  <g:product_type>Dámská móda &gt; Letní šaty</g:product_type>
+  <g:google_product_category>2271</g:google_product_category>
+</item>
+```
+
+</details>
+</div>
+
+<div class="va-origin"></div>
+
+## Co ověřit na <span class="hl">Shoptetu a Upgates</span> před <strong>hromadnou úpravou</strong>?
+
+<div class="va-story">
+<div class="va-pair va-report">
+<figure class="va-calendar" id="pc-sample">
+  <figcaption id="pc-sample-title">Product ve zdrojovém HTML</figcaption>
+  <div class="pc-cases" role="table" aria-labelledby="pc-sample-title">
+    <div class="pc-case-labels" role="row"><strong role="columnheader">Platforma</strong><strong role="columnheader">Detail 1</strong><strong role="columnheader">Detail 2</strong></div>
+    <div class="pc-case-values" role="row"><strong role="rowheader">Shoptet</strong><span role="cell" class="pc-found">Text v mikrodatech</span><span role="cell" class="pc-found">Text v mikrodatech</span></div>
+    <div class="pc-case-values" role="row"><strong role="rowheader">Upgates</strong><span role="cell">Product bez category</span><span role="cell">Product nenalezen</span></div>
+  </div>
+  <p class="va-source">Dvě ukázky šablon Shoptetu a dva veřejné detaily na Upgates. Kontrola JSON-LD a mikrodat, 19. 12. 2026.</p>
+</figure>
+<Stepper steps={[
+  {title:"Zkontrolujte stránku výrobku",desc:"Ve zdrojovém HTML vyhledejte Product v JSON-LD nebo v mikrodatech. Ověřte vlastnost category. Když Product ve zdrojovém HTML chybí, vyhledejte ho ve vykresleném kódu v Testu rozšířených výsledků."},
+  {title:"Otevřete stejný výrobek ve feedu",desc:"Položku najděte podle identifikátoru nebo adresy. V product_type ověřte vlastní kategorii e-shopu. V google_product_category ověřte ID nebo celou cestu z číselníku Googlu."},
+  {title:"Nejdřív ověřte jednu upravenou stránku",desc:"Po úpravě znovu zkontrolujte zdrojové HTML a feed. Stránku ověřte v Testu rozšířených výsledků. U položky v Merchant Center zkontrolujte upozornění."}
+]} />
+</div>
+
+Obě ukázky Shoptetu obsahovaly textovou hodnotu `category` v mikrodatech. U druhého detailu na Upgates jsme `Product` v JSON-LD ani v mikrodatech zdrojového HTML nenašli. U vlastního výrobku ověřte také data doplněná skripty po načtení, výstup feedu a případné jiné šablony. [Kontrola vykreslených dat v Testu rozšířených výsledků](https://search.google.com/test/rich-results)
+
+<details id="pc-platformy">
+<summary>Kde nastavit kategorie ve feedu</summary>
+
+**Shoptet.** Nápověda popisuje párování v doplňkovém nastavení výchozí kategorie. Párování v pokročilém nastavení konkrétního výrobku má přednost před nastavením kategorie. [Google Nákupy v Shoptetu](https://podpora.shoptet.cz/google-nakupy/)
+
+**Upgates.** Podle nápovědy posílá Upgates hlavní kategorii výrobku do obou atributů feedu. Upgates pro export do Google Nákupů nabízí také předdefinovaná vlastní pole. Ve vygenerovaném feedu ověřte hodnotu u konkrétního výrobku. Pokud posíláte `google_product_category`, hodnota musí odpovídat číselníku Googlu. [Google Nákupy v Upgates](https://www.upgates.cz/a/google-nakupy-nastaveni)
+
+</details>
+
+[AI SEO Wireframe Pack](/pack/) obsahuje návrh produktové stránky a ukázku strukturovaných dat `Product` s nabídkou a hodnocením.
+
+</div>

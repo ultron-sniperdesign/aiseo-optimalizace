@@ -2184,3 +2184,9 @@ C3 zaznamenal dvě zásadní významové připomínky a osm drobných. Úpravy o
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 223 slovech a ve finální verzi při 1 470 slovech. Před zmrazením označil třikrát hodnotu CSS `solid` a při úpravě později i vlastnost CSS `content`. Styly sjednoceny přes stávající barvy a skrytí značky seznamu bez zásahu do slovníku.
 
 C3 hlásil pět zásadních oblastí a devět drobných připomínek. Úpravy sjednotily označení pobídky na produktové stránce, upřesnily podmínku započítané známky, odlišily počty recenzujících a známek a přidaly živý test v Kontrole adresy URL. Závěrečný audit doplnil samostatnou větu s modelovými výsledky a kontrolu technických vlastností. Podrobnosti jsou v `research/recenze-za-odmenu/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-19 — kategorie-produktu-strukturovana-data
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 220 slovech a ve finální verzi při 1 288 slovech. V pracovním návrhu checker označil procentní hodnotu CSS a identifikátor selektoru. Selektor je přejmenovaný a zarovnání větví používá automatický okraj. Slovník se nemění.
+
+C3 zaznamenal dvacet nálezů. Úpravy sjednotily označení kategorií ve třech vizuálech, zpřesnily pokyny ke kontrole zdrojového HTML a zpřístupnily rozdíl mezi vlastní kategorií a číselníkem. C5 doplnil kontrolu vykresleného kódu, hlavičky matice a přesnější příklad povinného zařazení. Podklady jsou v `research/kategorie-produktu-strukturovana-data/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
