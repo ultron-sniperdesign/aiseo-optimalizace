@@ -1,0 +1,186 @@
+---
+title: "Recenze za odměnu a kontrola strukturovaných dat"
+seoTitle: "Recenze za odměnu a kontrola strukturovaných dat"
+description: "Kde u produktové recenze zveřejnit odměnu, kdy přepočítat průměr a jak ověřit, že strukturovaná data odpovídají údajům na stránce."
+answer: "Recenze za odměnu vzniká výměnou za výhodu, třeba slevu. Pro úryvky s recenzemi Google vyžaduje výrazné přiznání odměny na stránce. Falešné recenze a recenze s nepřiznanou odměnou vyřaďte ze stránky i z dat. Po vyřazení započítané známky přepočítejte souhrn ze zbývajících známek. Po odebrání poslední známky souhrn odstraňte ze stránky i ze strukturovaných dat."
+slug: "recenze-za-odmenu"
+category: "tutorial"
+variant: "rich"
+tags:
+  - "eshopy"
+  - "duveryhodnost"
+published: "2026-12-19"
+updated: "2026-12-19"
+keywords:
+  - "recenze za odměnu"
+  - "strukturovaná data recenze"
+  - "falešné recenze"
+  - "hodnocení produktu"
+  - "úryvky s recenzemi Google"
+faq:
+  - q: "Kam napsat, že zákazník dostal odměnu za recenzi?"
+    a: "Doplňte k recenzi výrazný popisek s konkrétní odměnou, například hned pod hvězdičky. Google u úryvků s recenzemi vyžaduje jasné a výrazné přiznání odměny na stránce. Popisek může znít „Za recenzi zákazník dostal slevový poukaz“."
+  - q: "Stačí falešnou recenzi odstranit ze strukturovaných dat?"
+    a: "Odstraňte falešnou recenzi ze stránky i ze strukturovaných dat. U započítané známky přepočítejte průměr a počet ze zbývajících známek na obou místech. Po odebrání poslední známky souhrn odstraňte. Pokud používáte reviewCount, přepočítejte počet lidí, jejichž recenze zůstaly, včetně lidí, kteří recenzovali bez známky."
+  - q: "Zobrazí Google hvězdičky, když stránka projde Testem rozšířených výsledků?"
+    a: "O zobrazení hvězdiček rozhoduje Google. Test pomáhá ověřit, zda Google rozpozná strukturovaná data a zda mají povinné vlastnosti. Dodržení obsahových pravidel ověřte přímo na stránce."
+  - q: "Mohu nabídnout odměnu za recenzi na Firemním profilu Google?"
+    a: "Google v Mapách zakazuje nabízet odměnu za zveřejnění recenze i za změnu nebo odstranění negativní recenze."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#rr-routes { min-width: 0; }
+.rr-paths { display: grid; gap: .55rem; margin: .8rem 0; padding: 0; list-style: none; }
+#rr-routes .rr-paths li { display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem minmax(0, 1fr); align-items: center; gap: .45rem; margin: 0; padding: .65rem; background: var(--color-paper); border-radius: .55rem; }
+#rr-routes .rr-paths li::before, #rr-switch .rr-ratings li::before { display: none; }
+.rr-paths li > span:first-child { font-size: .94rem; line-height: 1.25; }
+.rr-paths li > span[aria-hidden] { color: var(--d); text-align: center; }
+.rr-paths li > a { font-size: .94rem; font-weight: 625; line-height: 1.3; }
+#rr-routes .va-source { margin-bottom: 0; }
+#rr-switch .va-panel { margin-bottom: .65rem; }
+#rr-switch .va-plot label { padding: .2rem; text-align: center; }
+#rr-switch .rr-ratings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .38rem; margin-block: .65rem; padding: 0; list-style: none; }
+#rr-switch .rr-ratings li { margin: 0; padding: .4rem .1rem; text-align: center; font-weight: 650; color: var(--va-light); background: var(--color-ink); box-shadow: inset 0 0 0 1px var(--va-first); border-radius: .42rem; }
+#rr-switch .rr-ratings .rr-out { box-shadow: inset 0 0 0 1px var(--color-aeo-soft); color: var(--color-aeo-soft); }
+.rr-math { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .6rem .7rem; margin-bottom: .5rem; border-radius: .5rem; background: var(--color-ink); font-size: .98rem; }
+.rr-math b { color: var(--va-second); font-size: 1.45rem; }
+#rr-example { min-width: 0; }
+#rr-example .rr-card { margin-block: .7rem; padding: .85rem; box-shadow: inset 0 0 0 1px var(--color-rule); border-radius: .65rem; background: var(--color-paper); }
+#rr-example .rr-reward { display: block; padding: .35rem .7rem; margin: .38rem 0 .65rem; box-shadow: inset .23rem 0 var(--color-warn); background: var(--color-aeo-tint); }
+#rr-example .rr-card p { margin-bottom: 0; }
+@media (max-width: 22rem) {
+  #rr-switch .va-panel { margin-bottom: .4rem; }
+  #rr-routes .rr-paths li { gap: .32rem; padding: .55rem; }
+}
+`}</style>
+
+Při úpravě produktové stránky zkontrolujte viditelné popisky u skutečných recenzí za odměnu a odstraňte falešné recenze. Pak porovnejte seznam recenzí a souhrn, které vidí zákazník, s údaji, které produktová šablona zapisuje do `Review` a `AggregateRating`.
+
+<div class="va-origin"></div>
+
+## Jak Google posuzuje <span class="hl">recenze za odměnu</span> v <strong>úryvcích ve vyhledávání</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure class="va-calendar" id="rr-routes">
+  <figcaption>Tři situace u produktové recenze</figcaption>
+  <ul class="rr-paths">
+    <li><span>Falešná recenze</span><span aria-hidden="true">→</span><a href="#rr-odstraneni">Vyřadit ze stránky i z dat</a></li>
+    <li><span>Skutečná recenze za odměnu</span><span aria-hidden="true">→</span><a href="#rr-oznaceni">Uvést odměnu u recenze</a></li>
+    <li><span>Skutečná recenze bez odměny</span><span aria-hidden="true">→</span><a href="#rr-kontrola">Ověřit shodu stránky a dat</a></li>
+  </ul>
+  <p class="va-source"><a href="https://developers.google.com/search/docs/appearance/structured-data/review-snippet#guidelines">Pokyny Googlu k úryvkům s recenzemi</a></p>
+</figure>
+<div>
+
+Google doplnil pravidlo pro falešné recenze a recenze s nepřiznanou odměnou do dokumentace 24. července 2026. Za odměnu uvádí peníze, slevy, poukazy nebo výrobky zdarma výměnou za recenzi. Pokud zákazník napsal recenzi na základě vlastní zkušenosti a dostal za ni odměnu, popisek u recenze je způsob, jak výhodu přiznat jasně a viditelně. [Přehled aktualizací Googlu](https://developers.google.com/search/updates)
+
+**Ve strukturovaných datech přiřaďte recenzi ke konkrétnímu výrobku.** Před zveřejněním ověřte, že ji napsal uživatel výrobku na základě vlastní zkušenosti. V jednotlivé recenzi uveďte v datech autora a číselné hodnocení. Na stránce ukažte text recenze i známku. U více takto zapsaných recenzí přidejte souhrnné hodnocení. Pokud uvádíte souhrn v datech, zobrazte ho i na stránce. Z průměru vynechte hodnocení převzatá z jiných webů, i když je na své stránce zobrazujete. Nabídněte možnost přidat recenzi nebo vysvětlete, odkud recenze pocházejí. [Dokumentace k recenzím](https://developers.google.com/search/docs/appearance/structured-data/review-snippet) · [Přehled zásahů kvůli strukturovaným datům](https://support.google.com/webmasters/answer/9044175?hl=cs)
+
+</div>
+</div>
+
+<details id="rr-jine">
+<summary>Recenze v Mapách a Google Merchant Center</summary>
+
+V Mapách Google platí zákaz nabízet odměnu za vložení recenze i za změnu nebo odstranění negativní recenze. Do feedu hodnocení produktů v Google Merchant Center patří poctivě získané recenze od zákazníků, kteří u vás nakoupili. Odměna musí být nezávislá na vyznění recenze. U odměněné recenze použijte v XML prvek `is_incentivized_review` s hodnotou `true`. [Pravidla Map Google](https://support.google.com/contributionpolicy/answer/7400114) · [Pravidla hodnocení produktů v Merchant Center](https://support.google.com/merchants/answer/6098512?hl=en) · [Popis formátu feedu](https://developers.google.com/product-review-feeds/schema)
+
+Souhrn ze Zboží.cz můžete na stránce zobrazit samostatně podle podmínek služby. Hodnocení, z nichž vychází, vynechte ze svého `AggregateRating` pro úryvky Googlu. [Jak vložit souhrn recenzí ze Zboží.cz](/blog/ai-souhrny-recenzi/#jak-souhrn-ze-zbozicz-vlozit-na-e-shop)
+
+</details>
+</div>
+
+<div class="va-origin" id="rr-odstraneni"></div>
+
+## Jak po vyřazení <span class="hl">recenze</span> přepočítat <strong>souhrnné hodnocení</strong>?
+
+<div class="va-story">
+
+Odstraňte recenze bez skutečné zkušenosti, včetně textu prodejce vydávaného za hodnocení zákazníka. Pokud u skutečné recenze nemůžete pravdivě a viditelně přiznat odměnu, vyřaďte recenzi ze stránky i z dat. Pokud jste ji započítali do souhrnu, upravte i výpočet. [Pokyny k úryvkům s recenzemi](https://developers.google.com/search/docs/appearance/structured-data/review-snippet#guidelines)
+
+<div class="va-band" id="rr-switch">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="rr-prumer">Co se změní po vyřazení recenze?</h3>
+</div>
+<fieldset class="va-plot">
+  <legend class="sr-only">Přepočet průměru v modelovém příkladu</legend>
+  <input id="rr-pred" name="rr-stav" type="radio" aria-controls="rr-pred-vysledek" checked />
+  <label for="rr-pred">Před vyřazením</label>
+  <input id="rr-po" name="rr-stav" type="radio" aria-controls="rr-po-vysledek" />
+  <label for="rr-po">Po vyřazení</label>
+  <figure id="rr-pred-vysledek">
+    <ul class="rr-ratings" aria-label="Čtyři známky před opravou na stupnici od jedné do pěti"><li>5</li><li>5</li><li>3</li><li>5</li></ul>
+    <div class="rr-math"><span>18 bodů ÷ 4 hodnocení</span><b>4,5 z 5</b></div>
+    <figcaption>Modelový průměr před vyřazením falešné recenze.</figcaption>
+  </figure>
+  <figure id="rr-po-vysledek">
+    <ul class="rr-ratings" aria-label="Tři započítané známky a jedna vyřazená na stupnici od jedné do pěti"><li>5</li><li>5</li><li>3</li><li class="rr-out"><span class="sr-only">Vyřazeno </span><span aria-hidden="true">× </span>5</li></ul>
+    <div class="rr-math"><span>13 bodů ÷ 3 hodnocení</span><b>4,3 z 5</b></div>
+    <figcaption>Model bez známky označené křížkem. Výsledek je zaokrouhlený.</figcaption>
+  </figure>
+</fieldset>
+</div>
+<div class="va-reading">
+
+Ze zbývajících známek spočítejte průměr i počet pro stránku a data. Po odebrání poslední známky souhrn odstraňte z obou míst.
+
+</div>
+</div>
+
+V modelu po vyřazení jedné pětky klesl průměr z 4,5 na 4,3 z 5 a počet hodnocení ze čtyř na tři.
+
+Pokud šablona zapisuje jednotlivé recenze jako `Review`, odeberte také záznam vyřazené recenze. V souhrnu `AggregateRating` je `ratingValue` průměr známek. Uveďte alespoň jeden z počtů. `ratingCount` upravte, pokud se změnil počet známek. Používáte-li `reviewCount`, po vyřazení znovu spočítejte lidi, jejichž recenze zůstaly, včetně těch, kteří recenzovali bez známky. Vyřazení samotného textu bez známky průměr ani počet známek nemění. [Definice vlastností podle Googlu](https://developers.google.com/search/docs/appearance/structured-data/review-snippet#aggregate-rating)
+
+<details id="rr-data">
+<summary>Ukázka souhrnu po přepočtu v JSON-LD</summary>
+
+Ukázka používá čísla z modelového výpočtu. V datech `Product` s názvem výrobku v `name` upravte položku `aggregateRating` podle vlastních hodnot. V JSON-LD zapište desetinnou hodnotu s tečkou.
+
+```json
+{
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": 4.3,
+    "ratingCount": 3
+  }
+}
+```
+
+U vnořeného hodnocení se název výrobku bere z nadřazeného `Product`. U samostatného `Review` nebo `AggregateRating` přiřaďte hodnocení k výrobku pomocí `itemReviewed` s názvem v `name`. U jednotlivé recenze zkontrolujte platné jméno autora kratší než 100 znaků a známku v `reviewRating.ratingValue`. Google u číselných známek očekává stupnici 1 až 5. Při jiné číselné stupnici uveďte její meze v `worstRating` a `bestRating` uvnitř `reviewRating` nebo přímo v `AggregateRating`. [Definice jednotlivé recenze](https://developers.google.com/search/docs/appearance/structured-data/review-snippet#review)
+
+</details>
+</div>
+
+<div class="va-origin" id="rr-oznaceni"></div>
+
+## Jak <span class="hl">uvést odměnu u recenze</span> a <strong>ověřit opravu stránky</strong>?
+
+<div class="va-story">
+<div class="va-pair va-report" id="rr-kontrola">
+<figure class="va-calendar" id="rr-example">
+  <figcaption>Kde u recenze uvést odměnu</figcaption>
+  <div class="rr-card">
+    <strong>Modelová recenze · 4 z 5</strong>
+    <span class="rr-reward">Za recenzi zákazník dostal slevový poukaz.</span>
+    <p>Lahev v batohu neteče. Víčko musím při mytí rozebrat.</p>
+  </div>
+  <p class="va-source">Popisek upravte podle skutečné odměny.</p>
+</figure>
+<Stepper steps={[
+  {title:"Uveďte odměnu přímo u recenze",desc:"Pojmenujte, co zákazník za recenzi dostal. Popisek dejte například pod hvězdičky a ověřte, že je na telefonu vidět i před otevřením celého textu."},
+  {title:"Porovnejte stránku se strukturovanými daty",desc:"Ověřte viditelnost popisku odměny. Pak porovnejte údaje o výrobku, recenze, známky a souhrn na stránce s tím, co vypisuje šablona nebo doplněk pro recenze."},
+  {title:"Ověřte upravenou stránku po nasazení",desc:"Použijte Test rozšířených výsledků a v Kontrole adresy URL v Search Console zvolte Otestovat publikovanou adresu URL. Výsledek porovnejte s viditelnou stránkou."}
+]} />
+</div>
+
+Produktová stránka musí být pro Google dostupná a způsobilá k zařazení do výsledků. Zkontrolujte, zda jí v tom nebrání přihlášení, pravidlo procházení v `robots.txt` nebo pokyn `noindex`. Test rozšířených výsledků pomůže najít technické chyby. Dodržení obsahových pravidel ověřte přímo na stránce. O zobrazení hvězdiček rozhoduje Google. [Test rozšířených výsledků](https://search.google.com/test/rich-results) · [Kontrola adresy URL](https://support.google.com/webmasters/answer/9012289?hl=cs) · [Přístup ke stránce](https://developers.google.com/search/docs/appearance/structured-data/sd-policies#access)
+
+Při ručním zásahu kvůli strukturovaným datům Google označení dotčené stránky ignoruje a stránka ztrácí způsobilost k rozšířenému zobrazení. V běžných výsledcích se může zobrazovat dál. Opravte všechny dotčené stránky a v přehledu Ručně provedené zásahy zvolte Požádat o kontrolu. [Nápověda k ručním zásahům](https://support.google.com/webmasters/answer/9044175?hl=cs) · [Obecné pokyny ke strukturovaným datům](https://developers.google.com/search/docs/appearance/structured-data/sd-policies)
+
+[AI SEO Wireframe Pack](/pack/) obsahuje návrh celé produktové stránky a vzor strukturovaných dat pro výrobek.
+
+</div>

@@ -2178,3 +2178,9 @@ C3 zaznamenal 3 významová upřesnění a 9 drobných připomínek. Zpřesněny
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly měl v auditovaném návrhu 0 nálezů při 1 056 slovech a ve finální verzi 0 při 1 121 slovech. Mezikrok hlásil zápis procent v hodnotě CSS. Jednotná barva pruhů ze stávající palety odstranila potřebu míchat barvy procentní hodnotou. Slovník se nemění.
 
 C3 zaznamenal dvě zásadní významové připomínky a osm drobných. Úpravy odlišily datum vytvoření souhrnu od frekvence obnovy, vymezily podmínky vložení na e-shop a upřesnily popisky i vysvětlení pro čtenáře. C5 dále zpřesnil rozsah tvrzení o ověřených recenzích v krátké odpovědi a doplnil přímý odkaz na vzor Seznamu. Podrobnosti jsou v `research/ai-souhrny-recenzi/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-19 — recenze-za-odmenu
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 223 slovech a ve finální verzi při 1 470 slovech. Před zmrazením označil třikrát hodnotu CSS `solid` a při úpravě později i vlastnost CSS `content`. Styly sjednoceny přes stávající barvy a skrytí značky seznamu bez zásahu do slovníku.
+
+C3 hlásil pět zásadních oblastí a devět drobných připomínek. Úpravy sjednotily označení pobídky na produktové stránce, upřesnily podmínku započítané známky, odlišily počty recenzujících a známek a přidaly živý test v Kontrole adresy URL. Závěrečný audit doplnil samostatnou větu s modelovými výsledky a kontrolu technických vlastností. Podrobnosti jsou v `research/recenze-za-odmenu/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
