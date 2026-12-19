@@ -2172,3 +2172,9 @@ C3 zaznamenal 3 významová upřesnění a 8 drobných připomínek. Upřesněny
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly měl v první pracovní verzi 11 shod ve stylech, názvech formuláře a názvu podatributu. Revize pro audit měla 0 nálezů při 1 134 slovech a hotový článek 0 při 1 244 slovech. Mezikrok zachytil identifikátor content v krátké odpovědi. Přesný název je v podrobném návodu a ukázce XML.
 
 C3 zaznamenal 3 významová upřesnění a 9 drobných připomínek. Zpřesněny meze testu, úplná hodnota IPTC, podpole feedu, souběh polí, popisky, použití Product Studia, postup s přesměrováním a pokyny pro XML a kontrolní seznam. C5 doplnil postup pro chybějící označení kompozitu, ověření skutečného formátu a pravidlo nové adresy při změně obrázku. Bez nového pravidla slovníku. Podrobnosti jsou v `research/ai-fotky-merchant-center/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-19 — ai-souhrny-recenzi
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly měl v auditovaném návrhu 0 nálezů při 1 056 slovech a ve finální verzi 0 při 1 121 slovech. Mezikrok hlásil zápis procent v hodnotě CSS. Jednotná barva pruhů ze stávající palety odstranila potřebu míchat barvy procentní hodnotou. Slovník se nemění.
+
+C3 zaznamenal dvě zásadní významové připomínky a osm drobných. Úpravy odlišily datum vytvoření souhrnu od frekvence obnovy, vymezily podmínky vložení na e-shop a upřesnily popisky i vysvětlení pro čtenáře. C5 dále zpřesnil rozsah tvrzení o ověřených recenzích v krátké odpovědi a doplnil přímý odkaz na vzor Seznamu. Podrobnosti jsou v `research/ai-souhrny-recenzi/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.

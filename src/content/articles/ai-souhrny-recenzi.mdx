@@ -1,0 +1,172 @@
+---
+title: "AI souhrny recenzí na Firmy.cz a Zboží.cz"
+seoTitle: "AI souhrny recenzí na Firmy.cz a Zboží.cz"
+description: "Podívejte se, jak Firmy.cz vybírá hodnocení do souhrnu a co ověřit, než souhrn recenzí ze Zboží.cz vložíte na e-shop."
+answer: "AI souhrn recenzí je krátký text vytvořený umělou inteligencí z vybraných zákaznických hodnocení. Podle nápovědy Firmy.cz potřebuje profil alespoň deset textových hodnocení, z nichž každé má nejméně čtyřicet znaků. Souhrn ze Zboží.cz vložený na e-shop vychází z ověřených recenzí výrobku. Pro zobrazení potřebujete nabídku spárovanou s výrobkem, který má alespoň sedm relevantních hodnocení."
+slug: "ai-souhrny-recenzi"
+category: "analysis"
+tags:
+  - "eshopy"
+  - "duveryhodnost"
+published: "2026-12-19"
+updated: "2026-12-19"
+variant: "rich"
+keywords:
+  - "AI souhrny recenzí"
+  - "Firmy.cz recenze"
+  - "souhrn hodnocení"
+  - "Zboží.cz recenze"
+  - "widget recenzí Zboží.cz"
+faq:
+  - q: "Proč nemám souhrn hodnocení na Firmy.cz?"
+    a: "Podle nápovědy Firmy.cz potřebujete alespoň deset textových hodnocení, každé o délce nejméně čtyřicet znaků. Popisek souhrnu uvádí datum vytvoření a počet použitých hodnocení."
+  - q: "Jsou v souhrnu Zboží.cz jen recenze zákazníků mého obchodu?"
+    a: "Souhrn ze Zboží.cz na e-shopu vychází z ověřených recenzí výrobku napříč prodejci. Jednotlivé recenze najdete u hodnocení na kartě výrobku na Zboží.cz."
+  - q: "Proč se souhrn recenzí Zboží.cz na produktové stránce nezobrazil?"
+    a: "Ověřte spárování nabídky s výrobkem a v Centru prodejce zkontrolujte náhled pro ruční vložení. Podle nápovědy potřebuje výrobek alespoň sedm relevantních hodnocení. Při automatickém vložení porovnejte adresu stránky s adresou odeslanou v produktovém feedu. Zboží.cz při porovnání ignoruje parametry za otazníkem. Změna adresy po přesměrování může zabránit načtení bloku."
+  - q: "Vychází souhrn na Firmy.cz ze všech recenzí?"
+    a: "Firmy.cz podle nápovědy vybírá určitý počet nejnovějších textových hodnocení. Počet závisí na tom, kolik hodnocení má firma celkem. U tří veřejných profilů vybraných pro srovnání uváděly popisky souhrnů 19. prosince 2026 hodnoty 15, 20 a 30."
+---
+
+import "../../../blogger/visual-analysis.css";
+import DataBars from "../../components/blocks/DataBars.astro";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#rv-count { min-width: 0; }
+#rv-count .dbars { margin-block: 0; background: var(--va-tint); }
+#rv-count .dbars__row { grid-template-columns: 3.65rem minmax(0, 1fr); }
+#rv-count .dbars__bar { background: var(--color-seo); }
+#rv-count .va-source { margin: .55rem 0 0; font-size: .88rem; }
+#rv-switch .va-panel { margin-bottom: .65rem; }
+#rv-switch .va-plot label { text-align: center; }
+#rv-switch .rv-rule { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .75rem; align-items: center; padding: .65rem; margin-block: .6rem; border-radius: .55rem; background: var(--color-ink); }
+.rv-rule b { color: var(--va-second); font-size: 1.65rem; line-height: 1; text-align: center; }
+#rv-switch .rv-ref { grid-column: 1/-1; margin: .4rem 0 0; font-size: .875rem; }
+#rv-switch .rv-ref a { color: inherit; text-decoration: underline; }
+#rv-method .rv-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin-top: .75rem; }
+.rv-choices div { padding: .75rem; border-radius: .55rem; background: var(--color-paper); }
+.rv-choices strong { display: block; margin-bottom: .3rem; }
+@media (max-width: 22rem) {
+  #rv-switch .va-panel { margin-bottom: .4rem; }
+  #rv-switch .rv-rule { margin-block: .35rem; padding: .5rem; gap: .55rem; }
+  #rv-switch .va-reading p { margin-block: 0; }
+}
+@media (max-width: 27rem) {
+  #rv-method .rv-choices { grid-template-columns: 1fr; }
+}
+`}</style>
+
+U hodnocení na profilu Firmy.cz si ověřte, kdy souhrn vznikl a z kolika recenzí čerpá. Dostupnost souhrnu pro vlastní nabídku na Zboží.cz ověřte v náhledu pro ruční vložení.
+
+<div class="va-origin"></div>
+
+## Z kolika hodnocení vychází <span class="hl">souhrn firmy</span> na <strong>Firmy.cz</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<div id="rv-count">
+  <DataBars
+    caption="Počet hodnocení použitých pro souhrn"
+    unit="hodnocení"
+    tableValueLabel="Počet použitých hodnocení"
+    rows={[
+      {label:"Profil A",value:15},
+      {label:"Profil B",value:20},
+      {label:"Profil C",value:30},
+    ]}
+  />
+  <p class="va-source">Údaje z popisků souhrnů tří veřejných profilů Firmy.cz k 19. 12. 2026. Profily jsme vybrali tak, aby ukázaly různé počty.</p>
+</div>
+<div>
+
+Firmy.cz podle nápovědy vybírá nejnovější textová hodnocení. Kolik jich použije, závisí na celkovém počtu hodnocení firmy. Na třech vybraných profilech uváděly popisky 15, 20 a 30 hodnocení. [Nápověda Firmy.cz](https://napoveda.firmy.cz/firemni-profil/recenze/)
+
+Nápověda popisuje obnovu každých 14 dní. Při kontrole 19. prosince jsme u tří vybraných souhrnů viděli data vytvoření stará 56 až 114 dní. K ověření skutečné frekvence obnovy by bylo potřeba profily sledovat opakovaně.
+
+</div>
+</div>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak se liší <span class="hl">souhrn na profilu firmy</span> a <strong>souhrn na e-shopu</strong>?
+
+<div class="va-story">
+<div class="va-band" id="rv-switch">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="rv-basis">Kdy se souhrn zobrazí?</h3>
+</div>
+<fieldset class="va-plot">
+  <legend class="sr-only">Podmínky zobrazení podle typu souhrnu</legend>
+  <input id="rv-firma" name="rv-typ" type="radio" aria-controls="rv-firma-result" checked />
+  <label for="rv-firma">Profil firmy</label>
+  <input id="rv-produkt" name="rv-typ" type="radio" aria-controls="rv-produkt-result" />
+  <label for="rv-produkt">Produkt na e-shopu</label>
+  <figure id="rv-firma-result">
+    <div class="rv-rule"><b>10+</b><span><strong>Textových hodnocení</strong><br/>Každé má alespoň 40 znaků.</span></div>
+    <figcaption>Souhrn na profilu Firmy.cz</figcaption>
+  </figure>
+  <figure id="rv-produkt-result">
+    <div class="rv-rule"><b>7+</b><span><strong>Relevantních hodnocení výrobku</strong><br/>Nabídku spárujte s výrobkem.</span></div>
+    <figcaption>Podmínky Zboží.cz pro vložení na e-shop</figcaption>
+  </figure>
+  <p class="rv-ref"><a href="https://napoveda.firmy.cz/firemni-profil/recenze/">Nápověda Firmy.cz</a> · <a href="https://napoveda.sklik.cz/inzerce-nakupy/hodnoceni-a-recenze/">Vložení ze Zboží.cz</a></p>
+</fieldset>
+</div>
+<div class="va-reading">
+
+Firmy.cz shrnuje zkušenosti s firmou. Souhrn ze Zboží.cz na e-shopu vychází z ověřených recenzí výrobku napříč prodejci.
+
+</div>
+</div>
+
+Když souhrn zmíní výhradu, ověřte v jednotlivých recenzích, čeho se týká a jestli se opakuje. Pokud zákazníci popisují dlouhé čekání na obsluhu, zjistěte, kdy k němu dochází. Pokud víc kupujících nerozumí návodu, doplňte vysvětlení do popisu výrobku.
+
+<details id="rv-heureka">
+<summary>Souhrny recenzí a pomoc při psaní na Heurece</summary>
+
+Heureka u některých výrobků zobrazuje souhrn přímo na webu v části s recenzemi. Souhrn zmiňuje i historie vydání české aplikace. Heureka vedle toho nabízí pomocníka při psaní nové recenze. Ten navrhuje štítky s výhodami a nevýhodami výrobku, text píše zákazník. [Ukázka na Heurece](https://deskove-hry.heureka.cz/asmodee-mysterium/) · [Aplikace Heureka v App Storu](https://apps.apple.com/cz/app/heureka-cz-srovn%C3%A1va%C4%8D-cen/id436106975) · [Oznámení Heureky o pomocníkovi](https://heureka.group/cs/p/heureka-pomaha-psat-recenze-s-umelou-inteligenci-podrobnych-recenzi-vznika-trikrat-vic)
+
+</details>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">souhrn ze Zboží.cz</span> <strong>vložit na e-shop</strong>?
+
+<div class="va-story">
+
+Seznam možnost vložit produktový souhrn na e-shop oznámil 11. prosince 2026. Podle nápovědy Zboží.cz souhrn obnovuje jednou denně podle nových hodnocení. [Oznámení Seznamu](https://blog.seznam.cz/2026/12/widget-s-ai-shrnutim-recenzi-produktu-od-zbozi-cz-usnadni-zakaznikum-vyber-primo-na-vasem-e-shopu/) · [Nápověda k vložení](https://napoveda.sklik.cz/inzerce-nakupy/hodnoceni-a-recenze/)
+
+Podmínky Seznamu umožňují zobrazit aktivní blok na vlastním e-shopu u výrobku a varianty, ke kterým patří. Text souhrnu ponechte v původní podobě uvnitř bloku. Před vložením doplňte zásady ochrany soukromí podle vzoru Seznamu nebo použijte text se stejným významem. [Podmínky použití](https://napoveda.sklik.cz/inzerce-nakupy/podminky-pouziti-souhrnu-recenzi/) · [Vzor pro zásady ochrany soukromí](https://napoveda.sklik.cz/inzerce-nakupy/hodnoceni-a-recenze/#uprava-zasad-ochrany-soukromi)
+
+<div class="va-pair va-report">
+<figure class="va-calendar" id="rv-method">
+  <figcaption>Dva způsoby vložení souhrnu</figcaption>
+  <div class="rv-choices">
+    <div><strong>Šablona produktů</strong><span>Jeden kód v šabloně. Výrobek se rozpozná podle adresy stránky.</span></div>
+    <div><strong>Vybraný výrobek</strong><span>Kód pro konkrétní výrobek a jeho variantu na vašem e-shopu.</span></div>
+  </div>
+  <p class="va-source"><a href="https://napoveda.sklik.cz/inzerce-nakupy/hodnoceni-a-recenze/">Nápověda k vložení</a></p>
+</figure>
+<Stepper steps={[
+  {title:"Začněte jedním výrobkem",desc:"Ověřte spárování nabídky s výrobkem. Souhrn hledejte u hodnocení na kartě výrobku na Zboží.cz nebo v náhledu pro ruční vložení v Centru prodejce."},
+  {title:"Vložte kód z Centra prodejce",desc:"V sekci Nabídky → AI souhrny recenzí zkopírujte kód pro zvolený způsob. Vložte ho beze změn v režimu HTML, pokud ho editor nabízí. Zachovejte vzhled a funkci bloku, označení původu i odkazy."},
+  {title:"Ověřte výsledek na stránce",desc:"Zkontrolujte výrobek a variantu, čitelnost na telefonu a polohu tlačítka nákupu po načtení souhrnu."}
+]} />
+</div>
+
+<details id="rv-url">
+<summary>Co ověřit, když se blok nezobrazí</summary>
+
+Při automatickém vložení porovnejte adresu stránky s adresou, kterou posíláte Zboží.cz v produktovém feedu. Zboží.cz při porovnání ignoruje parametry za otazníkem. Změna adresy po přesměrování může zabránit načtení bloku. Pokud souhrn chybí i v náhledu pro ruční vložení, ověřte počet relevantních hodnocení a spárování nabídky. [Nápověda Skliku](https://napoveda.sklik.cz/inzerce-nakupy/hodnoceni-a-recenze/) · [Návod k párování nabídek](/blog/zbozi-cz-pro-ai/)
+
+</details>
+
+<p class="va-note">Když blok ukazuje souhrn jiného výrobku nebo varianty, přiřazení hned opravte nebo blok u výrobku deaktivujte. Chybný souhrn můžete oznámit přes <a href="https://napoveda.sklik.cz/kontaktni-formular">kontaktní formulář Seznamu</a>.</p>
+
+Pokud chcete prověřit, jak váš e-shop funguje v AI vyhledávání, [Audit AI viditelnosti](/audit/) ukáže mezery na webu a seřadí doporučené úpravy podle priority.
+
+</div>
