@@ -2190,3 +2190,9 @@ C3 hlásil pět zásadních oblastí a devět drobných připomínek. Úpravy sj
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 220 slovech a ve finální verzi při 1 288 slovech. V pracovním návrhu checker označil procentní hodnotu CSS a identifikátor selektoru. Selektor je přejmenovaný a zarovnání větví používá automatický okraj. Slovník se nemění.
 
 C3 zaznamenal dvacet nálezů. Úpravy sjednotily označení kategorií ve třech vizuálech, zpřesnily pokyny ke kontrole zdrojového HTML a zpřístupnily rozdíl mezi vlastní kategorií a číselníkem. C5 doplnil kontrolu vykresleného kódu, hlavičky matice a přesnější příklad povinného zařazení. Podklady jsou v `research/kategorie-produktu-strukturovana-data/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-20 — rozsirene-uryvky-seznam
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 238 slovech a ve finální verzi při 1 438 slovech. V pracovním návrhu checker označil názvy vlastností, selektor a procentní hodnoty CSS. První verze pro audit už používá zděděný styl pro zaměření prvku a rozměry bez procent. Slovník se nemění.
+
+C3 zaznamenal šestnáct nálezů. Úpravy odlišily časté dotazy na stránce od hledaných frází, zpřesnily podmínky zobrazení a popisky tří vizuálů. Pokyny k validaci seřadily čtení viditelných hodnot, ověření zápisu a kontrolu výsledku. C5 doplnil kontrolu povolené hodnoty dostupnosti, upřesnil zdroje syntaxe a přidal postup při chybějícím výsledku. Podrobnosti jsou v `research/rozsirene-uryvky-seznam/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.

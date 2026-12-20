@@ -1,0 +1,187 @@
+---
+title: "Rozšířené úryvky ve Vyhledávání Seznamu"
+seoTitle: "Rozšířené úryvky na Seznamu a v Googlu"
+description: "Co může Seznam zobrazit ze strukturovaných dat pro časté dotazy, návody a produkty, jak se liší od Googlu a kde zápis ověřit."
+answer: "Rozšířený úryvek ve Vyhledávání Seznamu je výsledek doplněný o údaje ze strukturovaných dat. Seznam může zobrazit otázku a odpověď z FAQPage, kroky návodu z HowToStep nebo cenu a dostupnost produktu. Google rozšířené výsledky pro FAQ a HowTo ukončil. Oba vyhledávače nadále popisují rozšíření pro produkty."
+slug: "rozsirene-uryvky-seznam"
+category: "tutorial"
+variant: "rich"
+tags:
+  - "strukturovana-data"
+  - "technicke-zaklady"
+published: "2026-12-20"
+updated: "2026-12-20"
+keywords:
+  - "rozšířené úryvky Seznam"
+  - "strukturovaná data Seznam"
+  - "rich snippets"
+  - "FAQPage na Seznamu"
+  - "HowToStep"
+faq:
+  - q: "Má smysl ponechat FAQPage kvůli Seznamu?"
+    a: "FAQPage má smysl ponechat u viditelných otázek a odpovědí, které návštěvníkovi pomáhají vyřešit konkrétní problém. V datech použijte stejné znění jako na stránce. Podle nápovědy může Seznam propagační otázky a odpovědi vynechat. Zobrazení konkrétního úryvku ověřte přímo ve Vyhledávání Seznamu."
+  - q: "Jak ověřím strukturovaná data pro Seznam?"
+    a: "Do nástroje Schema Markup Validator vložte adresu stránky nebo část kódu. Zkontrolujte, že nástroj našel očekávaný typ strukturovaných dat. Hodnoty vlastností porovnejte s údaji, které vidí návštěvník. Zobrazení úryvku pak ověřte přímo ve Vyhledávání Seznamu."
+  - q: "Proč Seznam u produktu nemusí zobrazit cenu?"
+    a: "V nabídce typu Offer zkontrolujte price i priceCurrency. Seznam podle nápovědy cenu nezobrazí, když uvedete jen částku bez měny nebo jen měnu bez částky. Do price zapište samotnou částku s případnou desetinnou tečkou, například 349.90. Do priceCurrency zadejte kód měny podle ISO 4217, například CZK."
+  - q: "Co ovlivní meta značka nosnippet v Seznamu?"
+    a: "Meta značka seznambot s hodnotou nosnippet ponechá ve výsledku titulek a odkaz. Podle nápovědy Seznamu skryje textový úryvek, náhled i údaje ze strukturovaných dat a zabrání tvorbě vybraného úryvku. Podle další stránky nápovědy zároveň vyřadí stránku ze zdrojů odpovědí Seznamu vytvářených pomocí AI. Atributem data-nosnippet můžete z rozšíření výsledku vynechat označený blok strukturovaných dat."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#su-model, #su-range { min-width: 0; }
+#su-model .va-plot { margin-top: .75rem; color: var(--color-ink); }
+#su-model .va-plot label { padding: .38rem .2rem; background: var(--color-seo); color: var(--color-paper); text-align: center; }
+#su-model .va-plot input:checked + label { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-seo); }
+.su-result { margin-top: .72rem; padding: .76rem; background: var(--color-paper); border-radius: .6rem; }
+.su-result-title { display: block; color: var(--color-seo); font-size: 1.06rem; }
+.su-path { display: block; margin: .1rem 0 .45rem; color: var(--color-ink-muted); font-size: .82rem; }
+.su-result p { margin: 0; line-height: 1.43; font-size: .91rem; }
+.su-extra { margin-top: .56rem; padding: .5rem .55rem; background: var(--color-geo-tint); color: var(--color-ink); border-radius: .45rem; line-height: 1.4; font-size: .91rem; }
+#su-model .va-source { display: block; margin: .55rem 0 0; }
+#su-compare .va-storyline { align-self: center; grid-row: 1 / 3; }
+#su-compare .va-storyline p { margin: .58rem 0 0; font-size: .92rem; }
+#su-compare .va-storyline a { color: inherit; }
+#su-compare .su-table { inline-size: stretch; max-width: none; table-layout: fixed; border-spacing: 0 .35rem; border-collapse: separate; border: 0; margin: 0; color: inherit; font-size: .91rem; line-height: 1.42; }
+@media (min-width: 55rem) { #su-compare .su-table { grid-area: 1 / 2 / 3 / 3; } }
+#su-compare .su-table thead { background: transparent; }
+#su-compare .su-table thead th { background: var(--color-seo); }
+.su-table th, .su-table td { vertical-align: middle; text-align: left; padding: .36rem .45rem; overflow-wrap: anywhere; border: 0; }
+.su-table th:first-child { width: 5rem; }
+.su-table time { white-space: nowrap; }
+.su-table tbody :is(th,td) { background: var(--color-ink); }
+.su-table tr > :first-child { border-radius: .5rem 0 0 .5rem; }
+.su-table tr > :last-child { border-radius: 0 .5rem .5rem 0; }
+#su-compare .su-table td, #su-compare .su-table th { color: var(--color-paper); }
+.su-scopes { display: grid; gap: .55rem; margin-top: .7rem; }
+.su-scopes > div { background: var(--color-paper); color: var(--color-ink); border-radius: .6rem; padding: .66rem; }
+.su-scopes dt { margin-bottom: .28rem; font-weight: 650; }
+.su-scopes dd { display: grid; grid-template-columns: 1fr 1fr; gap: .36rem; margin: 0; font-size: .88rem; line-height: 1.4; }
+.su-scopes dd span { padding: .42rem; background: var(--color-geo-tint); border-radius: .4rem; }
+.su-scopes dd span:last-child { background: var(--color-aeo-tint); }
+#su-range .su-ai { display: block; margin: .47rem 0 0; font-size: .88rem; line-height: 1.4; }
+#su-range .va-source { margin: .56rem 0 0; }
+@media (max-width: 23rem) {
+  #su-range { padding: .8rem; }
+  .su-scopes { gap: .45rem; }
+  .su-scopes > div { padding: .5rem; }
+  .su-scopes dt { font-size: .98rem; line-height: 1.35; }
+  .su-scopes dd { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  .su-scopes dd span { padding: .35rem; }
+}
+`}</style>
+
+Podle nápovědy Seznamu se ve výsledku mohou objevit časté dotazy, kroky návodu i údaje o produktu. Na modelovém výsledku si přepněte, co přidá cena a dostupnost.
+
+<div class="va-origin"></div>
+
+## Co <span class="hl">rozšířený úryvek</span> <strong>přidá k výsledku</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<div id="su-model" class="va-calendar">
+  <h3 id="su-model-title">Dvě podoby výsledku pro produkt</h3>
+  <fieldset class="va-plot">
+    <legend class="sr-only">Podoba modelového výsledku</legend>
+    <input id="su-base" name="su-display" type="radio" aria-controls="su-base-result" />
+    <label for="su-base">Běžný</label>
+    <input id="su-rich" name="su-display" type="radio" aria-controls="su-rich-result" checked />
+    <label for="su-rich">Rozšířený</label>
+    <figure id="su-base-result" class="su-result">
+      <strong class="su-result-title">Skládací lahev na kolo</strong>
+      <span class="su-path">obchod.example › lahve</span>
+      <p>Skládací lahev se vejde do držáku na kole i do batohu.</p>
+    </figure>
+    <figure id="su-rich-result" class="su-result">
+      <strong class="su-result-title">Skládací lahev na kolo</strong>
+      <span class="su-path">obchod.example › lahve</span>
+      <p>Skládací lahev se vejde do držáku na kole i do batohu.</p>
+      <div class="su-extra"><strong>Ze strukturovaných dat</strong><br />349 Kč · Skladem</div>
+    </figure>
+  </fieldset>
+  <p class="va-source">Modelová ukázka. <a href="https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/">Jak Seznam pracuje se strukturovanými daty</a></p>
+</div>
+<div>
+
+U skutečného výsledku vybírá Seznam, které [strukturované údaje](/slovnik/strukturovana-data/) použije.
+
+Seznam popisuje také [vybraný úryvek](https://o-seznam.cz/napoveda/vyhledavani/vysledky-vyhledavani/struktura-vysledku/), který slouží jako přímá odpověď na dotaz. Rozšíření o cenu nebo dostupnost se týká běžného odkazu na produktovou stránku.
+
+</div>
+</div>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak se liší <span class="hl">rozšířené úryvky</span> <strong>u Seznamu a Googlu</strong>?
+
+<div class="va-story">
+<div id="su-compare" class="va-band">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="su-compare-title">Seznam a Google vedle sebe</h3>
+  <p>Stav podle dokumentace k 20. 12. 2026. Údaje v tabulce uvádějí příklady rozšíření.</p>
+</div>
+<table class="su-table" aria-labelledby="su-compare-title">
+  <thead><tr><th scope="col">Typ stránky</th><th scope="col">Seznam</th><th scope="col">Google</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Časté dotazy</th><td>Otázka a odpověď</td><td>Ukončen <time dateTime="2026-05-07">7. 5. 2026</time></td></tr>
+    <tr><th scope="row">Návod</th><td>Text a počet kroků návodu</td><td>Ukončen <time dateTime="2023-09-13">13. 9. 2023</time></td></tr>
+    <tr><th scope="row">Produkt</th><td>Cena a dostupnost</td><td>Cena a dostupnost</td></tr>
+  </tbody>
+</table>
+</div>
+</div>
+
+V nápovědě Seznamu ověřte, které vlastnosti vyhledávač u dané stránky používá. Vlastní zápis zkontrolujte ve validátoru. [Nápověda Seznamu](https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/) · [Ukončení formátu FAQ u Googlu](https://developers.google.com/search/updates#may-2026) · [Ukončení formátu HowTo u Googlu](https://developers.google.com/search/blog/2023/08/howto-faq-changes?hl=en) · [Produktová data Googlu](https://developers.google.com/search/docs/appearance/structured-data/product)
+
+<details id="su-types">
+<summary>Jaké vlastnosti zkontrolovat u tří formátů</summary>
+
+**Časté dotazy.** V ukázce `FAQPage` patří položky typu `Question` do vlastnosti `mainEntity`. Znění otázky zapište do `name` a znění odpovědi do `text` uvnitř `acceptedAnswer`. Používejte viditelné odpovědi, které čtenářům pomáhají vyřešit konkrétní problém. [Nápověda k FAQ](https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/snippety-k-faq-strankam/)
+
+**Návod.** Pro formát popsaný Seznamem patří sekce `HowToSection` do vlastnosti `step` objektu `HowTo`. Kroky `HowToStep` jsou v `itemListElement` sekce. Každý má vlastní `text`. Seznam počítá kroky sám a podle nápovědy pro úryvek zpracovává jednu sekci. Recepty popisuje samostatně s typem `Recipe`. [Vlastnosti podle Seznamu](https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/snippety-k-navodum/) · [Příklady platného zápisu HowTo](https://schema.org/HowTo)
+
+**Produkt.** Na stránce produktu najděte `Product` a v jeho vlastnosti `offers` nabídku typu `Offer`. Ověřte cenu a měnu. Pokud uvádíte dostupnost, použijte v `availability` hodnotu ze seznamu [ItemAvailability](https://schema.org/ItemAvailability), například [InStock](https://schema.org/InStock) pro zboží skladem. Pro náhled může Seznam použít `image` a někdy i `og:image`. Značka `meta` s `og:image` patří do hlavičky HTML. Obrázek musí být dostupný robotu Seznamu a projít kontrolou kvality. Podle nápovědy pochází hodnocení samotného e-shopu ze Zboží.cz. [Nápověda k produktům](https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/produktove-snippety/) · [Specifikace Open Graph](https://ogp.me/#metadata)
+
+</details>
+
+<details id="su-other">
+<summary>Dalších šest skupin v nápovědě Seznamu</summary>
+
+Seznam uvádí také články, události, recepty, diskuzní vlákna, videa a společnou skupinu pro filmy a seriály. Doplňkové údaje se liší podle typu stránky. U článku nápověda uvádí například náhled a datum publikace, u receptu dobu přípravy. [Přehled všech devíti skupin](https://o-seznam.cz/napoveda/vyhledavani/strukturovana-data/)
+
+</details>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">ověřit strukturovaná data</span> a <strong>omezit rozšíření výsledku</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure class="va-calendar" id="su-range">
+  <figcaption>Co Seznam vynechá z výsledku</figcaption>
+  <dl class="su-scopes">
+    <div><dt>Datový blok · data-nosnippet</dt><dd><span>Běžný popisek může zůstat</span><span>Označená data se do rozšíření nepřidají</span></dd></div>
+    <div><dt>Celá stránka · nosnippet</dt><dd><span>Zůstává pouze titulek a odkaz</span><span>Skryje popisek, náhled i strukturované údaje</span></dd><dd class="su-ai">Stránka se vyřadí i ze zdrojů odpovědí AI Seznamu.</dd></div>
+  </dl>
+  <p class="va-source"><a href="https://o-seznam.cz/napoveda/vyhledavani/seznambot/zakazani-tvorby-snippetu/">Pravidla pro úryvky</a> · <a href="https://o-seznam.cz/napoveda/vyhledavani/seznambot/zakaz-tvorby-ai-odpovedi-z-vaseho-webu/">Pravidla pro odpovědi AI</a></p>
+</figure>
+<Stepper steps={[
+  {title:"Vyberte jednu typickou stránku",desc:"Poznamenejte si cenu, měnu a dostupnost, které zákazník vidí na stránce produktu."},
+  {title:"Ověřte vlastnosti ve validátoru",desc:"Ve validátoru najděte Product a nabídku Offer. Ověřte povolenou hodnotu dostupnosti a porovnejte ji i cenu s údaji na stránce."},
+  {title:"Zkontrolujte samotný výsledek",desc:"Až Seznam upravenou stránku znovu zpracuje, vyhledejte například přesný název produktu. Zapište si dotaz, datum a údaje z výsledku."}
+]} />
+</div>
+
+Do nástroje [Schema Markup Validator](https://validator.schema.org/) vložte adresu nebo část kódu a ověřte zápis. Pokud očekávaný výsledek chybí, v Seznam Webmasteru otevřete funkci Pokusné stažení robotem a ověřte, zda Seznambot data v HTML testované adresy vidí. Když výsledek najdete, porovnejte i cílovou adresu. [Návod k pokusnému stažení](https://blog.seznam.cz/2024/02/pokusne-stazeni-robotem-diky-novince-zjistite-jake-rezervy-ma-vas-web/)
+
+U produktových dat v JSON-LD nápověda ukazuje prvek `div` s atributem `data-nosnippet`. Tento prvek v těle HTML obaluje skript se strukturovanými daty. Podle nápovědy se takto označená data můžou používat interně. Meta značka `seznambot` s hodnotou `nosnippet` v hlavičce působí na celou stránku a zabrání také tvorbě vybraného úryvku. Seznam stejný zápis uvádí i jako možnost, jak stránku vyřadit ze zdrojů jeho odpovědí vytvářených pomocí AI. [Nápověda Seznamu k odpovědím AI](https://o-seznam.cz/napoveda/vyhledavani/seznambot/zakaz-tvorby-ai-odpovedi-z-vaseho-webu/)
+
+V příručce [AI SEO Wireframe Pack](/pack/) najdete návrh produktové stránky a ukázku strukturovaných dat `Product` s nabídkou a hodnocením.
+
+</div>
