@@ -2196,3 +2196,9 @@ C3 zaznamenal dvacet nálezů. Úpravy sjednotily označení kategorií ve třec
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 238 slovech a ve finální verzi při 1 438 slovech. V pracovním návrhu checker označil názvy vlastností, selektor a procentní hodnoty CSS. První verze pro audit už používá zděděný styl pro zaměření prvku a rozměry bez procent. Slovník se nemění.
 
 C3 zaznamenal šestnáct nálezů. Úpravy odlišily časté dotazy na stránce od hledaných frází, zpřesnily podmínky zobrazení a popisky tří vizuálů. Pokyny k validaci seřadily čtení viditelných hodnot, ověření zápisu a kontrolu výsledku. C5 doplnil kontrolu povolené hodnoty dostupnosti, upřesnil zdroje syntaxe a přidal postup při chybějícím výsledku. Podrobnosti jsou v `research/rozsirene-uryvky-seznam/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-20 — firmy-cz-mapa-ga4
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 171 slovech a ve finální verzi při 1 413 slovech. Slovník se nemění.
+
+C3 zaznamenal 11 nálezů. Úpravy odlišily kliknutí od zaznamenaných relací, zpřesnily výsledky přepínače a sjednotily pokyny pro tři podmínky vlastního kanálu GA4. C5 doplnil doložený model s firmy.cz a rozlišil hlavní a doplňkovou adresu, běžnou pobočku a Cílení v Seznam naplno. Krátká odpověď nyní začíná definicí a FAQ používají nejvýš tři věty na odpověď. Podklady jsou v `research/firmy-cz-mapa-ga4/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.

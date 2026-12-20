@@ -1,0 +1,177 @@
+---
+title: "Jak v GA4 rozlišit návštěvy z Firmy.cz a Mapy.com"
+seoTitle: "Návštěvy z Firmy.cz a Mapy.com v GA4"
+description: "Označte zdroj a pobočku šablonou odkazu ve Firmy.cz. V Google Analytics 4 pak porovnáte zaznamenané relace podle služby a pobočky."
+answer: "Šablona odkazu ve Firmy.cz je adresa webu s proměnnými, za které služba při prokliku dosadí hodnoty. Do parametru utm_source tak může doplnit mapy.com a pomocí ##ID## vložit číslo pobočky do názvu kampaně. V GA4 porovnejte zaznamenané relace podle zdroje, média a kampaně. Vlastní kanál zařaďte před obecnější kanály."
+slug: "firmy-cz-mapa-ga4"
+category: "tutorial"
+variant: "rich"
+tags:
+  - "mereni"
+  - "technicke-zaklady"
+published: "2026-12-20"
+updated: "2026-12-20"
+keywords:
+  - "měření Firmy.cz GA4"
+  - "měření prokliků Mapy.com"
+  - "UTM parametry"
+  - "šablonovatelná URL Firmy.cz"
+  - "vlastní skupiny kanálů GA4"
+faq:
+  - q: "Potřebuji pro Mapy.com samostatnou šablonu?"
+    a: "Jednu šablonu nastavte u pobočky ve Firmy.cz. Po schválení klikněte v detailu pobočky na Mapy.com na odkaz na web a v cílové adrese hledejte utm_source=mapy.com. Stejně otestujte odkazy z dalších služeb, které chcete sledovat."
+  - q: "Co může šablona Firmy.cz dosadit do utm_term?"
+    a: "Pokud do utm_term vložíte proměnnou ##NAZEV##, šablona může dosadit název kategorie, hledanou frázi nebo obojí. Když GA4 hodnotu zaznamená pro relaci, najdete ji v dimenzi Relace – manuální dotaz. Pro rozlišení zdroje a pobočky stačí základní šablona, utm_term přidávejte jen kvůli potřebnému kontextu a pokud dokážete zamezit předání identifikujících údajů."
+  - q: "Proč se relace search.seznam.cz / ppd zobrazuje v kanálu Organické vyhledávání?"
+    a: "V našem měření se tato dvojice zařadila do Organického vyhledávání. Výchozí pravidla GA4 umožňují zařazení podle zdroje, konkrétní důvod ale přehled neuvádí. Při kontrole porovnejte zdroj, médium a kampaň se svou šablonou."
+  - q: "Co znamená nic v adrese a (not set) v přehledu?"
+    a: "Text nic je výchozí hodnota, kterou může šablona Firmy.cz dosadit do adresy. Hodnota (not set) v GA4 označuje chybějící údaj pro danou dimenzi. Porovnejte hodnotu parametru v adrese po kliknutí s odpovídající dimenzí GA4."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#fy-sources, #fy-order { min-width: 0; }
+.fy-sources-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .44rem; margin: .72rem 0 .58rem; }
+.fy-sources-list > div { padding: .48rem .52rem; background: var(--color-paper); border-radius: .45rem; line-height: 1.35; }
+.fy-sources-list > div:nth-child(-n+2) { background: var(--color-geo-tint); }
+.fy-sources-list dt { font-weight: 650; font-size: .88rem; }
+.fy-sources-list dd { margin: .15rem 0 0; overflow-wrap: anywhere; font-size: .85rem; color: var(--color-ink-muted); }
+#fy-sources .va-source, #fy-order .va-source { margin: .62rem 0 0; }
+#fy-address .va-storyline { align-self: center; grid-row: 1 / 3; }
+#fy-address .va-storyline p { margin: .6rem 0 0; font-size: .93rem; }
+#fy-address .fy-fields { display: grid; gap: .4rem; margin: 0; }
+@media (min-width: 55rem) { #fy-address .fy-fields { grid-area: 1 / 2 / 3 / 3; } }
+.fy-fields > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: center; gap: .38rem; padding: .46rem .58rem; border-radius: .5rem; background: var(--color-ink); line-height: 1.35; }
+.fy-fields dt { font-size: .88rem; overflow-wrap: anywhere; }
+.fy-fields dd { margin: 0; font-size: .91rem; font-weight: 620; overflow-wrap: anywhere; }
+.fy-fields small { display: block; opacity: .84; font-size: .81rem; }
+#fy-order .va-plot { margin-top: .68rem; color: var(--color-ink); }
+#fy-order .va-plot label { padding: .33rem .24rem; text-align: center; background: var(--color-seo); color: var(--color-paper); }
+#fy-order .va-plot input:checked + label { background: var(--color-paper); color: var(--color-ink); border-color: var(--color-seo); }
+#fy-order figure { margin: .55rem 0 0; }
+.fy-route { display: grid; gap: .36rem; }
+.fy-route span { display: block; padding: .48rem .55rem; background: var(--color-paper); border-radius: .42rem; font-size: .91rem; }
+.fy-route .fy-match { background: var(--color-geo-tint); font-weight: 650; }
+#fy-example pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+`}</style>
+
+Odkaz na web každé pobočky označte zdrojem a číslem pobočky. V GA4 pak podle kampaně porovnáte zaznamenané relace téže pobočky z různých služeb. Počet kliknutí v katalogu se může od počtu relací v GA4 lišit.
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">šablona URL</span> <strong>doplní zdroj prokliku</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="fy-sources" class="va-calendar">
+  <figcaption>Hodnota ##ZDROJ## podle služby</figcaption>
+  <dl class="fy-sources-list">
+    <div><dt>Firmy.cz</dt><dd>firmy.cz</dd></div>
+    <div><dt>Mapy.com</dt><dd>mapy.com</dd></div>
+    <div><dt>Vyhledávání Seznamu</dt><dd>search.seznam.cz</dd></div>
+    <div><dt>Seznam.cz</dt><dd>seznam.cz</dd></div>
+    <div><dt>Sreality.cz</dt><dd>sreality.cz</dd></div>
+    <div><dt>Sauto.cz</dt><dd>sauto.cz</dd></div>
+  </dl>
+  <p class="va-source"><a href="https://napoveda.firmy.cz/administracni-rozhrani/statistiky/pokrocile-sledovani-vykonnosti/">Nápověda Firmy.cz</a></p>
+</figure>
+<Stepper steps={[
+  {title:"Otevřete pobočku",desc:"S oprávněním Profil otevřete ve Firmy.cz Profil, zvolte Upravit a vyberte pobočku. U WWW adresy otevřete pokročilé nastavení URL."},
+  {title:"Uložte šablonu",desc:"Přidejte parametry do adresy cílové stránky, zkontrolujte pobočku a šablonu uložte. Schvalují ji administrátoři Firmy.cz."},
+  {title:"Otestujte proklik na svůj web",desc:"Po schválení klikněte na odkaz webu u pobočky na Firmy.cz i Mapy.com. V adrese po načtení stránky ověřte dosazené hodnoty a zkontrolujte, že parametry zůstaly i po případném přesměrování."}
+]} />
+</div>
+
+Po schválení se podle nápovědy změna na Firmy.cz a ve vyhledávání Seznamu projeví v řádu desítek minut. Sreality.cz a Sauto.cz přebírají změny dvakrát denně. Pro Mapy.com nápověda dobu neuvádí. [Správa práv k profilu](https://napoveda.firmy.cz/administracni-rozhrani/nastaveni-a-zpravy/)
+
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">parametry UTM</span> <strong>rozliší službu a pobočku</strong>?
+
+<div class="va-story">
+<div id="fy-address" class="va-band">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="fy-address-title">Z Mapy.com na web pobočky 10001</h3>
+  <p>V ukázkové šabloně se podle služby mění zdroj. Kampaň téže pobočky zůstává stejná.</p>
+</div>
+<dl class="fy-fields">
+  <div><dt>Zdroj<small>utm_source</small></dt><dd>mapy.com</dd></div>
+  <div><dt>Médium<small>utm_medium</small></dt><dd>ppd</dd></div>
+  <div><dt>Kampaň<small>utm_campaign</small></dt><dd>firmy.cz-10001</dd></div>
+</dl>
+</div>
+</div>
+
+V ukázce používáme médium `ppd` z nápovědy Firmy.cz. Do názvu kampaně (`utm_campaign`) dosadí číslo pobočky proměnná `##ID##`. Používáte-li v Seznam naplno [Cílení](https://napoveda.firmy.cz/kampane-cileni/cileni/), otestujte je zvlášť. Ve výchozím nastavení má každé Cílení v GA4 samostatnou kampaň. Podle ověřených hodnot pak upravte pravidlo vlastního kanálu.
+
+<details id="fy-example">
+<summary>Šablona k úpravě a adresa po kliknutí</summary>
+
+V první ukázce dosaďte funkční hlavní adresu webu z profilu. Firmy.cz pro ni uvádí základní tvar bez přesměrování. Další odkazy mohou mířit na podstránky podle možností vašeho tarifu. Výslednou šablonu uložte do nastavení pobočky. Druhý příklad ukazuje adresu po kliknutí z Mapy.com. Pokud cílová adresa už obsahuje jiné parametry, připojte první parametr UTM znakem `&`. Pokud adresa končí kotvou začínající znakem `#`, vložte parametry před ni. Každý parametr UTM uveďte jednou. [Adresa webu podle Firmy.cz](https://napoveda.firmy.cz/faq/url-www-stranky/) · [Parametry kampaní v GA4](https://support.google.com/analytics/answer/10917952?hl=cs)
+
+```text
+https://dilna.example/?utm_source=##ZDROJ##&utm_medium=ppd&utm_campaign=firmy.cz-##ID##
+```
+
+```text
+https://dilna.example/?utm_source=mapy.com&utm_medium=ppd&utm_campaign=firmy.cz-10001
+```
+
+</details>
+
+<details id="fy-context">
+<summary>Kdy přidat typ stránky nebo hledanou frázi</summary>
+
+Pokud chcete rozlišit například návštěvy z kategorie a z vyhledávání, vložte `##TYP##` do `utm_content`. Nápověda uvádí hodnoty `kategorie`, `hledani` a `hledani-v-kategorii`. Jestliže do `utm_term` vložíte `##NAZEV##`, služba může dosadit název kategorie, hledanou frázi nebo obojí. V GA4 ji hledejte v dimenzi Relace – manuální dotaz, v angličtině Session manual term. [Ruční značkování a odpovídající dimenze](https://support.google.com/analytics/answer/11242870?hl=cs)
+
+Hledanou frázi sbírejte, jen pokud ji potřebujete a dokážete zamezit předání údajů, podle kterých lze poznat konkrétního člověka. Google tyto údaje zakazuje v Analytics včetně parametrů UTM. Pro rozlišení zdroje a pobočky `utm_term` vynechte. [Pravidla Analytics pro údaje v URL](https://support.google.com/analytics/answer/6366371?hl=cs)
+
+</details>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">v GA4</span> <strong>vytvořit kanál pro firemní profily</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="fy-order" class="va-calendar">
+  <figcaption>První shoda vybere kanál</figcaption>
+  <fieldset class="va-plot">
+    <legend class="sr-only">Který kanál je v pořadí první?</legend>
+    <input id="fy-first" name="fy-order" type="radio" aria-controls="fy-first-result" checked />
+    <label for="fy-first">Vlastní první</label>
+    <input id="fy-later" name="fy-order" type="radio" aria-controls="fy-later-result" />
+    <label for="fy-later">Organické první</label>
+    <figure id="fy-first-result">
+      <div class="fy-route"><span class="fy-match">1 · Firemní profily Seznamu · zařazeno</span><span>2 · Organické vyhledávání</span></div>
+    </figure>
+    <figure id="fy-later-result">
+      <div class="fy-route"><span class="fy-match">1 · Organické vyhledávání · zařazeno</span><span>2 · Firemní profily Seznamu</span></div>
+    </figure>
+  </fieldset>
+  <p class="va-source">Modelová relace firmy.cz / ppd s kampaní firmy.cz-10001 odpovídá oběma pravidlům, pokud v kopii výchozí skupiny vlastní kanál zahrnuje firmy.cz. GA4 použije první shodu. <a href="https://support.google.com/analytics/answer/9756891?hl=cs">Výchozí kanály GA4</a></p>
+</figure>
+<div>
+
+Každou službu otestujte v nové měřené relaci. V Chromu před každým testem [zavřete všechna anonymní okna](https://support.google.com/chrome/answer/95464?hl=cs) a otevřete nové. Na měřený web vstupte poprvé přes odkaz u pobočky. Hned po kliknutí zkontrolujte adresu a udělte souhlas, pokud jej web pro měření žádá. Na údaje v běžném přehledu počkejte do zpracování dat.
+
+V přehledu **Akvizice návštěvnosti** zvolte **Relace – zdroj / médium** a přidejte dimenzi **Kampaň relace**. Pokud modelový proklik začne novou měřenou relaci, hledejte zdroj a médium `mapy.com / ppd` a kampaň `firmy.cz-10001`. Počet zaznamenaných návštěv najdete ve sloupci **Relace**. Proklik v probíhající relaci její původní zdroj ani kampaň nepřepíše. [Akvizice návštěvnosti](https://support.google.com/analytics/answer/12923437?hl=cs) · [Kampaně a zdroje](https://support.google.com/analytics/answer/11242841?hl=cs) · [Zpracování dat](https://support.google.com/analytics/answer/11198161?hl=cs)
+
+Chcete-li návštěvy z firemních profilů sledovat v samostatném kanálu, otevřete v GA4 **Administrátor → Zobrazení dat → Skupiny kanálů**. V kopii stávající skupiny vytvořte kanál **Firemní profily Seznamu**. Pro použitou šablonu musí relace splnit všechny tři podmínky. Zdroj odpovídá některé z hodnot, které jste ověřili v odkazech ze svých profilů. Médium je `ppd`. U názvu kampaně vyberte shodu s regulárním výrazem `^firmy[.]cz-[0-9]+$`, který počítá s názvem zakončeným číslem pobočky. Kanál zařaďte před obecnější kanály, do kterých by se stejná relace mohla zařadit.
+
+</div>
+</div>
+
+Pokud šablona používá jiné hodnoty, upravte podle nich i pravidlo kanálu. Pro vytvoření skupiny potřebujete v GA4 roli Editor nebo vyšší na úrovni služby. Pokud jste vyčerpali limit skupin, můžete přidat kanál do vhodné stávající vlastní skupiny. V přehledu Akvizice návštěvnosti pak vyberte vlastní skupinu jako dimenzi. Při rozboru jednotlivých služeb přidejte zdroj relace. V podporovaných přehledech lze pravidla skupiny uplatnit i na starší relace, u nichž má GA4 potřebné hodnoty. [Vlastní skupiny kanálů](https://support.google.com/analytics/answer/13051316?hl=cs)
+
+V našem [dřívějším měření návštěv ze Seznamu](/blog/navstevy-ze-seznam-ai-v-ga4/) se relace `search.seznam.cz / ppd` zobrazily v kanálu **Organické vyhledávání**. Při kontrole proto sledujte i název kampaně. Pro počet odchozích kliknutí na web použijte [statistiky Firmy.cz](https://napoveda.firmy.cz/administracni-rozhrani/statistiky/).
+
+Pokud váš profil umožňuje přidat odkaz na kontaktní stránku, její návrh najdete v [AI SEO Wireframe Pack](/pack/).
+
+</div>
