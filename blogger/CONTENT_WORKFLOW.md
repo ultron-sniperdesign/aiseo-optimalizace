@@ -13,7 +13,7 @@
 > - `blogger/JAZYK_SLOVNIK.md` + `blogger/jazyk-check.py` — jazyková kontrola (BLOK C6), skill `cestina-audit`.
 >
 > **Režim provozu:** plná autonomie. Jediný lidský dotyk je závěrečný report URL
-> do vlákna (D4). Roli „recenzenta" během tvorby plní OpenAI auditor (BLOK C), ne uživatel.
+> do vlákna (D4). Roli „recenzenta" během tvorby plní auditor přes Codex (BLOK C), ne uživatel.
 >
 > **1 run = 1 publikovaná změna na webu** — buď nový článek, nebo refresh existujícího podle kadence 2:1 (viz A6). Refresh je plnohodnotný run: má vlastní research, audit i uzávěr, jen místo nového souboru bumpne `updated:` u stávajícího.
 
@@ -27,17 +27,18 @@
 
 **Používáme vždy nejnovější dostupný model.** Starší verze držíme jen do doby, než se přechod ověří.
 
-Aktuálně nasazené (stav k 15. 9. 2026, všechny ověřeny jako dostupné v API):
+Aktuálně nasazené (od 30. 10. 2026; staré příkazy OpenAI API odsud zmizely 22. 12. 2026):
 
-| Krok | Model |
+| Krok | Nástroj |
 |---|---|
-| Audit obsahu (C2, C4) | `gpt-5.5` |
-| Jazyková kontrola, LLM průchod (C6) | `gpt-5.4` |
-| Featured / OG image (D2) | `gpt-image-2` |
+| Audit obsahu (C2, C4, C5b) | Codex (`predat-codexu`), `--uroven high`, výchozí model Codexu |
+| Jazyková kontrola, LLM průchod (C6) | nezávislý jazykový audit kola 2 (C4 přes Codex) |
+| Featured / OG image (D2) | Codex, vestavěný imagegen, `--uroven low` |
 
 > **Od 30. 10. 2026 se OpenAI API nepoužívá** (rozhodnutí uživatele) — audity C2, C4, C5b, LLM průchod C6
-> i obrázek D2 jdou přes **Codex** (skill `predat-codexu`, z předplatného ChatGPT). Příkazy `chat.py`
-> a `image.py` níž jsou historické; platné příkazy a postup jsou v `blogger/CLAUDE.md` § IV a § VI.
+> i obrázek D2 jdou přes **Codex** (skill `predat-codexu`, z předplatného ChatGPT). Staré příkazy `chat.py`
+> a `image.py` ze skillu `open-ai-api-core` jsou z tohohle souboru i z `IMAGE_GUIDE.md` od 22. 12. 2026 pryč.
+> Přesné příkazy: `blogger/CLAUDE.md` § IV (dnes `_kontext/postupy.md`), pasti Codexu § VI (`_kontext/pasti.md`).
 
 **Když najdeš novější model, model v workflow neměň sám — napiš mi o to.** V žádosti uveď:
 
@@ -45,24 +46,20 @@ Aktuálně nasazené (stav k 15. 9. 2026, všechny ověřeny jako dostupné v AP
 2. Co konkrétně by se zlepšilo (kvalita výstupu, cena, rychlost, delší kontext).
 3. Jaké je riziko přechodu — u auditu se může změnit formát výstupu, u obrázku kvalita české diakritiky.
 
-Aktuální seznam si zjistíš takto:
-
-```bash
-curl -s -H "Authorization: Bearer $OPENAI_API_KEY" https://api.openai.com/v1/models \
-  | python3 -c "import sys,json;[print(m['id']) for m in sorted(json.load(sys.stdin)['data'],key=lambda x:x['id']) if m['id'].startswith(('gpt-5','gpt-6','gpt-image'))]"
-```
+Model Codexu by šel zvolit přepínačem `--model` skriptu `codex-ukol.sh`; bez něj jede výchozí model Codexu
+z předplatného ChatGPT a tak to běží od 30. 10. 2026. Seznam modelů z OpenAI API (`/v1/models`) se nezjišťuje — API se nepoužívá.
 
 | Účel | Skill / nástroj | Cesta / volání |
 |---|---|---|
 | Trend & téma research | `WebSearch` (built-in) | klasický vyhledávací research |
 | Keyword research + Trends | `marketing-miner-api` | `~/.claude/skills/marketing-miner-api/` · venv i token hotové, viz A2 — **nic neinstalovat** |
-| Audit obsahu | `open-ai-api-core` | `~/.claude/skills/open-ai-api-core/scripts/chat.py` · env `OPENAI_API_KEY` (v `.env` skillu) |
-| Featured / OG image | `open-ai-api-core` | `~/.claude/skills/open-ai-api-core/scripts/image.py` · `gpt-image-2` → **do repa jde `public/og/<slug>.jpg` + `.webp`** · viz `IMAGE_GUIDE.md` |
+| Audit obsahu | `predat-codexu` | `~/.claude/skills/predat-codexu/scripts/codex-ukol.sh` (odkaz na `SNIPER DESIGN ULTRON/SKILLS-GDISK/predat-codexu/`) · Codex z předplatného ChatGPT, bez API klíče · příkazy v C2, C4, C5b |
+| Featured / OG image | `predat-codexu` | tentýž skript · vestavěný imagegen, `--uroven low` → **do repa jde `public/og/<slug>.jpg` + `.webp`** · viz `IMAGE_GUIDE.md` |
 | Design komponenty | `docs/section-page-standard.md` | `src/components/blocks/*.astro` |
 | Publikace | viz `blogger/README.md` | `npm run build` → git → CI |
 
 > ❌ **NEpoužívat** `open-ai-api-clanky-md` / `*-faq-produkty-md` / `*-md-texty` — to jsou
-> MEGA DETAIL skilly se zadrátovaným promptem. Draft píšu **já přímo**; OpenAI Core slouží jen k **auditu**.
+> MEGA DETAIL skilly se zadrátovaným promptem. Draft píšu **já přímo**; audit i obrázek dělá Codex (`predat-codexu`), `open-ai-api-core` se nepoužívá.
 
 ---
 
@@ -389,41 +386,43 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   - Brand voice + zakázaný slovník dle `marketing/05-messaging-a-tonalita.md`.
   - **Vazba na aktuální rok:** kde to dává smysl, ukotvi titulek / obsah / `keywords` na aktuální rok (např. „…2026"); aktuální rok zjisti z dnešního data. Při aktualizaci staršího článku bumpni rok i `updated:`.
   - **Design komponenty rovnou tady, ne až v bloku D** (změna z 15. 9. 2026): rozbij text komponentami podle `docs/section-page-standard.md` — postup a výčet v **D1**. Důvod: při převodu odstavce do tabulky nebo kroků se ztrácejí výhrady („podle dokumentace", „většinou"), které se do buňky nevejdou. **Auditor musí vidět text v podobě, která půjde ven**, ne polotovar.
-- **C2 — Audit #1 = osa faktů (OpenAI Core):** sestav brief = celý článek **včetně komponent** + **kontextový rámec** (viz blok níže, vč. aktuálního roku) + **hlavičku „Co je ověřeno a čím“ z `research.md`** (Z16) → pošli auditorovi. System prompt = sdílený základ `blogger/auditor-system.md` **plus osa** `blogger/auditor-osa-fakta.md` (Z19):
+- **C2 — Audit #1 = osa faktů (Codex):** sestav brief = celý článek **včetně komponent** + **kontextový rámec** (viz blok níže, vč. aktuálního roku) + **hlavičku „Co je ověřeno a čím“ z `research.md`** (Z16) → pošli auditorovi. Zadání = sdílený základ `blogger/auditor-system.md` **plus osa** `blogger/auditor-osa-fakta.md` (Z19) **plus brief**:
 
   > **Auditor si smí a má hledat vlastní zdroje** (změna z 15. 9. 2026). Nedávej mu jen svůj výběr z B3 — na tom by ověřil jen to, cos našel ty, a nenašel by, cos přehlédl. Do briefu napiš výslovně: *ověř tvrzení proti zdrojům, které si najdeš sám, a aktivně hledej protidůkaz — nesnaž se tvrzení potvrdit, snaž se ho vyvrátit.* Nález bez doloženého zdroje se nezapracovává.
 
   ```bash
-  python3 ~/.claude/skills/open-ai-api-core/scripts/chat.py \
-    --system "$(cat blogger/auditor-system.md blogger/auditor-osa-fakta.md)" \
-    --input-file "blogger/research/<slug>/audit1-brief.md" \
-    --model gpt-5.5 \
-    --max-tokens 8000 \
-    --output "blogger/research/<slug>/audit1-result.md" \
-    --verbose
+  K="$HOME/.claude/skills/predat-codexu/scripts/codex-ukol.sh"
+  OUT="/Users/ultroncloudehome/Desktop/Ultron DISK/Dokumenty/CODEX/z-clauda/RRRR-MM-DD-audit1-<slug>"
+  mkdir -p "$OUT"   # do složky dej článek, research.md a texty zdrojů (zdroje/)
+  cat blogger/auditor-system.md blogger/auditor-osa-fakta.md "$OUT/brief.md" > "$OUT/zadani-audit1.md"
+  bash "$K" --slozka "$OUT" --uroven high - < "$OUT/zadani-audit1.md" > "$OUT/audit1-vysledek.md"   # na pozadí
+  cp "$OUT/audit1-vysledek.md" "blogger/research/<slug>/audit1-vysledek.md"
   ```
-  > `gpt-5.5` NEpodporuje `--temperature` (nech default). `--max-tokens` min. 5000, doporučeno 8000 — reasoning tokeny se počítají do limitu, jinak hrozí oříznutá odpověď.
+  > Codex nevidí tuhle konverzaci a **nemá v sandboxu síť**: co má ověřit, musí mít v zadání nebo ve složce
+  > úkolu (článek, `research.md`, texty zdrojů). Audit spusť na pozadí (Bash `run_in_background`) a na dokončení
+  > počkej, nic nekontroluj ve smyčce. Výstup začíná řádky `VLAKNO:` a `STAV:`, nálezy jsou pod
+  > `--- ODPOVĚĎ CODEXU ---`. ID z `VLAKNO:` si poznač, C5b jde do téhož vlákna přes `--navazat`. Kopii
+  > v `research/` před commitem očisti od absolutních cest (`SLOZKA:`, `LOG:`) a zkontroluj URL podle Z2.
+  > Limit předplatného („You’ve hit your usage limit“): postup v `_kontext/pasti.md` § VI.
 - **C3 — Oprava #1:** zapracuj audit + vlastní úsudek (auditor není absolutní — rozhoduješ ty).
   Každou opravu dohledej **v celém souboru podle Z17** (tělo, `answer`, `faq`, vlastnosti komponent)
   a rozhodnutí zapiš do `vyporadani.md` podle Z18 — ten soubor je vstupem do C4.
-- **C4 — Audit #2 = osa jazyka a struktury (OpenAI Core):** pošli opravenou verzi a v briefu **uveď,
+- **C4 — Audit #2 = osa jazyka a struktury (Codex):** pošli opravenou verzi a v briefu **uveď,
   že jde o verzi po 1. auditu** — přilož celé `vyporadani.md` (Z18), ať auditor kontroluje i to,
   jestli opravy sedí, místo aby hledal totéž znovu. Volání stejné, jen osa a výstupy `audit2-*`:
 
   ```bash
-  python3 ~/.claude/skills/open-ai-api-core/scripts/chat.py \
-    --system "$(cat blogger/auditor-system.md blogger/auditor-osa-jazyk-struktura.md)" \
-    --input-file "blogger/research/<slug>/audit2-brief.md" \
-    --model gpt-5.5 \
-    --max-tokens 8000 \
-    --output "blogger/research/<slug>/audit2-result.md" \
-    --verbose
+  OUT="/Users/ultroncloudehome/Desktop/Ultron DISK/Dokumenty/CODEX/z-clauda/RRRR-MM-DD-audit2-<slug>"
+  mkdir -p "$OUT"   # do složky dej opravený článek a celé vyporadani.md
+  cat blogger/auditor-system.md blogger/auditor-osa-jazyk-struktura.md "$OUT/brief.md" > "$OUT/zadani-audit2.md"
+  bash "$K" --slozka "$OUT" --uroven high - < "$OUT/zadani-audit2.md" > "$OUT/audit2-vysledek.md"   # nové vlákno, na pozadí
+  cp "$OUT/audit2-vysledek.md" "blogger/research/<slug>/audit2-vysledek.md"
   ```
 - **C5 — Oprava #2:** zapracuj + vlastní úsudek → **finální text**.
   > **„Opraveno" zapiš až po kontrole celého souboru — pravidlo Z17.** Stejná formulace bývá
   > v nadpisu, v tabulce, v `answer`, ve `faq` i ve vlastnostech komponent. Nezkontrolovaný
   > výskyt je horší než neopravený nález: vypořádání pak tvrdí nepravdu. Doplň `vyporadani.md` (Z18).
-- **C5b — Doověření zásadních oprav** (od 15. 9. 2026): u nálezů, které auditor označil za **zásadní** (chybné číslo, neplatné tvrzení o platformě, nedoložený slib), **nestačí je označit za opravené**. Pošli opravenou pasáž zpátky auditorovi s otázkou, jestli oprava obstojí.
+- **C5b — Doověření zásadních oprav** (od 15. 9. 2026): u nálezů, které auditor označil za **zásadní** (chybné číslo, neplatné tvrzení o platformě, nedoložený slib), **nestačí je označit za opravené**. Pošli opravenou pasáž zpátky auditorovi s otázkou, jestli oprava obstojí — přes Codex do vlákna auditora, který nález našel: `bash "$K" --navazat <VLAKNO> --slozka "$OUT" --uroven high - < "$OUT/c5b.md" > "$OUT/c5b-vysledek.md"`.
   - **Rozsah:** jen zásadní nálezy, ne stylistika.
     > **Před předáním auditorovi dokonči všechny související editace.** Během ověřování
   > kontrolovanou pasáž **neupravuj** — auditor by posuzoval stav, který už neplatí, a
@@ -451,7 +450,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   ```
 
   1. **Mechanický průchod** — cíl je **0 nálezů** (⛔ i ⚠️). Nejčastější vada celého korpusu: česká uvozovka `„` zavřená rovnou `"`.
-  2. **LLM průchod** — článek + celý slovník na gpt-5.4 se zadáním z `SKILL.md` (obsahuje i výčet toho, **co vadou není** — zavedená oborová mluva, zdomácnělé latinismy, běžná česká odborná spojení, názvy nástrojů a metrik).
+  2. **LLM průchod** — externí volání gpt-5.4 se od 30. 10. 2026 nepoužívá (OpenAI API vypnuté), náhradou je **nezávislý jazykový audit kola 2** (C4 přes Codex); jeho nálezy posuzuj podle `SKILL.md` (obsahuje i výčet toho, **co vadou není** — zavedená oborová mluva, zdomácnělé latinismy, běžná česká odborná spojení, názvy nástrojů a metrik).
   3. **Kontrola kontextu u každé náhrady** — pád, číslo, rod, význam v tomhle textu. Slovník navrhuje slovo, ne tvar.
   4. **Nový nález → pravidlo jen když je strojově rozpoznatelný.** Zapiš řádek do `blogger/JAZYK_AUDIT_LOG.md` u **každého** nálezu. Do `blogger/JAZYK_SLOVNIK.md` ale přidej regex jen tehdy, projde-li testem:
 
@@ -500,11 +499,11 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   - Článek je proto **`.mdx`** (kvůli importu komponent) + `variant: "rich"` ve frontmatteru.
   - Importy v hlavičce MDX za frontmatterem: `import X from "../../components/blocks/X.astro";`
 - **D2 — Featured / OG image** (POVINNÁ — bez ní 404 na kartě i heru). Plný postup: `blogger/IMAGE_GUIDE.md`. V kostce:
-  - Generuj přes `open-ai-api-core` / `image.py`, **model `gpt-image-2`**, `--size 1536x1024`, `--quality high`, `--output "public/og/<slug>.png"`. (NE difúzní modely — komolí češtinu.)
+  - Generuj přes **Codex** (`predat-codexu`, vestavěný imagegen, `--uroven low`) v rozměru **1536×1024** a PNG ze složky úkolu zkopíruj do `public/og/<slug>.png`; příkaz v `IMAGE_GUIDE.md` §1. (NE difúzní modely — komolí češtinu.)
   - ⚠️ **To PNG je jen pracovní mezikrok. Do repa NEPATŘÍ** — po odvození `.jpg` a `.webp` ho smaž (`rm public/og/<slug>.png`). Šablona na `.png` nikde nesahá. Rozhodnutí z 15. 9. 2026; 98 starších článků má PNG v repu z doby, kdy to pravidlo neplatilo — nevadí, nové se nepřidávají.
   - Prompt = konstantní stylová preambule (flat vektor, indigo/navy, světlé pozadí, sparkles) + scéna k tématu + **CZ text vlevo nahoře** (hlavní KW + podtitul, správná diakritika). Šablona v `IMAGE_GUIDE.md` §5.
   - **Kompozice:** důležitý obsah do horních **~84 %** — zobrazení ořízne spodních ~16 %.
-  - `--prompt` do **jednoduchých** uvozovek, uvnitř žádný apostrof.
+  - Zadání obrázku do **jednoduchých** uvozovek, uvnitř žádný apostrof — nebo ho ulož do `zadani-obrazek.md` a pošli přes `-` (stdin).
   - ⛔ **Do promptu NIKDY `no text` / `no letters`** — CZ nadpis je povinná součást stylu. (Runy 51–62 na tomhle spadly: vznikla série tmavých abstraktních obrázků bez textu, přegenerováno 2026-07-27.)
   - **Zkontroluj** vygenerovaný PNG (Read): čitelný a správně napsaný CZ text + kompozice; jinak uprav prompt a regeneruj.
   - **Vyrob `.jpg` (1200×800) + `.webp` odvozeniny** — to jsou jediné dva soubory, které jdou do repa. Šablona sahá na `.jpg` (hero + og:image) a `.webp`. Příkaz v `IMAGE_GUIDE.md` §2b. Volitelnou master kopii do `_source/_blog-images/` **přeskakuji** — mimo blogger scope.
@@ -614,7 +613,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
       nelze ověřit (Z16). Prázdný řádek „rozhraní“ znamená, že v článku nesmí být tvrzení o UI
 - [ ] C1: draft s answer + FAQ + CTA, **8 povinných polí včetně `tags`**, `variant: "rich"`, brand voice OK
 - [ ] **C1b: titulek pro SERP** — `seoTitle` do 60 znaků, nebo vědomé rozhodnutí, že stačí `title`. Popis nestačí, rozhoduje slib akce (viz `ARTICLE_TEMPLATE.md`)
-- [ ] C2–C5: 2 kola OpenAI auditu zapracována (`--max-tokens` ≥ 5000), **auditor měl pokyn hledat
+- [ ] C2–C5: 2 kola auditu přes Codex zapracována (odpověď pod `--- ODPOVĚĎ CODEXU ---` celá, `STAV:` bez chyby), **auditor měl pokyn hledat
       vlastní zdroje a protidůkazy**, a **každé kolo mělo svou osu** — kolo 1 fakta, kolo 2 jazyk
       a struktura + kontrola vypořádání (Z19)
 - [ ] **Z17: každá oprava dohledána grepem v celém `.mdx` včetně frontmatteru** (`answer`, `faq`,
@@ -628,7 +627,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
 - [ ] D1: design komponenty hotové **už před audity** (v C1), `.mdx` + `variant: rich`, žádný wall of text
 - [ ] **Z13: `python3 blogger/kontrola-komponent.py <soubor>` → 0 nálezů** (vlastnosti, které komponenta
       nečte nebo nevykreslí, se tiše zahodí) a po buildu grep textu z každé komponenty v `dist/`
-- [ ] D2: featured image `public/og/<slug>.jpg` + `.webp` (gpt-image-2, 1536×1024, CZ text v horních ~84 %, zkontrolováno) — **pracovní `.png` smazáno, do repa nejde**
+- [ ] D2: featured image `public/og/<slug>.jpg` + `.webp` (Codex, 1536×1024, CZ text v horních ~84 %, zkontrolováno) — **pracovní `.png` smazáno, do repa nejde**
 - [ ] D3: `npm run build` OK → commit (článek + `.jpg` + `.webp`) → push → CI → curl 200 (článek i `og/<slug>.jpg`). **Selhal-li v CI jen krok IndexNow, run je v pořádku** (D3)
 - [ ] D4: tabulka `E = ano`, `F = URL`
 - [ ] D5: URL do vlákna + (volitelně) záznam do per-projekt boardu

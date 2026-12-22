@@ -339,7 +339,7 @@ v `astro.config.mjs`. Až Bing ticket vyřeší, vrátí to tam správce — ne 
 | `Content Workflow Codex.md` | Varianta pipeline pro Codex (nemá přístup ke Claude skillům) |
 | `ARTICLE_TEMPLATE.md` | Kopírovatelná šablona článku s vyplněným frontmatterem + ukázkou body |
 | `IMAGE_GUIDE.md` | Featured / OG image — prompt, kompozice, odvozeniny |
-| `auditor-system.md` | Systémový prompt pro OpenAI auditora (bloky C2, C4) |
+| `auditor-system.md` | Sdílený základ zadání pro auditora přes Codex (bloky C2, C4, C5b) |
 | `obsahovy-plan.csv` | Fronta témat + evidence publikací. **Velký soubor, prohledávej grepem** |
 | `REFRESH_QUEUE.md` | Fronta článků k aktualizaci (kadence 2:1, blok A6). **Velký soubor** |
 | `JAZYK_SLOVNIK.md` | Slovník hlídaných výrazů (⛔ / ⚠️ / ✅) — jediný zdroj pravdy, skill na něj má symlink |

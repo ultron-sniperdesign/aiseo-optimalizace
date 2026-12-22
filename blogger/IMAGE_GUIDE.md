@@ -46,34 +46,36 @@
 ## 1. Čím generovat — skill + model
 
 > **Od 30. 10. 2026 přes Codex** (skill `predat-codexu`, vestavěný imagegen, `--uroven low`) — OpenAI API
-> se nepoužívá, rozhodnutí uživatele. Preambule, kompozice a pojistky z §5 platí beze změny; Codex často
-> chybuje v textu, takže každý obrázek otevři a diakritiku zkontroluj. Příkaz: `blogger/CLAUDE.md` § IV.
+> se nepoužívá, rozhodnutí uživatele. Preambule, kompozice a pojistky z §5 platí beze změny. Starý příkaz
+> přes `open-ai-api-core` (`image.py`, `gpt-image-2`) je odsud od 22. 12. 2026 pryč.
 
-- **Skill:** `open-ai-api-core` (`~/.claude/skills/open-ai-api-core/scripts/image.py`)
-- **Model: `gpt-image-2`** (umí renderovat **český text včetně diakritiky** — ověřeno; difúzní modely jako Nano Banana text komolí, proto GPT Image 2).
-- **API klíč:** `OPENAI_API_KEY` — je v `~/.zshenv` i v `~/.claude/skills/open-ai-api-core/.env`, netřeba řešit.
+- **Skill:** `predat-codexu` (`~/.claude/skills/predat-codexu/scripts/codex-ukol.sh`, odkaz na `SNIPER DESIGN ULTRON/SKILLS-GDISK/predat-codexu/`).
+- **Generátor:** vestavěný imagegen Codexu z předplatného ChatGPT, bez API klíče. Obrázky se počítají do limitu předplatného 3–5× rychleji; dávku nad ~10 obrázků nejdřív odsouhlas.
+- **Text v obrázku:** Codex v něm často chybuje — každý obrázek otevři a diakritiku zkontroluj, opravu pošli do stejného vlákna přes `--navazat`.
 
 ### Přesný příkaz
 
 ```bash
 cd "/Users/ultroncloudehome/Desktop/Ultron DISK/SNIPER DESIGN ULTRON/SNIPER DESIGN/aiseo-optimalizace.cz"
-SKILL_DIR="$HOME/.claude/skills/open-ai-api-core"
+K="$HOME/.claude/skills/predat-codexu/scripts/codex-ukol.sh"
+OUT="/Users/ultroncloudehome/Desktop/Ultron DISK/Dokumenty/CODEX/z-clauda/RRRR-MM-DD-obrazek-<slug>"
+mkdir -p "$OUT"
+# zadani-obrazek.md = prompt z §5 + „1536×1024, vygeneruj vestavěným imagegen, ulož jako <slug>.png“
+bash "$K" --slozka "$OUT" --uroven low - < "$OUT/zadani-obrazek.md"
+cp "$OUT/<slug>.png" "public/og/<slug>.png"   # pak odvozeniny podle §2b
 
-python3 "$SKILL_DIR/scripts/image.py" \
-  --model gpt-image-2 \
-  --size 1536x1024 \
-  --quality high \
-  --output "public/og/<slug>.png" \
-  --prompt '<prompt — viz §5>'
+# oprava textu nebo varianta ve stejném vlákně (ID z řádku VLAKNO: předchozího běhu)
+bash "$K" --navazat <VLAKNO> --slozka "$OUT" --uroven low "<co opravit>"
 ```
 
-`<slug>` = `slug` z frontmatteru článku. Cena ~5–6k tokenů/obrázek.
+`<slug>` = `slug` z frontmatteru článku. Když obrázek vznikne kódem (Pillow, SVG) místo generátoru, pošli
+`--navazat` s pokynem „vygeneruj ho vestavěným imagegen“.
 
 ---
 
 ## 2. Rozměr + KRITICKÉ: jak se obrázek ořízne při zobrazení
 
-- **Generuj 1536×1024** (jediný landscape rozměr gpt-image-2 = poměr 3:2).
+- **Generuj 1536×1024** (poměr 3:2; rozměr napiš do zadání pro Codex výslovně).
 - **ALE zobrazuje se v poměru ~16:9** (`aspect-ratio: 1200/669`, `object-fit: cover`,
   `object-position: center top`) — na kartě i v heru.
 - **Důsledek: ořízne se spodních ~16 % obrázku.** Horní část zůstává.
@@ -300,7 +302,7 @@ curl -sSI "https://aiseo-optimalizace.cz/og/$SLUG.webp" | head -1  # → 200
 
 - ❌ **Nikdy nepiš do promptu `no text` / `no letters` / `no words`.** CZ nadpis je povinný (§4). Tohle je nejčastější chyba — viz box na začátku souboru.
 - ❌ **Nepiš prompt od nuly.** Preambule z §5 doslova, měň jen scénu a CZ texty. Tmavé pozadí = mimo sadu.
-- ❌ Negeneruj přes difúzní modely (Nano Banana, DALL·E) když má být v obrázku text — komolí češtinu. **Vždy gpt-image-2.**
+- ❌ Negeneruj přes difúzní modely (Nano Banana, DALL·E) když má být v obrázku text — komolí češtinu. **Vždy vestavěný imagegen Codexu (§1)**; `open-ai-api-core` ani jiné volání OpenAI API se nepoužívá.
 - ❌ Nedávej text ani klíčový obsah do **spodních ~16 %** (ořízne se).
 - ❌ Nezapomeň na `.jpg` + `.webp` odvozeniny (§2b) — bez `.jpg` je og:image 404.
 - ❌ **Necommituj `.png`.** Je to pracovní mezikrok — po kontrole na ořezu a vytvoření
