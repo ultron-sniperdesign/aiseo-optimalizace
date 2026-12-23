@@ -52,8 +52,8 @@ z předplatného ChatGPT a tak to běží od 30. 10. 2026. Seznam modelů z Open
 | Účel | Skill / nástroj | Cesta / volání |
 |---|---|---|
 | Trend & téma research | `WebSearch` (built-in) | klasický vyhledávací research |
-| Keyword research + Trends | `marketing-miner-api` | `~/.claude/skills/marketing-miner-api/` · venv i token hotové, viz A2 — **nic neinstalovat** |
-| Audit obsahu | `predat-codexu` | `~/.claude/skills/predat-codexu/scripts/codex-ukol.sh` (odkaz na `SNIPER DESIGN ULTRON/SKILLS-GDISK/predat-codexu/`) · Codex z předplatného ChatGPT, bez API klíče · příkazy v C2, C4, C5b |
+| Keyword research | `marketing-miner-api` | `python3 ~/.claude/skills/marketing-miner-api/scripts/mm.py <příkaz>` · systémový Python, klíč si skript čte sám, viz A2 — **nic neinstalovat** |
+| Audit obsahu | `predat-codexu` | `~/.claude/skills/predat-codexu/scripts/codex-ukol.sh` (odkaz na sdílený disk se skilly) · Codex z předplatného ChatGPT, bez API klíče · příkazy v C2, C4, C5b |
 | Featured / OG image | `predat-codexu` | tentýž skript · vestavěný imagegen, `--uroven low` → **do repa jde `public/og/<slug>.jpg` + `.webp`** · viz `IMAGE_GUIDE.md` |
 | Design komponenty | `docs/section-page-standard.md` | `src/components/blocks/*.astro` |
 | Publikace | viz `blogger/README.md` | `npm run build` → git → CI |
@@ -228,21 +228,24 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   | **Měření** | viditelnost v AI, návštěvnost z AI, vyhodnocení dopadu |
 
   **Seznam je nejčastější pojem celého korpusu** — český kontext má přednost před překladem globálních témat. Okruhy ber jako výchozí mapu, ne uzavřený výčet; nové jevy (nový robot, nová funkce vyhledávače, nová platforma) jsou vítané téma i když do tabulky nezapadají.
-- **A2 — Marketing Miner + Google Trends:** doplň hledanost, návrhy a **Google Trends** (rising queries = včasné signály). Detaily v `~/.claude/skills/marketing-miner-api/SKILL.md`. SERP / konkurenční obsah jen u témat, kde to dává smysl (komerční/konkurenční).
+- **A2 — Marketing Miner:** doplň hledanost, návrhy, otázky a **rostoucí slova** (včasné signály). Návod skillu: `~/.claude/skills/marketing-miner-api/SKILL.md`. SERP / konkurenční obsah jen u témat, kde to dává smysl (komerční/konkurenční).
 
-  **Prostředí je hotové — nezakládej venv a nic neinstaluj.** README skillu sice popisuje `python3 -m venv .venv`, ale to je jednorázový setup, který už proběhl. Venv má `pytrends`, `pandas`, `requests` i `python-dotenv`; token se načte sám z `.env` skillu. Ověřeno 15. 9. 2026:
+  **Prostředí je hotové — nic neinstaluj.** Skill má od 20. 12. 2026 jediný skript `mm.py` pro systémový `python3` a klíč si načte sám (soubor s klíčem neotvírej). Starý `research_enrich.py`, jeho venv i Google Trends přes `pytrends` zmizely s přesunem skillu 22. 12. 2026, Trends tedy pipeline nemá. Příkazy ověřeny 23. 12. 2026 (`--help`, `--jen-cena`):
 
   ```bash
-  ~/.claude/skills/marketing-miner-api/.venv/bin/python \
-    ~/.claude/skills/marketing-miner-api/scripts/research_enrich.py \
-    --keywords-file <složka>/keywords.csv --top 10 --enrich trends --geo CZ
+  MM="$HOME/.claude/skills/marketing-miner-api/scripts/mm.py"
+  OUT="blogger/Data Drive/data/RRRR-MM-DD_<slug>"   # surová data běhu, mimo git
+  mkdir -p "$OUT"
+  python3 "$MM" navrhy "<slovo 1>" "<slovo 2>" "<slovo 3>" --csv "$OUT/navrhy.csv"   # 3–8 výchozích slov najednou: hledanost, cena prokliku, vývoj, obtížnost
+  python3 "$MM" navrhy "<slovo>" --typ otazky --csv "$OUT/otazky.csv"       # otázky pro FAQ
+  python3 "$MM" navrhy "<slovo>" --typ rostouci --csv "$OUT/rostouci.csv"   # hledanost aspoň 2× vyšší než před rokem
+  python3 "$MM" hledanost "<slovo>" "<slovo>" --csv "$OUT/hledanost.csv"    # jen slova, která v návrzích nejsou
+  python3 "$MM" naseptavac "<slovo>"                                        # našeptávač Googlu a YouTube, zdarma
   ```
 
-  Vstup je CSV se sloupcem `keyword`. Skript si cesty doplní sám, jde spustit z libovolného adresáře. Dvě varování na startu (LibreSSL, pandas `FutureWarning`) jsou neškodná.
+  Výchozí trh je Česko. U `hledanost` posílej slova najednou v jednom příkazu (první slovo 250 kreditů, každé další 10). Nad 20 000 kreditů se skript zastaví; `--potvrdit` přidej jen se souhlasem Kamila, `--jen-cena` řekne cenu bez stažení. Surová data nikdy neukládej do složky skillu.
 
-  **⚠️ Rising queries u málo hledaných spojení lžou — filtruj je.** Google k víceslovným dotazům s nízkou hledaností přimíchává nesouvisející výrazy a tváří se, že rostou. Změřeno 15. 9. 2026 na `ai seo` (CZ): vrátilo `books, pasta, vegetables, movies, museums` — žádné s tématem nesouvisí. U `e-shop`, `shoptet`, `chatgpt`, `seo` i `ai` přitom vrací data správně. Neexistující výraz vrátí prázdno, takže **šum nepoznáš podle toho, že chybí data — poznáš ho jen podle obsahu**.
-
-  Pravidlo: **rising query, která nesdílí ani slovo se seed keywordem a není jeho známé synonymum, je šum → zahoď ji.** Když je takových víc než polovina, Trends pro to keyword nepoužívej vůbec a do `research.md` napiš, že data nebyla použitelná. Nikdy nepřebírej řádek „Souhrnně rostou" z `enrichment.md` bez téhle kontroly — skript ho skládá z nefiltrovaného výstupu.
+  **⚠️ Růst u malých čísel nic neznamená.** Z 10 na 30 hledání je +200 %, a signál to není. Rostoucí slovo ber jako včasný signál, jen když má hledanost, která něco unese; jinak do `research.md` napiš, že růst nebyl průkazný. **Prázdný výsledek není nulová poptávka** — u úzkých českých spojení Marketing Miner často nic nevrátí. Pravidlo o šumu v rising queries z Google Trends (15. 9. 2026) se týká jen starších podkladů, které Trends ještě používaly.
 - **A3 — Porovnání s webem (dvoukrokově):** k 15. 9. 2026 je v `src/content/articles/` **165 článků**, načíst je celé nejde. Postupuj takto:
   1. **Sken metadat všech článků s názvy souborů** — bez nich nepoznáš, ke kterému článku nález patří:
      ```bash
@@ -305,7 +308,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   > je nejčastější vada zděděná z plánu.
   >
   > **Když přednost vznikne**, zapíše se sem jako samostatný odstavec s datem. Po splnění se odsud **maže** — historie zůstane v `blogger/PRIORITA_<datum>.md`. (Dvě splněné přednosti z 26. 8. a 2. 9. 2026 odsud odstraněny 15. 9. 2026.)
-- **B2 — Hloubkový research tématu:** cílený `WebSearch` na vybrané téma (fakta, zdroje, co pokrývají konkurenti) + cílená analýza KW na **Marketing Miner** (přesná hledanost, long-tail, sezónnost, rising queries pro FAQ — u úzkých témat bývají prázdné, náhrady viz C1).
+- **B2 — Hloubkový research tématu:** cílený `WebSearch` na vybrané téma (fakta, zdroje, co pokrývají konkurenti) + cílená analýza KW na **Marketing Miner** (přesná hledanost, long-tail, sezónnost z měsíců v CSV, otázky a rostoucí slova pro FAQ — u úzkých témat bývají prázdné, náhrady viz C1).
   > **Navazující článek z plánu je kandidát na odkaz, ne povinný odkaz.** Než na něj
   > odkážeš, **otevři ho a přečti**. Když v něm najdeš nedoložené tvrzení, **odkaz
   > vynech** — interní odkaz je doporučení a nemá vést na text, který bys sám nenapsal.
@@ -317,7 +320,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
 - **B3 — Uložení podkladů:** `research.md` **začíná hlavičkou „Co je ověřeno a čím“ podle Z16** —
   čtyři řádky (dokumentace · rozhraní · měření · nelze ověřit), každý s odkazem a datem.
   Prázdný řádek znamená „hledal jsem a nemám“, ne „zapomněl jsem“. Zbytek: kurátorovaný
-  záznam runu ulož do `blogger/research/<slug>/research.md` (cílové KW, long-tail, highlighty z Trends, poznámky o konkurenci, zdroje) — commituje se jako stopa rozhodnutí. **Hrubé dumpy z Marketing Mineru** (kandidátní CSV, JSON) nech v `output/` skillu, do repa nedávej. Složka `blogger/research/` je mimo `src/` a `public/` → nedeployuje se.
+  záznam runu ulož do `blogger/research/<slug>/research.md` (cílové KW, long-tail, highlighty z rostoucích slov, poznámky o konkurenci, zdroje) — commituje se jako stopa rozhodnutí. **Hrubé dumpy z Marketing Mineru** (kandidátní CSV) patří do `blogger/Data Drive/data/RRRR-MM-DD_<slug>/` (viz A2), do repa ani do složky skillu je nedávej. Složka `blogger/research/` je mimo `src/` a `public/` → nedeployuje se.
 
   > **Když nástroj selže, zapiš to — nedopočítávej a nezamlčuj.** Do `research.md` patří
   > jednotný řádek: **který nástroj · kolik pokusů · jaká chyba · která tvrzení proto
@@ -326,7 +329,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   >
   > Selhání nástroje **není důvod zastavit článek**, když téma unesou jiné zdroje. Je to
   > ale důvod nepsat závěry, které se o chybějící data opíraly. **Nedostupná data nejsou
-  > nulová poptávka** — stejné pravidlo jako u prázdných rising queries v A2.
+  > nulová poptávka** — stejné pravidlo jako u prázdných výsledků v A2.
 
   > **U tvrzení o cizí platformě ulož do `research.md` přehled podmínek.** Shrnutí
   > dokumentace snadno zachytí hlavní podmínku a tiše zahodí vedlejší — a chybějící
@@ -363,15 +366,15 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   3. Sloupec C (Pokyny) u některých řádků nese starší značku `Kategorie: …` i s kontextem (např. „tutorial (+ howto schema)"). **Přednost má sloupec D**; značka v Pokynech je historická poznámka a odstraněné pole se podle ní neobnovuje (Z15).
     **Formát H2 je závazný pro celý web.** Každý H2 nese `<span class="hl">klíčový pojem</span>` **i** `<strong>pointu</strong>` a prostý text mezi tím; H3 zůstávají prostý text. Plné znění v `CLAUDE.md` § VI, vzory nahoře v `ARTICLE_TEMPLATE.md`. Stav k 16. 9. 2026: sekce a pilíř 100 %, **blog jen 142 z 1 359 H2** — u nových článků to drž od začátku, retrofit starých je jiná práce.
 
-- Tělo: `answer` (40–60 slov, sebestačná) → lead → 3–6 H2 sekcí (fakta z B2) → **FAQ** (z rising queries / „people also ask") → CTA na konkrétní produkt (tutorial/defensive → Pack nebo Free PDF; analysis/case-study → Audit). **Název a cenu produktu přečti před psaním CTA v `src/content/pages/{pack,audit,navod-zdarma}.ts`** — je to jediný zdroj pravdy. Nabídky se přejmenovávají (audit 16. 9. 2026) a opsaný název z dokumentace znamená druhé nasazení.
+- Tělo: `answer` (40–60 slov, sebestačná) → lead → 3–6 H2 sekcí (fakta z B2) → **FAQ** (z otázek a rostoucích slov / „people also ask") → CTA na konkrétní produkt (tutorial/defensive → Pack nebo Free PDF; analysis/case-study → Audit). **Název a cenu produktu přečti před psaním CTA v `src/content/pages/{pack,audit,navod-zdarma}.ts`** — je to jediný zdroj pravdy. Nabídky se přejmenovávají (audit 16. 9. 2026) a opsaný název z dokumentace znamená druhé nasazení.
 
-  **Když Trends mlčí — FAQ stojí na stupňovaném zdroji, ne na jednom.** Rising queries
-  jsou u úzkých českých témat běžně prázdné. Změřeno 17. 9. 2026: `geo optimalizace`,
-  `aeo optimalizace` i `llms txt` vrátily **0 rising queries**. Google Suggest to
-  zachrání jen někdy — `llms txt` dal 10 návrhů, `geo optimalizace` vrátil jen sám
-  sebe a `aeo optimalizace` nic. Ber první neprázdnou vrstvu:
-  1. **Rising queries** z Trends (po filtru na šum, viz A2).
-  2. **Google Suggest** (`--enrich suggest`) a „people also ask" v SERP.
+  **Když data mlčí — FAQ stojí na stupňovaném zdroji, ne na jednom.** Otázky a rostoucí
+  slova bývají u úzkých českých témat prázdné. Změřeno 17. 9. 2026 ještě na Google Trends:
+  `geo optimalizace`, `aeo optimalizace` i `llms txt` vrátily **0 rising queries** a
+  našeptávač to zachránil jen někdy — `llms txt` dal 10 návrhů, `geo optimalizace` vrátil
+  jen sám sebe a `aeo optimalizace` nic. Ber první neprázdnou vrstvu:
+  1. **Otázky a rostoucí slova** z Marketing Mineru (`navrhy --typ otazky`, `--typ rostouci`, viz A2).
+  2. **Našeptávač** Googlu a YouTube (`naseptavac`, zdarma) a „people also ask" v SERP.
   3. **FAQ konkurence** na stejné téma.
   4. **Doložené praktické problémy** — co se reálně řešilo v zakázkách, v měřeních
      nebo v předchozích článcích. Tahle vrstva nezávisí na žádném nástroji a u
@@ -381,7 +384,7 @@ Cíl: udržet `blogger/obsahovy-plan.csv` živý a najít, na čem pracovat.
   odborných spojení je to normální stav, ne signál o tématu. Nedělej z toho závěr a
   nevyhazuj kvůli tomu řádek z plánu.
 
-  **U každé otázky si poznač, odkud je** (Trends / Suggest / SERP / konkurence / praxe)
+  **U každé otázky si poznač, odkud je** (Marketing Miner / našeptávač / SERP / konkurence / praxe)
   a zapiš to do podkladů runu. Bez toho nejde poznat, jestli FAQ stojí na datech, nebo na dojmu.
   - Brand voice + zakázaný slovník dle `marketing/05-messaging-a-tonalita.md`.
   - **Vazba na aktuální rok:** kde to dává smysl, ukotvi titulek / obsah / `keywords` na aktuální rok (např. „…2026"); aktuální rok zjisti z dnešního data. Při aktualizaci staršího článku bumpni rok i `updated:`.

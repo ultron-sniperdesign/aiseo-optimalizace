@@ -49,7 +49,7 @@
 > se nepoužívá, rozhodnutí uživatele. Preambule, kompozice a pojistky z §5 platí beze změny. Starý příkaz
 > přes `open-ai-api-core` (`image.py`, `gpt-image-2`) je odsud od 22. 12. 2026 pryč.
 
-- **Skill:** `predat-codexu` (`~/.claude/skills/predat-codexu/scripts/codex-ukol.sh`, odkaz na `SNIPER DESIGN ULTRON/SKILLS-GDISK/predat-codexu/`).
+- **Skill:** `predat-codexu` (`~/.claude/skills/predat-codexu/scripts/codex-ukol.sh`, odkaz na sdílený disk se skilly).
 - **Generátor:** vestavěný imagegen Codexu z předplatného ChatGPT, bez API klíče. Obrázky se počítají do limitu předplatného 3–5× rychleji; dávku nad ~10 obrázků nejdřív odsouhlas.
 - **Text v obrázku:** Codex v něm často chybuje — každý obrázek otevři a diakritiku zkontroluj, opravu pošli do stejného vlákna přes `--navazat`.
 
