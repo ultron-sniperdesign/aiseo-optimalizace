@@ -13,7 +13,7 @@
 ## Model / nástroj
 
 - **gpt-image-2** (OpenAI) — POTVRZENO z C2PA metadat (`gpt-image version 2.0`, `OpenAI Media Service API`, `trainedAlgorithmicMedia`) v base i concept souborech.
-- **Od 20. 12. 2026 přes Codex** (skill `predat-codexu`, vestavěný imagegen, `--uroven low`), rozhodnutí Kamila. OpenAI API (`open-ai-api-core`, `scripts/image.py`) se nepoužívá. Mechanika (příkaz, rozměry, shell gotchas) = `blogger/IMAGE_GUIDE.md`.
+- **Od 20. 12. 2026 přes Codex** (skill `predat-codexu`, vestavěný imagegen, `--uroven low`), rozhodnutí Kamila. OpenAI API se nepoužívá. Mechanika (příkaz, rozměry, shell gotchas) = `blogger/IMAGE_GUIDE.md`.
 - **NE** difúzní modely (Nano Banana/DALL·E) — komolí text.
 
 ## Rozměr
