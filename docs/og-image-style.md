@@ -13,7 +13,7 @@
 ## Model / nástroj
 
 - **gpt-image-2** (OpenAI) — POTVRZENO z C2PA metadat (`gpt-image version 2.0`, `OpenAI Media Service API`, `trainedAlgorithmicMedia`) v base i concept souborech.
-- Přes skill `open-ai-api-core` (`scripts/image.py`). Mechanika (příkaz, rozměry, shell gotchas) = `blogger/IMAGE_GUIDE.md`.
+- **Od 20. 12. 2026 přes Codex** (skill `predat-codexu`, vestavěný imagegen, `--uroven low`), rozhodnutí Kamila. OpenAI API (`open-ai-api-core`, `scripts/image.py`) se nepoužívá. Mechanika (příkaz, rozměry, shell gotchas) = `blogger/IMAGE_GUIDE.md`.
 - **NE** difúzní modely (Nano Banana/DALL·E) — komolí text.
 
 ## Rozměr
@@ -71,7 +71,7 @@ Generuje se 1536×1024 PNG (gpt-image-2 neumí menší landscape), ale do
   na 1.91:1 by ořízl wordmark/nadpis. Platformy 3:2 přijímají (náhled si ořežou samy).
 - **Konverze:** `node scripts/og-publish.mjs` (PNG → JPG+WebP), s `--delete` smaže
   zdrojové PNG. Idempotentní; přeskakuje `hero-*.png` (ne-OG assety).
-- **Workflow nového obrázku:** gpt-image-2 → PNG do `public/og/` → `node
+- **Workflow nového obrázku:** Codex (`predat-codexu`) → PNG do `public/og/` → `node
   scripts/og-publish.mjs --delete` → commit jen `.jpg`+`.webp`.
 - Šablony referencují `.jpg` (og:image, JSON-LD image, fallback `<img>`);
   `og:image:width/height` v BaseLayout = 1200×800.
@@ -80,6 +80,6 @@ Generuje se 1536×1024 PNG (gpt-image-2 neumí menší landscape), ale do
 ## Per-mutace (FORK-OWNED)
 
 - OG/featured (`public/og/*`) jsou v MUTATIONS.md pod „co fork překládá/regeneruje".
-- **Admin OG pro mutace NEgeneruje.** Fork si je vyrobí sám: gpt-image-2 + light-editorial
+- **Admin OG pro mutace NEgeneruje.** Fork si je vyrobí sám: Codex (`predat-codexu`) + light-editorial
   styl + text svého trhu (EN: wordmark „seoforai.net", „AI SEO" terminologie místo CZ).
 - Sdílený je jen **styl** (tento dokument) — text per-fork.
