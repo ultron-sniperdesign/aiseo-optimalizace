@@ -1,0 +1,169 @@
+---
+title: "Test viditelnosti v Seznam AI: co lze ověřit ručně"
+seoTitle: "Test viditelnosti v Seznam AI a podmínky použití"
+description: "Zjistěte, jaké použití Seznam AI dovoluje, jak rozložit ruční zkoušku podle limitů a jak odlišit zmínku od odkazu ve zdrojích."
+answer: "Test viditelnosti v Seznam AI je opakovaná kontrola zmínek o značce a odkazů na sledovaný web. Podmínky veřejné služby vymezují osobní nekomerční použití. Pro osobní zkoušku pokládejte stejné dotazy v nových konverzacích a zapisujte oba výsledky zvlášť. Pro firemní měření si ověřte, zda Seznam nabízí přístup pro tento účel."
+slug: "test-viditelnosti-seznam-ai"
+category: "tutorial"
+variant: "rich"
+tags:
+  - "mereni"
+  - "ai-platformy"
+published: "2026-12-24"
+updated: "2026-12-24"
+keywords:
+  - "test viditelnosti v Seznam AI"
+  - "měření AI viditelnosti"
+  - "limity dotazů Seznam AI"
+  - "zdroje v Seznam AI"
+  - "ruční test AI viditelnosti"
+faq:
+  - q: "Mohu veřejný Seznam AI použít pro firemní audit viditelnosti?"
+    a: "Podmínky veřejného Seznam AI Asistenta v bodě 2.2 vymezují službu a její výstupy pro osobní nekomerční použití. Pro firemní audit si ověřte, zda poskytovatel pro tento účel nabízí odpovídající přístup. Veřejná nápověda popisuje limity dotazů odděleně od podmínek účelu."
+  - q: "Potřebuji k testu v Seznam AI účet?"
+    a: "Přihlaste se, pokud vás k tomu Seznam AI při spuštění vyzve. Stránka s limity uvádí i použití bez účtu, proto si dostupnost ověřte v rozhraní, ve kterém budete zkoušku dělat. Oba stavy přihlášení vyhodnocujte odděleně."
+  - q: "Kolik dotazů můžu v Seznam AI položit?"
+    a: "Přehled limitů k 24. prosinci 2026 uvádí 60 dotazů denně a 200 týdně pro běžný přihlášený i nepřihlášený režim. U služby Seznam bez reklam uvádí 300 denně a 800 týdně. K počtu plánovaných pokusů přičtěte dotazy z běžného používání."
+  - q: "Znamená odkaz ve zdrojích, že Seznam AI použil můj text?"
+    a: "V běžné konverzaci zahrnuje panel zdrojů podklady dostupné modelu, včetně odkazované stránky. Seznam neoznačuje, které podklady se do konkrétní odpovědi skutečně promítly. Zaznamenejte adresu zdroje a zmínku o značce hledejte zvlášť v textu odpovědi."
+  - q: "Jak zapsat pokus, když se odpověď nezobrazí?"
+    a: "Zapište stav bez odpovědi a důvod, pokud ho znáte, například informaci o vyčerpaném limitu. Tento pokus se nepočítá mezi vyhodnocené odpovědi. Pokud máte odpověď a chybí seznam zdrojů, vyhodnoťte zmínku a zdroje označte jako nelze posoudit."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#sa-schedule .va-storyline { align-self: center; }
+#sa-schedule .va-storyline h3 { margin: 0; }
+#sa-schedule .sa-budget-source { grid-column: 1 / -1; margin: 0; font-size: .88rem; }
+#sa-schedule .sa-budget-source a { color: var(--color-seo-soft); }
+#sa-example table { margin-block: .7rem .55rem; }
+#sa-schedule .va-storyline p { margin: .55rem 0 0; font-size: .92rem; }
+#sa-schedule .sa-budget-list { margin: .25rem 0 0; display: grid; gap: .65rem; }
+.sa-budget-list div { min-width: 0; }
+.sa-budget-list dt { font-size: .92rem; }
+.sa-budget-list dd { margin: .15rem 0 0; font-weight: 650; }
+.sa-budget-list meter { display: block; inline-size: -moz-available; inline-size: stretch; height: .85rem; margin-top: .15rem; }
+.sa-budget-list meter::-webkit-meter-bar { background: var(--color-ink); border: 0; border-radius: .5rem; }
+.sa-budget-list meter::-webkit-meter-optimum-value { background: var(--color-geo-tint); }
+.sa-budget-list meter::-moz-meter-bar { background: var(--color-geo-tint); }
+#sa-grid,#sa-example { min-width: 0; }
+.sa-result-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; margin: .7rem 0 0; }
+.sa-result-grid div { padding: .5rem; background: var(--color-paper); border-radius: .45rem; }
+.sa-result-grid div:first-child { background: var(--color-geo-tint); }
+.sa-result-grid dt { font-size: .82rem; line-height: 1.3; }
+.sa-result-grid dd { margin: .25rem 0 0; font-size: .9rem; font-weight: 650; line-height: 1.3; }
+.sa-sample { inline-size: -moz-available; inline-size: stretch; table-layout: fixed; border-collapse: collapse; font-size: .86rem; }
+.sa-sample th,.sa-sample td { padding: .42rem .25rem; text-align: left; vertical-align: middle; box-shadow: inset 0 -1px var(--color-rule); line-height: 1.3; }
+.sa-sample thead th { color: var(--color-ink-muted); font-weight: 550; }
+.sa-sample tfoot th,.sa-sample tfoot td { font-weight: 650; box-shadow: none; }
+.sa-sample td[data-mark="ano"] { color: var(--color-geo); font-weight: 650; }
+#sa-record summary { cursor: pointer; }
+#sa-record code { overflow-wrap: anywhere; }
+`}</style>
+
+Odpověď může obsahovat název značky, zatímco panel zdrojů uvádí jiné weby. Ruční zkouška níže ukazuje, jak tyto dva údaje číst a počítat. Příklady jsou modelové.
+
+<div class="va-origin"></div>
+
+## Jak rozložit <span class="hl">test v Seznam AI</span> do <strong>denního a týdenního limitu</strong>?
+
+<div class="va-story">
+
+Bod 2.2 podmínek veřejného Seznam AI Asistenta vymezuje službu a její výstupy pro **osobní nekomerční použití**. Podmínky zakazují automatizovaný sběr dat a obcházení limitů. Pro firemní nebo klientský audit si nejdřív ověřte, zda Seznam pro tento účel nabízí odpovídající přístup. Sadu dotazů a způsob záznamu si můžete připravit na modelu. [Podmínky užívání Seznam AI Asistenta](https://o-seznam.cz/napoveda/seznam-ai/podminky-pro-pouzivani-seznam-ai/)
+
+<div id="sa-schedule" class="va-band">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="sa-budget-title">30 dotazů denně ve třech dnech</h3>
+  <p>Model pro běžný účet. Jednou denně projděte celou sadu. Každý pruh ukazuje využitou část vlastního limitu.</p>
+</div>
+<dl class="sa-budget-list">
+  <div><dt>Podíl z denního limitu</dt><dd>30 z 60 dotazů<meter min={0} max={60} value={30} aria-label="Denní limit využitý testem" /></dd></div>
+  <div><dt>Podíl z týdenního limitu</dt><dd>90 z 200 dotazů<meter min={0} max={200} value={90} aria-label="Týdenní limit využitý testem" /></dd></div>
+</dl>
+<p class="sa-budget-source"><a href="https://o-seznam.cz/napoveda/seznam-ai/limity-pro-konverzace/">Limity Seznamu k 24. prosinci 2026</a></p>
+</div>
+</div>
+
+Tři kola v jediném dni by potřebovala 90 dotazů a překročila denní limit běžného účtu. V modelu patří všechny tři dny do jednoho kalendářního týdne. Do rozpočtu započtěte i běžné dotazování mimo zkoušku.
+
+V [nejčastějších dotazech](https://o-seznam.cz/napoveda/seznam-ai/nejcastejsi-dotazy/) Seznam uvádí pro uživatele bez služby Seznam bez reklam 100 dotazů týdně. Pro aktuální výši tam odkazuje na přehled limitů, z něhož vychází tento plán.
+
+Před osobní zkouškou si ověřte dostupný režim na [seznam.ai](https://seznam.ai/). Návod k používání uvádí přihlášení, přehled limitů počítá i s nepřihlášenými uživateli. Pokud se musíte během série přihlásit, začněte novou sérii nebo oba režimy vyhodnoťte zvlášť. V záznamu uveďte i rozhraní, třeba přímý vstup nebo přechod z Vyhledávání Seznamu. [Používání Seznam AI](https://o-seznam.cz/napoveda/seznam-ai/pouzivani-seznam-ai/) · [Limity pro konverzace](https://o-seznam.cz/napoveda/seznam-ai/limity-pro-konverzace/)
+
+Pro první zkoušku může stačit menší sada. Vyberte třeba otázky, které byste jako zákazník položili o jedné kategorii produktů. Zvlášť vyhodnocujte dotazy s názvem značky a obecné dotazy, v nichž se značka může objevit samostatně.
+
+Stránka s limity uvádí pro nepřihlášený režim nejvýše dva dotazy v jedné konverzaci. Pro přihlášený režim a Seznam bez reklam uvádí deset. Při testu začněte pro každý pokus novou konverzaci, protože navazující otázky přebírají kontext. Předchozí konverzace můžou ovlivnit personalizaci i při stejném účtu. [Kontext konverzace](https://o-seznam.cz/napoveda/seznam-ai/jak-seznam-ai-funguje/) · [Personalizace](https://o-seznam.cz/napoveda/seznam-ai/personalizace-v-seznam-ai/)
+
+</div>
+
+<div class="va-origin"></div>
+
+## Jak v <span class="hl">odpovědi Seznam AI</span> <strong>odlišit zmínku od zdroje</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="sa-grid" class="va-calendar">
+  <figcaption>Čtyři možné výsledky jednoho pokusu</figcaption>
+  <dl class="sa-result-grid">
+    <div><dt>Zmínka ano · web ve zdrojích ano</dt><dd>Zmínka i odkaz</dd></div>
+    <div><dt>Zmínka ano · web ve zdrojích ne</dt><dd>Jen zmínka</dd></div>
+    <div><dt>Zmínka ne · web ve zdrojích ano</dt><dd>Jen odkaz na web</dd></div>
+    <div><dt>Zmínka ne · web ve zdrojích ne</dt><dd>Ani zmínka, ani odkaz</dd></div>
+  </dl>
+  <p class="va-source">Pro odpověď s dostupným seznamem zdrojů.</p>
+</figure>
+<div>
+
+**Zmínku** hledejte v textu odpovědi. Zapište, jak Seznam AI značku pojmenoval a jaké tvrzení s ní spojil. Pokud jde o nejasnou shodu, uschovejte krátký úryvek pro ruční kontrolu.
+
+U odpovědi otevřete seznam **zdrojů** a hledejte odkazy na předem určenou doménu. Pokud sledujete jen jednu stránku, zapište si předem její adresu. Odkaz na profil značky na jiné službě evidujte zvlášť. V běžné konverzaci jsou ve výpisu podklady dostupné modelu. Výpis sám neříká, který z nich model skutečně využil. [Jak Seznam AI uvádí zdroje](https://o-seznam.cz/napoveda/seznam-ai/jak-seznam-ai-funguje/)
+
+U zdrojů označte **ne**, když jste seznam mohli zkontrolovat a odkaz v něm chybí. Pokud se seznam nezobrazí, u zdrojů uveďte **nelze posoudit** a vyhodnoťte jen zmínku. Pokud chybí celá odpověď, zapište **bez odpovědi** a důvod, pokud ho znáte.
+
+</div>
+</div>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">zapsat výsledky</span> a <strong>porovnat další sérii</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="sa-example" class="va-calendar">
+  <figcaption id="sa-example-title">Stejný dotaz ve třech dnech</figcaption>
+  <p class="va-source">Modelový příklad. Všechny tři odpovědi mají dostupné zdroje.</p>
+  <table class="sa-sample" aria-labelledby="sa-example-title">
+    <thead><tr><th scope="col">Den</th><th scope="col">Zmínka</th><th scope="col">Web ve zdrojích</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Pondělí</th><td>Ne</td><td data-mark="ano">Ano</td></tr>
+      <tr><th scope="row">Středa</th><td data-mark="ano">Ano</td><td>Ne</td></tr>
+      <tr><th scope="row">Pátek</th><td>Ne</td><td data-mark="ano">Ano</td></tr>
+    </tbody>
+    <tfoot><tr><th scope="row">Celkem</th><td>1 ze 3</td><td>2 ze 3</td></tr></tfoot>
+  </table>
+  <p class="va-source">Kdyby v pátek chyběl seznam zdrojů, vyšla by 1 zmínka ze 3 odpovědí a 1 odpověď s odkazem ze 2 s dostupnými zdroji.</p>
+</figure>
+<Stepper steps={[
+  {title:"Předem určete podmínky zkoušky",desc:"Připravte přesné znění českých otázek a zapište sledovaný web. Pro sérii držte stejné rozhraní, stav přihlášení a případně stejný účet."},
+  {title:"Jeden pokus patří na jeden řádek",desc:"Zapište datum a čas, otázku, rozhraní a stav přihlášení. Přidejte samostatné výsledky pro zmínku a web ve zdrojích a uložte adresu nalezeného zdroje."},
+  {title:"Spočítejte dva podíly",desc:"Počet odpovědí se zmínkou vydělte počtem dostupných odpovědí. Počet odpovědí s odkazem na sledovaný web vydělte počtem odpovědí s dostupným seznamem zdrojů. Uveďte i počet pokusů, které jste nemohli vyhodnotit."}
+]} />
+</div>
+
+<details id="sa-record">
+  <summary>Hlavička pro záznam zkoušky</summary>
+  <p><code>Dotaz | Datum a čas | Rozhraní | Stav přihlášení | Označení účtu | Stav pokusu | Zmínka | Web ve zdrojích | Adresa zdroje | Poznámka</code></p>
+  <p>Účet si pro porovnání označte třeba písmenem A. Do záznamu nepotřebujete jeho e-mail ani přihlašovací údaje. Snímek obrazovky použijte jako doplněk, když je potřeba zkontrolovat sporné tvrzení nebo dvojznačný název.</p>
+</details>
+
+Pokud pro některý podíl nemáte žádnou hodnotitelnou odpověď, zapište u něj **nelze vyhodnotit**.
+
+Při opakování zachovejte znění dotazů, rozhraní, stav přihlášení a případně stejný účet. U obou podílů uveďte počty hodnotitelných odpovědí. Výsledek popisuje konkrétní sadu a podmínky zkoušky.
+
+Při přípravě vlastních stránek můžete využít [AI SEO Wireframe Pack](/pack/). Obsahuje návrhy, jak na webu uspořádat odpovědi, důležité údaje a odkazy.
+
+</div>
