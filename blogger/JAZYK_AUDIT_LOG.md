@@ -2208,3 +2208,9 @@ C3 zaznamenal 11 nálezů. Úpravy odlišily kliknutí od zaznamenaných relací
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 186 slovech a ve finální verzi při 1 435 slovech. V pracovním návrhu označil tři řádky CSS, které už ve verzi k auditu měly jiné vlastnosti. Slovník se nemění.
 
 C3 zaznamenal 14 nálezů. Rozvrh zpřesnil počet dotazů za den a měřítko obou pruhů. Záznam nyní rozlišuje sledovanou doménu, nedostupné zdroje, chybějící odpověď a dva podíly. C5 doplnil modelový dopočet, podmíněnou formulaci o firemním přístupu a upřesnění údaje v FAQ Seznamu. Podklady jsou v `research/test-viditelnosti-seznam-ai/audit-jazyk.md`, `audit-final-samostatne.md` a `vyporadani.md`.
+
+## 2026-12-25 — podil-chatgpt-na-ai-navstevnosti
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 227 slovech a ve finální verzi při 1 314 slovech. V pracovním návrhu zachytil tři technické shody ve stylech (`max-content` a `baseline`) a označení „Přehledy od AI“. Před auditem se upravila sazba a sjednotil název na „Přehled od AI“. Slovník se nemění.
+
+C3 zaznamenal 11 nálezů. Úpravy zpřesnily čtení tří veřejných vzorků, stejný čitatel v přepínači i ověření nového prokliku v GA4. C5 doplnil časový kontext DataDome, výběr celkového základu bez omezení na kanál a vykázání relací neurčeného typu mimo neplacený podíl. Podklady jsou v `research/podil-chatgpt-na-ai-navstevnosti/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.

@@ -1,0 +1,159 @@
+---
+title: "Proč se liší podíl ChatGPT na návštěvnosti z AI?"
+seoTitle: "Podíl ChatGPT na návštěvnosti z AI a měření v GA4"
+description: "Proč se liší podíly ChatGPT ve statistikách příchodů a objednávek z AI? Spočítejte podíl mezi relacemi od AI asistentů i na celém webu v GA4."
+answer: "Podíl ChatGPT na návštěvnosti z AI říká, jaká část rozpoznaných příchodů od AI asistentů připadá na ChatGPT. Záleží na vzorku webů, období a tom, podle čeho nástroj pozná zdroj. Ve vlastním GA4 porovnejte relace z ChatGPT s relacemi od rozpoznaných AI asistentů a zvlášť se všemi zaznamenanými relacemi webu."
+slug: "podil-chatgpt-na-ai-navstevnosti"
+category: "analysis"
+variant: "rich"
+tags:
+  - "mereni"
+  - "ai-platformy"
+  - "eshopy"
+published: "2026-12-25"
+updated: "2026-12-25"
+keywords:
+  - "podíl ChatGPT na návštěvnosti z AI"
+  - "návštěvnost z AI"
+  - "návštěvnost z ChatGPT"
+  - "ChatGPT v GA4"
+  - "zdroj relace ChatGPT"
+faq:
+  - q: "Předstihl Gemini ChatGPT v českém přehledu Statcounteru?"
+    a: "Statcounter v listopadu 2026 v českém přehledu zaznamenal vyšší podíl u Gemini než u ChatGPT. Provozovatel popsal výpadek předávání údaje o zdroji u části odkazů z ChatGPT. Z tohoto pořadí tedy nelze určit, který asistent skutečně přivedl víc lidí na všechny české weby."
+  - q: "Je 95,3 % podíl ChatGPT na všech návštěvách e-shopů?"
+    a: "DataDome tím označuje podíl ChatGPT mezi relacemi od AI asistentů ve své síti maloobchodních webů okolo Black Friday 2026. Pro výpočet podílu na všech návštěvách potřebujete počet relací z ChatGPT i celkový počet relací ze stejných webů a období."
+  - q: "Jak může GA4 rozpoznat ChatGPT bez údaje o odkazující stránce?"
+    a: "Pokud cílová adresa obsahuje utm_source=chatgpt.com a GA4 jej zachytí, může podle něj přiřadit relaci k ChatGPT. Nástroj, který vyhodnocuje pouze údaj o odkazující stránce, při jeho absenci takový příchod nerozpozná. Při srovnání ověřte shodné období a jednotku."
+  - q: "Mám k návštěvám z ChatGPT přičíst nárůst přímé návštěvnosti?"
+    a: "Přímá návštěvnost může zahrnovat různé příchody bez čitelného zdroje, třeba ruční zadání adresy nebo odkazy z dokumentů. Samotný nárůst přímé návštěvnosti neurčuje její původ. V přehledu uveďte rozpoznané relace z ChatGPT a změnu přímé návštěvnosti popište zvlášť."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#cg-samples .va-storyline { align-self: center; }
+#cg-samples .va-storyline h3 { margin: 0; }
+#cg-samples .va-storyline p { margin: .45rem 0 0; font-size: .9rem; }
+.cg-observations { display: grid; gap: .45rem; margin: 0; }
+.cg-observations > div { display: flex; gap: .5rem; align-items: start; padding: .5rem .65rem; background: var(--color-ink); border-radius: .5rem; }
+.cg-observations dt { flex: 1; font-weight: 630; font-size: .9rem; }
+.cg-observations dt a { color: var(--color-seo-soft); }
+.cg-observations small { display: block; font-size: .79rem; font-weight: 430; line-height: 1.3; }
+.cg-observations dd { margin: 0; color: var(--color-geo-tint); font-size: 1.12rem; font-weight: 690; white-space: nowrap; }
+#cg-model .va-plot { margin-top: .65rem; color: var(--color-ink); }
+#cg-model .va-plot label { padding: .35rem; text-align: center; color: var(--color-ink); background: var(--color-paper); }
+#cg-model .va-plot input:checked + label { color: var(--color-paper); background: var(--color-seo); border-color: var(--color-seo); }
+#cg-model .va-plot figure { margin: .6rem 0 0; padding: .65rem; background: var(--color-paper); border-radius: .5rem; }
+.cg-result { display: flex; align-items: center; gap: .65rem; }
+.cg-result strong { color: var(--color-seo); font-size: 1.45rem; white-space: nowrap; }
+.cg-result span { font-size: .88rem; }
+.cg-scale { display: block; inline-size: -moz-available; inline-size: stretch; height: .85rem; margin-top: .35rem; }
+.cg-scale::-webkit-meter-bar { background: var(--color-rule-strong); border: 0; border-radius: .45rem; }
+.cg-scale::-webkit-meter-optimum-value { background: var(--color-seo); }
+.cg-scale::-moz-meter-bar { background: var(--color-seo); }
+#cg-model .va-source { margin-top: .65rem; }
+.cg-paths { display: grid; gap: .4rem; margin: .65rem 0; }
+.cg-paths > div { display: grid; gap: .15rem; padding: .52rem .6rem; background: var(--color-paper); border-radius: .44rem; }
+.cg-paths dt { font-size: .86rem; font-weight: 630; overflow-wrap: anywhere; }
+.cg-paths dd { margin: 0; font-size: .85rem; line-height: 1.4; }
+.cg-paths > div:last-child { background: var(--color-aeo-tint); }
+`}</style>
+
+Český přehled Statcounteru sleduje zaznamenané příchody od AI chatbotů. DataDome a Triple Whale pracují s maloobchodními daty okolo Black Friday. Při čtení jejich podílů záleží na tom, zda počítají příchody, relace nebo objednávky.
+
+<div class="va-origin"></div>
+
+## Jak se liší <span class="hl">Statcounter</span> od <strong>měření kolem Black Friday</strong>?
+
+<div class="va-story">
+
+<figure id="cg-samples" class="va-band" aria-labelledby="cg-samples-title">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="cg-samples-title">ChatGPT ve třech měřeních</h3>
+  <p>Listopad 2026. Zdroje se liší vzorkem, obdobím nebo jednotkou.</p>
+</div>
+<dl class="cg-observations">
+  <div><dt><a href="https://gs.statcounter.com/ai-chatbot-market-share/all/czech-republic/">Statcounter · Česko, listopad</a><small>Z příchodů od AI chatbotů rozpoznaných podle odkazující stránky</small></dt><dd>9,79 %</dd></div>
+  <div><dt><a href="https://datadome.co/threat-research/ai-agents-outpaced-humans-during-black-friday-2026/">DataDome · okolo Black Friday</a><small>Z relací od AI asistentů ve vzorku maloobchodu</small></dt><dd>95,3 %</dd></div>
+  <div><dt><a href="https://triplewhale.com/blog/agentic-commerce-black-friday-2026">Triple Whale · 27.–30. listopadu</a><small>Z objednávek po neplaceném kliknutí z AI</small></dt><dd>97,8 %</dd></div>
+</dl>
+</div>
+</figure>
+
+České číslo Statcounteru zahrnuje jen příchody, u kterých jeho měření dokázalo rozpoznat asistenta. Pro [Neowin](https://www.neowin.net/reports/statcounter-explains-why-youre-seeing-less-chatgpt-traffic-in-your-web-analytics/) Statcounter vysvětlil, že se při přiřazení spoléhal na údaj o odkazující stránce, takzvaný referrer. Podle Statcounteru od října u mnoha prokliků z ChatGPT chyběl údaj o odkazující stránce. Statcounter tak tyto příchody nemusel přiřadit k ChatGPT. Z podílů samotných nelze zjistit, kolik takových příchodů bylo. [Český listopadový snímek Statcounteru](https://statcounter.com/gs_snapshots/ai_chatbot-11-2026-desktop_mobile_tablet_console-CZ.png)
+
+Zpráva DataDome vychází z provozu maloobchodních webů v jeho síti od 22. do 30. listopadu. Podíl 95,3 % uvádí u relací přivedených asistenty v části o Black Friday. Přesné časové okno tohoto podílu ani pravidlo přiřazení zdroje samostatně nepopisuje. Triple Whale počítá objednávky po neplaceném prokliku z asistenta. Placené prokliky vyhodnocuje zvlášť. Čísla proto mají různé vzorky i metriky.
+
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">jmenovatel</span> změní <strong>podíl stejných relací</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="cg-model" class="va-calendar">
+  <figcaption>36 relací připsaných ChatGPT</figcaption>
+  <fieldset class="va-plot">
+    <legend class="sr-only">Z čeho počítat podíl ChatGPT?</legend>
+    <input id="cg-ai" name="cg-population" type="radio" aria-controls="cg-ai-result" checked />
+    <label for="cg-ai">Rozpoznané zdroje AI</label>
+    <input id="cg-all" name="cg-population" type="radio" aria-controls="cg-all-result" />
+    <label for="cg-all">Všechny relace</label>
+    <figure id="cg-ai-result">
+      <div class="cg-result"><strong>90 %</strong><span>36 ze 40 rozpoznaných relací od AI asistentů</span></div>
+      <meter class="cg-scale" min={0} max={40} value={36} aria-label="Podíl ChatGPT mezi rozpoznanými relacemi od AI asistentů" />
+    </figure>
+    <figure id="cg-all-result">
+      <div class="cg-result"><strong>0,36 %</strong><span>36 z 10 000 zaznamenaných relací webu</span></div>
+      <meter class="cg-scale" min={0} max={10000} value={36} aria-label="Podíl ChatGPT mezi všemi relacemi" />
+    </figure>
+  </fieldset>
+  <p class="va-source">Modelový příklad jednoho webu. Pruh ukazuje podíl z vybraného součtu.</p>
+</figure>
+<div>
+
+Přepnutím se mění jen skupina, vůči níž 36 relací porovnáváte. Podíl **z relací od AI asistentů** říká, jakou část rozpoznané návštěvnosti z AI tvoří ChatGPT. Podíl **ze všech relací webu** ukazuje, jak velký je tento zdroj ve srovnání s ostatní návštěvností.
+
+V modelu je to 36 ze 40 relací od rozpoznaných AI asistentů (90 %) a 36 z 10 000 zaznamenaných relací celkem (0,36 %). V přehledu ponechte u obou hodnot jejich základ výpočtu.
+
+</div>
+</div>
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">v GA4</span> <strong>omezit chyby při výpočtu</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="cg-signals" class="va-calendar">
+  <figcaption>Co při příchodu vidí analytika</figcaption>
+  <dl class="cg-paths">
+    <div><dt>Odkazující web je chatgpt.com</dt><dd>Analytika může rozpoznat zdroj z předaného referreru.</dd></div>
+    <div><dt>Cílová adresa nese utm_source=chatgpt.com</dt><dd>GA4 může přečíst zdroj z adresy, pokud jej měření zachytí.</dd></div>
+    <div><dt>Chybí oba údaje</dt><dd>Podle těchto signálů příchod k ChatGPT nepřiřadíte.</dd></div>
+  </dl>
+  <p class="va-source"><a href="https://support.google.com/analytics/answer/11242841?hl=cs">Zdroje návštěvnosti v GA4</a></p>
+</figure>
+<Stepper steps={[
+  {title:"Začněte u relací",desc:"V Akvizici návštěvnosti vyberte období, dimenzi Zdroj relace a metriku Relace. Pro rozlišení kampaní použijte i médium nebo kampaň relace."},
+  {title:"Sjednoťte pravidlo pro asistenty",desc:"Zapište si hodnoty zdroje, které zahrnujete. Zkontrolujte chatgpt.com i mimo výchozí kanál AI asistent. Pokud lze určit typ příchodu, odlište placené a neplacené relace."},
+  {title:"Spočítejte dva podíly",desc:"Ve stejném období vydělte počet relací z ChatGPT nejdřív počtem relací od všech zahrnutých asistentů a pak celkovým počtem relací webu. Oba výsledky vynásobte stem."}
+]} />
+</div>
+
+Výchozí kanál **AI asistent** má vlastní pravidla a nezahrnuje Přehled od AI ani režim AI ve Vyhledávání Google.
+
+Pro oba podíly použijte týž web, období a stejné výchozí filtry, například zemi. Nejdřív si poznamenejte celkový počet relací bez omezení na kanál, zdroj, médium nebo kampaň. Dílčí součty pak vyberte podle zdrojů a typu příchodu.
+
+Pro neplacený podíl zahrňte do obou součtů návštěvnosti z AI jen relace, které dokážete označit za neplacené. Samotný zdroj chatgpt.com neurčuje typ příchodu. Případy s neznámým typem vykazujte zvlášť. Ve výpočtu podílu na celém webu použijte stejný počet relací z ChatGPT a jako jmenovatel vezměte všechny relace webu v daném řezu. Při nulovém jmenovateli podíl nepočítejte. [Akvizice návštěvnosti](https://support.google.com/analytics/answer/12923437?hl=cs) · [Výchozí skupina kanálů](https://support.google.com/analytics/answer/9756891?hl=cs)
+
+Pokud se u vás počet relací z ChatGPT náhle změní, porovnejte stejnou sadu zařízení a typů vstupních stránek ze srovnatelných období. Zkušební proklik proveďte v nové měřené relaci a ověřte, zda parametr `utm_source` zůstane v adrese i po přesměrování. Proklik uprostřed relace její zdroj v přehledu Akvizice návštěvnosti nepřepíše. Přímou návštěvnost sledujte zvlášť, protože obsahuje více možných původů. [Parametry kampaní](https://support.google.com/analytics/answer/10917952?hl=cs) · [Přímá návštěvnost v GA4](https://support.google.com/analytics/answer/15258820?hl=en)
+
+Až budete vědět, které vstupní stránky návštěvníci používají, můžete jejich obsah a dostupnost posoudit v [Auditu AI viditelnosti](/audit/).
+
+</div>
