@@ -1,0 +1,37 @@
+# Co je ověřeno a čím
+
+26. 12. 2026 · aiseo-blogger / OpenAI Codex
+
+| Druh dokladu | Ověření | Meze |
+|---|---|---|
+| Dokumentace / nápověda | Česká i anglická nápověda GA4 k výchozím a vlastním kanálům, sběru kampaní, Akvizici návštěvnosti a době zpracování. Česká nápověda Heureky k feedu, statistikám a měření konverzí. Aktuální popis automatického značení Skliku. | Klasifikace je odvozena z publikovaných pravidel a konkrétních hodnot, ne z měření modelových relací v účtu. |
+| Veřejný soubor Googlu | [GA4 Source Categories](https://storage.googleapis.com/support-kms-prod/qn1xhBu8MVcZPIZ2WZMNdI40FtZXFPGYxj2K), odkaz přímo z nápovědy GA4. Textová extrakce všech 27 stran a samostatná kontrola ve webovém nástroji. `seznam` a `seznam.cz` jsou ve vyhledávací kategorii, `ebay.com` v nákupní. Řetězce heureka, zbozi a srovname nemají shodu. | Jde o jeden datovaný snímek veřejného seznamu. |
+| Rozhraní | Žádná kontrola v přihlášeném účtu GA4, Sklik nebo Heureka. | Cesta a dimenze jsou podle nápovědy. |
+| Měření | Marketing Miner pro Česko 26. 12. 2026. Jediný návrh byl nesouvisející „srovnávací metoda měření odporů“ a žádná otázka na zvolené téma. Dvě dávky, 750 + 250 kreditů. | Žádná čísla o hledanosti tématu ani návštěvnosti konkrétního webu. |
+| Google Trends | Česko, pět let, 26. 12. 2026. Ani jeden ze tří dotazů nevrátil časovou řadu či rostoucí dotazy. Pouze obecné „utm parametry“ má relativní regionální rozpad. Dva první pokusy skončily chybějícím spustitelným souborem. Třetí prošel s archivním skriptem, systémovým Pythonem 3.9 a existujícími balíčky. | Bez použitelné informace o sezónnosti a růstu tématu. Absence hodnoty není nulová poptávka. |
+
+## Výběr a překryv
+
+- Řádek 290 má termín po 1. 1. 2027, 291 čeká na zpřístupnění SeLLMa a Search API pro firmy podle [oznámení Seznamu](https://blog.seznam.cz/2026/11/seznam-meetup-2026-vlastni-modely-platici-agenti-a-trojske-kone-v-open-weight-modelech/) a 293 na oznámení skutečného ovládání jednotlivých stránek nebo termín. [Nápověda Googlu](https://support.google.com/webmasters/answer/16908024?hl=cs) pracuje se službami a zděděným nastavením. Řádek 301 vyžaduje neveřejná data podle kombinace dotaz a stránka, jejichž přístup zamítla automatická kontrola v dřívějším běhu. Tento běh soukromá data nepotřebuje.
+- Řádek 312, `heureka v ga4 kanal`, je první způsobilý. Pokyn o absenci v nákupním seznamu ověřen vůči veřejné příloze. Souvislost s kanálem Doporučení podmíněna uloženým médiem a dalšími pravidly. Historická čísla z poznámky plánu nepoužita, protože veřejná pravidla a ukázková klasifikace stačí k odpovědi. Nulový výskyt jiné služby nelze zobecnit.
+- `navstevy-ze-seznam-ai-v-ga4` pokrývá vyhledávání, firemní profily a partnerskou distribuci. `firmy-cz-mapa-ga4` předává jinou proměnnou a identifikátor profilu. `zbozi-cz-pro-ai` řeší podmínky zapojení, feed a viditelnost. `agentni-nakupovani-zbozi-cz` řeší nákupní pilot, nikoli GA4. `recenze-srovnavace-pro-ai` má otevřený nález ve frontě a článek na něj neodkazuje. Sken názvů, metadat, nadpisů a relevantních výrazů v článcích, sekcích, pilíři a plánu nenašel samostatný rozbor klasifikace obou srovnávačů a odlišení umístění přes `network`.
+- Konkurenční příklady: [Bidding Fox k poddoménám Heureky](https://www.bidding-fox.cz/heureka-subdomeny-utm) řeší zachování poddomény. [Proficio](https://proficio.cz/seznam-nakupy-dynamicke-utm-parametry-pomuzou-s-trackovanim-zdroje-nakupu) vysvětluje dynamické značení Skliku. Konkrétní pravidla bereme z aktuální dokumentace provozovatelů.
+- Slovní zásoba a FAQ vycházejí z úloh měření: najít Heureku, identifikovat placenou relaci Zboží.cz pod značkou seznam a rozlišit starší relace od neuloženého zdroje.
+
+## Podmínky tvrzení
+
+| Tvrzení | Podmínky | Konzistence | Výjimky | Primární zdroj |
+|---|---|---|---|---|
+| `heureka.cz / referral` odpovídá pravidlu Doporučení | Zdroj i médium skutečně zaznamenány; ruční pravidla, bez jiné shody s předností. | Shodná úroveň relace. | Doporučení samo neříká, zda provozovatel proklik zpoplatnil; značené kampaně mohou dopadnout jinak. | [GA4 výchozí kanály CS](https://support.google.com/analytics/answer/9756891?hl=cs) · [EN](https://support.google.com/analytics/answer/9756891?hl=en) |
+| `heureka_cz / product` může skončit jako Nepřiřazeno | Kombinace přímo z ukázky Heureky. Ukázková kampaň `heureka_cz_mobilni-telefony_ios_x_ri036b2` odpovídá pouhému názvu produktu/kategorie a neobsahuje shop ani shopping. Jiná pravidla se neuplatní. | Zdroj a médium jsou hodnoty z jedné adresy. Zaznamenané hodnoty odpovídají údajům při vzniku relace. | Podmínka je modelová. Nápověda Heureky neposkytuje závazný výchozí vzor na všech odkazech ani skutečný GA4 kanál. | [Heureka měření konverzí](https://sluzby.heureka.cz/napoveda/co-je-sluzba-mereni-konverzi-zaciname/) · [GA4 kampaně](https://support.google.com/analytics/answer/11242841?hl=en) |
+| Výchozí zdroj Skliku může zůstat `seznam` | Zapnuté automatické značení a výchozí hodnoty. Proměnnou `{network}` lze vložit do zvoleného pole a ve výstupu nese umístění, např. `zbozi.cz` nebo `seznam`. | Je nutné ji zachovat po přesměrování a vyčíst z dimenze svázané s použitým parametrem. | Při řízení CPC feedem Sklik ponechá jeho UTM a doplní chybějící údaje. Tabulka příkladů má i Sbazar. Současné UTM za ? a # mohou koexistovat a je třeba zkontrolovat výslednou adresu. | [Sklik automatické značení](https://napoveda.sklik.cz/mereni-uspesnosti/sledovaci-url/automaticke-tagovani-cilovych-url/) · [GA4 parametry kampaní](https://support.google.com/analytics/answer/10917952?hl=cs) |
+| Vlastní skupina platí i zpětně v podporovaném přehledu | Editor a vyšší na úrovni služby, vytvoření kopie, nevyčerpaný limit nebo úprava vhodné vlastní skupiny. První odpovídající pravidlo vyhrává. | Zdroj, médium a kampaň relace musí odpovídat dříve zaznamenaným hodnotám a zařazení v celé skupině. | Primární skupina má jiné časové chování při změně nastavení. Chybějící hodnoty se zpětně nedoplní. | [Vlastní skupiny](https://support.google.com/analytics/answer/13051316?hl=cs) · [Akvizice návštěvnosti](https://support.google.com/analytics/answer/12923437?hl=cs) |
+| Adresa ve feedu a další konverzní identifikátor jsou oddělené otázky | Heureka vyžaduje stabilní produktové adresy, u vlastního měření konverzí pak zachovaný identifikátor prokliku hgtid a správný skript. | Ověřovat po přesměrování. | hgtid v dokumentaci slouží měření Heureky a v článku z něho neodvozujeme klasifikaci GA4. | [Specifikace XML Heureky](https://sluzby.heureka.cz/napoveda/xml-feed/) · [Heureka měření konverzí](https://sluzby.heureka.cz/napoveda/co-je-sluzba-mereni-konverzi-zaciname/) |
+
+## Vizuály a námět A5
+
+1. Široký diagram dvou cest k výchozímu kanálu nahrazuje dva odstavce o jednotlivých zdrojích. Viditelná označení modelu a odkazy u figur.
+2. Větvení stejného zdroje podle umístění nahrazuje opakovaný popis proměnné a ukazuje dvě možné hodnoty. Detail o feedu a produktových skupinách zůstává vedle.
+3. Pořadí pravidel je vlevo od postupu a na telefonu mu předchází. Barevné zvýraznění má textový ekvivalent „Relace patří sem“.
+
+A5: nová analýza rozdílu mezi ztrátou UTM pro webovou analytiku a ztrátou `hgtid` pro měření konverzí Heureky po přesměrování, včetně ověření nanečisto a párování. Primární zdroj popisuje roli hgtid, skriptu produktového detailu a odděleného ověření instalace. V tomto článku se řeší zařazení návštěv v GA4, ne implementace měření konverzí Heureky. Sken plánu a článků nenašel stejné téma.

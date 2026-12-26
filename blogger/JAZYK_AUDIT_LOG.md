@@ -2214,3 +2214,9 @@ C3 zaznamenal 14 nálezů. Rozvrh zpřesnil počet dotazů za den a měřítko o
 Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 227 slovech a ve finální verzi při 1 314 slovech. V pracovním návrhu zachytil tři technické shody ve stylech (`max-content` a `baseline`) a označení „Přehledy od AI“. Před auditem se upravila sazba a sjednotil název na „Přehled od AI“. Slovník se nemění.
 
 C3 zaznamenal 11 nálezů. Úpravy zpřesnily čtení tří veřejných vzorků, stejný čitatel v přepínači i ověření nového prokliku v GA4. C5 doplnil časový kontext DataDome, výběr celkového základu bez omezení na kanál a vykázání relací neurčeného typu mimo neplacený podíl. Podklady jsou v `research/podil-chatgpt-na-ai-navstevnosti/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.
+
+## 2026-12-26 — heureka-zbozi-ga4
+
+Autor aiseo-blogger / OpenAI Codex. Checker v75 s 276 pravidly hlásil 0 nálezů ve zmrazeném návrhu při 1 266 slovech a ve finální verzi při 1 415 slovech. V pracovním návrhu označil tři technické výrazy ve stylech, konkrétně vlastnost `content` a dvě hodnoty s procentní jednotkou. Větvení nyní používá viditelně uspořádané prvky s dekorativní spojnicí a číselné označení má poloměr bez procentní jednotky. Slovník se nemění.
+
+C3 zaznamenal devět nálezů. Rozlišeny prokliky a relace, podmínky výchozích kanálů, očekávaná hodnota kampaně v GA4 a pravidlo vlastní skupiny. C5 doplnil použití proměnné pro zachování názvu kampaně a zpřesnil popisky obou režimů klasifikace. Podklady v `research/heureka-zbozi-ga4/audit-jazyk.md`, `audit-final.md` a `vyporadani.md`.

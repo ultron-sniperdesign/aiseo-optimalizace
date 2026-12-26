@@ -1,0 +1,162 @@
+---
+title: "Heureka a Zboží.cz v GA4: kde najít návštěvy ze srovnávačů?"
+seoTitle: "Heureka a Zboží.cz v GA4: jak najít relace"
+description: "Zjistěte, kam GA4 řadí relace z Heureky a Zboží.cz a jak obě služby rozlišit podle zdroje, média a parametrů UTM."
+answer: "Zdroj, médium a kampaň relace jsou údaje, podle kterých GA4 seskupuje návštěvy. Heureku a Zboží.cz rozlišíte, pokud alespoň jeden uložený údaj jednoznačně označuje příslušnou službu. Relace z Heureky s médiem referral může skončit v kanálu Doporučení. Při zapnutém značení Skliku může mít relace ze Zboží.cz zdroj seznam. Místo prokliku pak rozlišíte podle hodnoty, kterou jste do značení přidali."
+slug: "heureka-zbozi-ga4"
+category: "analysis"
+tags:
+  - "mereni"
+  - "eshopy"
+published: "2026-12-26"
+updated: "2026-12-26"
+keywords:
+  - "Heureka GA4"
+  - "Zboží.cz GA4"
+  - "měření návštěvnosti ze srovnávačů"
+  - "Heureka UTM parametry"
+  - "vlastní skupina kanálů GA4"
+  - "Akvizice návštěvnosti"
+variant: "rich"
+faq:
+  - q: "Spadá Heureka v GA4 do kanálu Doporučení?"
+    a: "Může, pokud GA4 zaznamená médium referral a relaci nezařadí jiné pravidlo. V seznamu zdrojů Googlu z 26. prosince 2026 jsme heureka.cz ani heureka_cz nenašli. Zařazení mohou změnit zaznamenané hodnoty média nebo kampaně."
+  - q: "Proč návštěvy ze Zboží.cz vidím pod zdrojem seznam?"
+    a: "Automatické značení Skliku může u kampaně Nákupy zapsat zdroj seznam i u prokliku na Zboží.cz. Pro odlišení místa prokliku lze použít proměnnou {network}, pokud ji předáte v parametru, který v GA4 sledujete."
+  - q: "Můžu v GA4 rozdělit návštěvy ze srovnávačů i zpětně?"
+    a: "V podporovaných přehledech můžete vlastní skupinu kanálů použít i na starší relace. Pravidla pracují s uloženými hodnotami, takže původ dříve nerozlišených návštěv nedoplní."
+  - q: "Proč se prokliky z Heureky liší od počtu relací v GA4?"
+    a: "Heureka počítá prokliky do obchodu, GA4 relace zachycené na webu. Jedna relace může obsahovat více kliknutí. Rozdíl ovlivní i to, jestli se návštěva v GA4 zaznamenala."
+---
+
+import "../../../blogger/visual-analysis.css";
+import Stepper from "../../components/blocks/Stepper.astro";
+
+<style>{`
+#hz-routes .va-storyline { align-self: center; }
+#hz-routes .va-storyline h3 { margin-top: 0; }
+#hz-routes .va-storyline p { margin: .55rem 0 0; font-size: .94rem; }
+#hz-routes .hz-flow { display: grid; gap: .55rem; margin: 0; }
+.hz-flow > div { background: var(--color-ink); padding: .62rem .72rem; border-radius: .55rem; }
+.hz-flow dt { font-weight: 650; line-height: 1.3; }
+.hz-flow dd { margin: .24rem 0 0; font-size: .88rem; line-height: 1.4; }
+.hz-flow b { color: var(--color-paper); font-weight: 680; }
+.hz-flow code { font-size: .86rem; overflow-wrap: anywhere; }
+#hz-routes .hz-proof { grid-column: 1 / -1; margin: 0; font-size: .82rem; }
+#hz-routes a { color: var(--color-paper); text-decoration: underline; }
+#hz-location .hz-root { margin: .6rem 0 0; padding: .5rem .55rem; background: var(--color-seo); color: var(--color-paper); text-align: center; border-radius: .45rem; line-height: 1.3; }
+.hz-forks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .52rem; margin: .76rem 0 0; }
+.hz-forks > div { position: relative; border-radius: .45rem; padding: .46rem .38rem; background: var(--color-paper); text-align: center; overflow-wrap: anywhere; }
+.hz-stem { position: absolute; inset: -.76rem 0 auto; margin-inline: auto; width: 1px; height: .76rem; background: var(--color-seo); }
+.hz-forks dt { font-weight: 650; font-size: .88rem; line-height: 1.35; }
+.hz-forks dd { margin: .19rem 0 0; font-size: .83rem; line-height: 1.35; }
+#hz-location .va-source { margin: .62rem 0 0; }
+#hz-order ol { list-style: none; display: grid; gap: .42rem; padding: 0; margin: .6rem 0 .45rem; }
+#hz-order li { margin: 0; display: grid; grid-template-columns: 1.45rem minmax(0, 1fr); align-items: start; gap: .45rem; padding: .45rem; border-radius: .45rem; background: var(--color-paper); font-size: .88rem; line-height: 1.35; }
+#hz-order li::before { display: none; }
+#hz-order li:first-child { background: var(--color-geo-tint); }
+.hz-position { display: grid; place-items: center; min-height: 1.45rem; background: var(--color-seo); color: var(--color-paper); border-radius: 2rem; line-height: 1; font-weight: 650; }
+#hz-order .va-source { margin: .6rem 0 0; }
+@media (max-width: 54.99rem) {
+  #hz-routes .va-panel { gap: .75rem; }
+}
+@media (min-width: 55rem) {
+  #hz-routes .va-storyline { grid-row: 1 / 3; }
+  #hz-routes .hz-flow { grid-area: 1 / 2 / 3 / 3; }
+}
+`}</style>
+
+Relace ze srovnávačů se v GA4 mohou rozdělit mezi několik kanálů. Pokud hledáte konkrétní službu, začněte u zdroje a média relace. U placených kampaní ze Skliku někdy potřebujete také hodnotu, která označuje místo prokliku.
+
+<div class="va-origin"></div>
+
+## Proč může <span class="hl">Heureka</span> v GA4 skončit <strong>v různých kanálech</strong>?
+
+<div class="va-story">
+<div id="hz-routes" class="va-band">
+<div class="va-panel">
+<div class="va-storyline">
+  <h3 id="hz-route-title">Od odkazu ke kanálu</h3>
+  <p>Dva modelové záznamy. Zdroj a médium patří k nové měřené relaci. Kanál platí, pokud jiné pravidlo nemá přednost.</p>
+</div>
+<dl class="hz-flow">
+  <div>
+    <dt>Odkazující web</dt>
+    <dd><code>heureka.cz</code> / <code>referral</code> → <b>Doporučení</b></dd>
+  </div>
+  <div>
+    <dt>Parametry UTM</dt>
+    <dd><code>heureka_cz</code> / <code>product</code> → <b>Nepřiřazeno</b>, pokud relace nesplní žádné pravidlo</dd>
+  </div>
+</dl>
+<p class="hz-proof"><a href="https://support.google.com/analytics/answer/9756891?hl=cs">Pravidla GA4</a> · <a href="https://sluzby.heureka.cz/napoveda/co-je-sluzba-mereni-konverzi-zaciname/">Ukázka UTM v nápovědě Heureky</a></p>
+</div>
+</div>
+
+Ve [veřejném seznamu zdrojů GA4](https://storage.googleapis.com/support-kms-prod/qn1xhBu8MVcZPIZ2WZMNdI40FtZXFPGYxj2K) jsme 26. prosince 2026 nenašli hodnoty `heureka.cz`, `heureka_cz`, `zbozi.cz` ani `srovname.cz`. Při vyhodnocení podle ručních údajů přihlíží kanál **Organické nákupy** i k názvu kampaně. Třeba název `shopping` může splnit pravidlo i se zdrojem mimo seznam. U ukázky Heureky s médiem `product` původní název kampaně nákupní podmínku nesplňuje. S médiem `cpc` by stejný zdroj mohl spadnout do **Jiného placeného** kanálu, u kampaně splňující nákupní pravidlo do **Placených reklam v Nákupech**.
+
+Jestli byl proklik zpoplatněn, ověřte v přehledu srovnávače nebo podle hodnot ověřené placené kampaně. Heureka počítá prokliky a GA4 relace. Jeden zákazník může na produkt kliknout opakovaně v rámci téže relace. [Statistiky Heureky](https://sluzby.heureka.cz/napoveda/jak-cist-ve-statistikach-na-heurece/)
+
+</div>
+
+<div class="va-origin"></div>
+
+## Jak u <span class="hl">Zboží.cz</span> poznat <strong>místo prokliku</strong>?
+
+<div class="va-story">
+<div class="va-pair">
+<figure id="hz-location" class="va-calendar">
+  <figcaption>Dva příklady umístění kampaně Nákupy</figcaption>
+  <p class="hz-root"><code>utm_source=seznam</code></p>
+  <dl class="hz-forks">
+    <div><dt><span class="hz-stem" aria-hidden="true"></span>Zboží.cz</dt><dd><code>{'{network}'}</code> → <code>zbozi.cz</code></dd></div>
+    <div><dt><span class="hz-stem" aria-hidden="true"></span>Vyhledávání Seznamu</dt><dd><code>{'{network}'}</code> → <code>seznam</code></dd></div>
+  </dl>
+  <p class="va-source">Ukázka předpokládá, že oba odkazy nesou výchozí zdroj. <a href="https://napoveda.sklik.cz/mereni-uspesnosti/sledovaci-url/automaticke-tagovani-cilovych-url/">Nápověda Skliku</a></p>
+</figure>
+<div class="va-copy">
+
+Pokud v GA4 vidíte `seznam` / `cpc`, při ručním vyhodnocení tato kombinace odpovídá pravidlu **Placené vyhledávání**, pokud jiné pravidlo nemá přednost. Stejné údaje může mít reklama na Zboží.cz i ve vyhledávání Seznamu.
+
+Pokud pro kampaně Nákupy nastavíte hodnotu `nakupy-{network}` v `utm_campaign`, proklik ze Zboží.cz hledejte v GA4 pod názvem kampaně relace `nakupy-zbozi.cz`. Pokud pravidlo značení sdílíte s jinými kampaněmi, Sklik umožňuje vymezit typ Nákupy pomocí podmínky `ifzbozi`. Ověřte, že Sklik hodnotu dosadil a GA4 ji zachytil.
+
+V uvedeném modelu mají všechny kampaně Nákupy na Zboží.cz v GA4 stejný název. Pokud potřebujete zachovat názvy jednotlivých kampaní, přidejte do hodnoty proměnnou `{campaign}`. Ve vlastní skupině nastavte podmínku podle společné části skutečně zaznamenaných názvů.
+
+</div>
+</div>
+
+Když cenu prokliku nastavujete v **produktových skupinách** a máte zapnuté automatické značení, použije Sklik toto značení také u adres s UTM ve feedu. Pokud cenu řídíte **feedem**, existující hodnoty UTM z feedu ponechá a doplní chybějící. U používaných nastavení zkontrolujte po prokliku cílovou adresu. Pro jednoznačné značení nechte jednu sadu UTM za otazníkem a před případnou kotvou. Podle Skliku můžou v kombinaci parametrů za `?` a `#` zůstat dvě sady hodnot. Výsledek pak ověřte v GA4. [Pravidla značení kampaní Nákupy](https://napoveda.sklik.cz/mereni-uspesnosti/sledovaci-url/automaticke-tagovani-cilovych-url/#tagovani-url-pro-kampane-nakupy)
+
+Úpravy adres v XML pro Heureku plánujte s ohledem na párování. Heureka upozorňuje, že změna adres produktů ve feedu může položky odpárovat. U zavedeného měření využijte hodnoty, které už GA4 zaznamenává. Před změnou adres si se správcem e-shopu nebo feedu ověřte dopad na párování. [Specifikace XML Heureky](https://sluzby.heureka.cz/napoveda/xml-feed/)
+
+</div>
+
+<div class="va-origin"></div>
+
+## Jak <span class="hl">v GA4</span> <strong>oddělit srovnávače v přehledu</strong>?
+
+<div class="va-story">
+<div class="va-pair va-periods">
+<figure id="hz-order" class="va-calendar">
+  <figcaption>Kam patří relace ve vlastní skupině?</figcaption>
+  <p class="va-source">Model s hodnotami <code>heureka.cz</code> / <code>referral</code>.</p>
+  <ol>
+    <li><span class="hz-position" aria-hidden="true">1</span><span><b>Heureka</b> · Podmínka na zdroj odpovídá. Relace patří sem.</span></li>
+    <li><span class="hz-position" aria-hidden="true">2</span><span><b>Doporučení</b> · Médium vyhovuje i zde. Relace už je v kanálu Heureka.</span></li>
+  </ol>
+  <p class="va-source"><a href="https://support.google.com/analytics/answer/13051316?hl=cs">Pořadí ve vlastní skupině kanálů</a></p>
+</figure>
+<Stepper steps={[
+  {title:"Najděte hodnoty ve svých datech",desc:"V přehledu Akvizice návštěvnosti použijte Relace – zdroj/médium a přidejte kampaň relace. Vypište si přesné hodnoty, které odpovídají ověřeným odkazům."},
+  {title:"Oddělte službu podle ověřených údajů",desc:"Pro jednorázovou kontrolu použijte porovnání v přehledu. Pro opakované měření vytvořte vlastní skupinu a zařaďte nové kanály před obecnější pravidla."},
+  {title:"Zkontrolujte výsledek za stejné období",desc:"V přehledu vyberte vlastní skupinu kanálů jako dimenzi relace. Za stejné období porovnejte výsledek s výpisem zdrojů, médií a kampaní."}
+]} />
+</div>
+
+Nápověda GA4 pro založení skupiny uvádí cestu **Administrátor → Zobrazení dat → Skupiny kanálů**. S rolí Editor nebo vyšší na úrovni služby vytvořte kopii existující skupiny. Pro **Heureku** přidejte jen zdroje, které jste ověřili, třeba `heureka.cz` nebo `heureka_cz`. Pro **Zboží.cz** použijte v modelu dvě současné podmínky ve skupině kanálů. **Zdroj** přesně odpovídá hodnotě `seznam` a **Název kampaně** přesně odpovídá hodnotě `nakupy-zbozi.cz`. Podmínky přizpůsobte údajům ze skutečného odkazu a z Akvizice návštěvnosti.
+
+Starší relace se v podporovaném přehledu přetřídí podle uložených hodnot. Pokud se umístění dříve do GA4 neposílalo, vlastní skupina je z takových relací neurčí. Pro ověření nového značení použijte proklik na svůj e-shop v nové měřené relaci. Zkontrolujte adresu po přesměrování a potom údaje v Akvizici návštěvnosti. UTM z dalšího prokliku uvnitř již běžící relace její zdroj v přehledu relací nezmění. Běžné přehledy mají prodlevu. [Akvizice návštěvnosti](https://support.google.com/analytics/answer/12923437?hl=cs) · [Doby zpracování v GA4](https://support.google.com/analytics/answer/11198161?hl=cs) · [Pravidla přiřazení zdroje](https://support.google.com/analytics/answer/11242841?hl=cs)
+
+Rozbor [podílu ChatGPT na návštěvnosti z AI](/blog/podil-chatgpt-na-ai-navstevnosti/) ukazuje, jak se výsledek změní, když stejnou skupinu návštěv porovnáte se všemi relacemi webu nebo jen s návštěvami od AI asistentů. V [Auditu AI viditelnosti](/audit/) se můžete podívat, co o vašem e-shopu říkají AI nástroje a kde webu chybí podklady pro odpovědi.
+
+</div>
